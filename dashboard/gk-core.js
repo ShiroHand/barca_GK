@@ -2,6 +2,7 @@ window.gkUI = {match: null, gk: 'ALL', factor: 'zone', lang: 'ja', tlMode: 'gk'}
 try { const l = localStorage.getItem('gk-lang'); if (['ja', 'en', 'es'].includes(l)) gkUI.lang = l; } catch (e) {}
 window.gkI18n = {
   ja: {
+    compAll: 'すべて', allMatches: '全試合', nMatches: (n) => `${n}試合を選択`, selectAll: '全選択', clearAll: '最新試合のみ',
     ALL: '全GK', all: '全シュート', save: 'セーブ', goal: '失点', inferred: '推定', recorded: '記録',
     cum: '累積セーブ率', noshots: 'この試合の枠内シュート記録がありません',
     loadfail: 'データを読み込めませんでした。', none: '該当するシュートがありません', before: 'シュート前', atTime: '時点', ci: '95%区間',
@@ -20,6 +21,7 @@ window.gkI18n = {
       home: 'ホーム', away: 'アウェイ'}
   },
   en: {
+    compAll: 'All', allMatches: 'All matches', nMatches: (n) => `${n} matches selected`, selectAll: 'Select all', clearAll: 'Latest only',
     ALL: 'All goalkeepers', all: 'all shots', save: 'save', goal: 'goal', inferred: 'inferred', recorded: 'recorded',
     cum: 'Running save %', noshots: 'No shots on target recorded for this match',
     loadfail: 'Could not load the data.', none: 'No shots in this group', before: 'Score before shot', atTime: '', ci: '95% CI',
@@ -38,6 +40,7 @@ window.gkI18n = {
       home: 'home', away: 'away'}
   },
   es: {
+    compAll: 'Todas', allMatches: 'Todos los partidos', nMatches: (n) => `${n} partidos seleccionados`, selectAll: 'Marcar todos', clearAll: 'Solo el último',
     ALL: 'Todos los porteros', all: 'todos los lanzamientos', save: 'parada', goal: 'gol', inferred: 'inferido', recorded: 'registrado',
     cum: '% de paradas acumulado', noshots: 'No hay lanzamientos a puerta registrados en este partido',
     loadfail: 'No se pudieron cargar los datos.', none: 'No hay lanzamientos en este grupo', before: 'Marcador antes', atTime: '', ci: 'IC 95%',
@@ -85,11 +88,26 @@ window.gkTip = function (el) {
   };
 };
 window.gkMMSS = function (m) { const s = Math.round(m * 60); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-window.gkDraws = ['v', 'legend-tl', 'legend-trend', 'match-select', 'match-detail', 'timeline', 'trend', 'court', 'cond-gk-select', 'cond-f-select', 'cond', 'model', 'match-table'];
+window.gkDraws = ['v', 'legend-tl', 'legend-trend', 'match-select', 'match-detail', 'timeline', 'trend', 'court', 'court-pick-label', 'court-matches', 'court-time-label', 'cond-gk-select', 'cond-f-select', 'cond', 'model', 'match-table'];
 window.gkApplyLang = function () {
   document.querySelectorAll('.gk-t[lang]').forEach((el) => { el.hidden = el.getAttribute('lang') !== gkUI.lang; });
   document.querySelectorAll('[data-setlang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setlang === gkUI.lang)));
   document.querySelectorAll('[data-tlmode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tlmode === gkUI.tlMode)));
+  gkSyncCourt();
+};
+// court filters: competition, matches and minute range live in dash params (no query uses them)
+window.gkCourtP = function () {
+  const p = dash.params() || {};
+  return {comp: p.court_comp || 'ALL', matches: Array.isArray(p.court_matches) ? p.court_matches.map(String) : [],
+    from: Number.isFinite(+p.court_from) ? +p.court_from : 0, to: Number.isFinite(+p.court_to) && p.court_to !== '' && p.court_to != null ? +p.court_to : 60};
+};
+window.gkSyncCourt = function () {
+  const p = gkCourtP();
+  document.querySelectorAll('[data-ccomp]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ccomp === p.comp)));
+  document.querySelectorAll('#gk-t0').forEach((el) => { if (document.activeElement !== el) el.value = p.from; });
+  document.querySelectorAll('#gk-t1').forEach((el) => { if (document.activeElement !== el) el.value = p.to; });
+  document.querySelectorAll('.gk-range-fill').forEach((f) => { f.style.left = (p.from / 60 * 100) + '%'; f.style.width = ((p.to - p.from) / 60 * 100) + '%'; });
+  document.querySelectorAll('[data-cpreset]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cpreset === `${p.from}-${p.to}`)));
 };
 
 // Handball half court in metres: goal centre at (0, 0), posts at x = ±1.5, the court runs to y = 14 and the sidelines are x = ±10.

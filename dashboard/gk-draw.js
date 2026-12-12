@@ -11,6 +11,98 @@ document.querySelectorAll('[data-tlmode]').forEach((b) => b.addEventListener('cl
   gkApplyLang();
   dash.draw('timeline');
 }));
+// court filters
+document.querySelectorAll('[data-ccomp]').forEach((b) => b.addEventListener('click', () => {
+  dash.setParams({court_comp: b.dataset.ccomp, court_matches: []});
+  gkSyncCourt();
+}));
+const gkTimeInput = (which) => (ev) => {
+  const t0 = document.querySelector('#gk-t0'), t1 = document.querySelector('#gk-t1');
+  if (!t0 || !t1) return;
+  let a = +t0.value, b = +t1.value;
+  if (a > b - 1) { if (which === 0) { a = b - 1; t0.value = a; } else { b = a + 1; t1.value = b; } }
+  document.querySelectorAll('.gk-range-fill').forEach((f) => { f.style.left = (a / 60 * 100) + '%'; f.style.width = ((b - a) / 60 * 100) + '%'; });
+  dash.setParams({court_from: a, court_to: b});
+  document.querySelectorAll('[data-cpreset]').forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.cpreset === `${a}-${b}`)));
+};
+document.querySelectorAll('#gk-t0').forEach((el) => el.addEventListener('input', gkTimeInput(0)));
+document.querySelectorAll('#gk-t1').forEach((el) => el.addEventListener('input', gkTimeInput(1)));
+document.querySelectorAll('[data-cpreset]').forEach((b) => b.addEventListener('click', () => {
+  const [a, c] = b.dataset.cpreset.split('-').map(Number);
+  dash.setParams({court_from: a, court_to: c});
+  gkSyncCourt();
+}));
+document.querySelectorAll('[data-creset]').forEach((b) => b.addEventListener('click', () => {
+  dash.setParams({court_comp: 'ALL', court_matches: [], court_from: 0, court_to: 60});
+  gkSyncCourt();
+}));
+gkSyncCourt();
+
+dash.calc('court_stats', {
+  inputs: ['shots'],
+  title: 'Save % by zone for the chosen competition, matches and minutes',
+  description: 'Shots on target with a known goalkeeper, kept if they match the court filters (competition, chosen matches, minute range), then counted by goalkeeper and zone, with Wilson 95% intervals.',
+  fn: (shots) => {
+    const p = gkCourtP();
+    const keep = shots.filter((r) => r.on_target === '1' && r.gk && (p.comp === 'ALL' || r.comp === p.comp) &&
+      (!p.matches.length || p.matches.includes(String(r.match_id))) && +r.minute >= p.from && (p.to >= 60 || +r.minute < p.to));
+    const wilson = (k, n) => {
+      const z = 1.96, ph = k / n, d = 1 + z * z / n, c = (ph + z * z / (2 * n)) / d, h = z * Math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / d;
+      return [c - h, c + h];
+    };
+    const row = (gk, level, sub) => {
+      const n = sub.length, k = sub.filter((r) => r.saved === '1').length, [lo, hi] = wilson(k, n);
+      return {key: `${gk}_${level}`, gk, level, shots: n, saves: k, sv_pct: (100 * k / n).toFixed(1), ci_lo: (100 * lo).toFixed(1), ci_hi: (100 * hi).toFixed(1),
+        matches: new Set(sub.map((r) => r.match_id)).size};
+    };
+    const out = [];
+    ['ALL', 'Hernández', 'Hallgrímsson', 'Novaković'].forEach((gk) => {
+      const g = gk === 'ALL' ? keep : keep.filter((r) => r.gk === gk);
+      gkZones.forEach((z) => { const sub = g.filter((r) => r.zone === z); if (sub.length) out.push(row(gk, z, sub)); });
+      if (g.length) out.push(row(gk, '_total', g));
+    });
+    return out;
+  }
+});
+
+dash.draw('court-pick-label', (el) => {
+  const L = gkL(), p = gkCourtP();
+  el.textContent = p.matches.length ? L.nMatches(p.matches.length) : L.allMatches;
+});
+
+dash.draw('court-matches', (el) => {
+  const L = gkL(), p = gkCourtP();
+  const d = dash.data('gk_match');
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const seen = new Map();
+  d.data.forEach((r) => { if (!seen.has(r.match_id) && (p.comp === 'ALL' || r.comp === p.comp)) seen.set(r.match_id, r); });
+  const list = [...seen.values()].sort((a, b) => d3.descending(a.date, b.date));
+  const chosen = new Set(p.matches);
+  const bar = document.createElement('div'); bar.className = 'gk-pick-bar';
+  const mk = (txt, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.onclick = fn; return b; };
+  bar.append(mk(L.selectAll, () => dash.setParams({court_matches: []})), mk(L.clearAll, () => dash.setParams({court_matches: [list[0]?.match_id].filter(Boolean)})));
+  el.appendChild(bar);
+  list.forEach((r) => {
+    const lab = document.createElement('label'); lab.className = 'gk-pick-item';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = r.match_id;
+    cb.checked = !chosen.size || chosen.has(String(r.match_id));
+    cb.onchange = () => {
+      const all = list.map((x) => String(x.match_id));
+      let cur = chosen.size ? new Set(chosen) : new Set(all);
+      if (cb.checked) cur.add(String(r.match_id)); else cur.delete(String(r.match_id));
+      if (!cur.size) { cb.checked = true; return; }
+      dash.setParams({court_matches: cur.size === all.length ? [] : [...cur]});
+    };
+    lab.append(cb, ' ' + gkMatchLabel(r));
+    el.appendChild(lab);
+  });
+});
+
+dash.draw('court-time-label', (el) => {
+  const p = gkCourtP();
+  el.textContent = `${p.from}' – ${p.to}'`;
+});
 
 dash.calc('coverage', {
   inputs: ['gk_match'],
@@ -145,11 +237,11 @@ dash.draw('timeline', (el) => {
 
 dash.draw('court', (el) => {
   const L = gkL();
-  const d = dash.data('conditions');
+  const d = dash.data('court_stats');
   el.replaceChildren();
   if (d.status === 'error') { el.textContent = L.loadfail; return; }
-  if (d.status !== 'ok') { el.textContent = '—'; return; }
-  const rows = d.data.filter((r) => r.factor === 'zone');
+  if (d.status !== 'ok' || !Array.isArray(d.data)) { el.textContent = '—'; return; }
+  const rows = d.data.filter((r) => r.level !== '_total');
   const color = d3.scaleSequential(d3.interpolateBlues).domain([0, 65]).clamp(true);
   const grid = document.createElement('div'); grid.className = 'gk-courts'; el.appendChild(grid);
   const tip = gkTip(el);
