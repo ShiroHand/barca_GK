@@ -96,6 +96,10 @@ def fetch_asobal(force=False, log=print):
         if C.ASOBAL_TEAM not in (v["sloc"], v["svis"]):
             skip.add(pid)
             continue
+        # A match in progress already has partial play-by-play and stats; only keep it once the page says it is over.
+        if b"Partido finalizado" not in page:
+            log(f"ASOBAL {pid} (J{v['jor']}): not finished yet, skipped")
+            continue
         q = f"?par={v['par']}&idi=esp&sloc={v['sloc']}&svis={v['svis']}&com={v['com']}&jor={v['jor']}"
         acc = _get("https://asobal.es/estacciones/" + q).content
         res = _get("https://asobal.es/estestadisticasresumen/" + q).content
