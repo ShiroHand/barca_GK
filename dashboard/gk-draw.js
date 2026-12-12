@@ -189,8 +189,8 @@ dash.draw('timeline', (el) => {
   const svg = d3.select(el).append('svg').attr('role', 'img')
     .attr('aria-label', ({ja: 'GK別の枠内シュートの結果と累積セーブ率', en: 'Shots on target and running save percentage', es: 'Lanzamientos a puerta y % de paradas acumulado'})[gkUI.lang]);
   const labels = svg.append('g');
-  const blocks = gks.map((g) => ({g, zs: [...gkZones, 'own_half', 'unknown'].filter((z) => [...shots, ...misses].some((s) => s.gk === g && (s.zone || 'unknown') === z))}));
-  [...lanes.map(laneLabel), ...blocks.flatMap((b) => b.zs.map(gkLv))].forEach((t) => labels.append('text').style('font-size', '12px').text(t));
+  const blocks = gks.map((g) => ({g, zs: [...[...gkZones, 'own_half', 'unknown'].filter((z) => shots.some((s) => s.gk === g && (s.zone || 'unknown') === z)), ...(misses.some((s) => s.gk === g) ? ['off'] : [])]}));
+  [...lanes.map(laneLabel), ...blocks.flatMap((b) => b.zs.map((z) => z === 'off' ? L.miss : gkLv(z)))].forEach((t) => labels.append('text').style('font-size', '12px').text(t));
   let lw = 0; labels.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
   labels.remove();
   const m = {l: Math.max(70, Math.ceil(lw) + 14), r: 64, t: 8, b: 30};
@@ -252,15 +252,16 @@ dash.draw('timeline', (el) => {
     svg.append('text').attr('x', 0).attr('y', yb - 12).style('font-size', '12px').style('font-weight', 600).style('fill', 'var(--color-fg)').text(L.byGkZone);
     blocks.forEach(({g, zs}) => {
       const gs = shots.filter((s) => s.gk === g), gm = misses.filter((s) => s.gk === g);
-      const tally = (on, off) => `${on.filter((s) => s.saved).length}/${on.length}${off.length ? ' ×' + off.length : ''}`;
+      const tally = (on, off) => on.length ? `${on.filter((s) => s.saved).length}/${on.length}${off.length ? ' ×' + off.length : ''}` : `×${off.length}`;
       svg.append('text').attr('x', 0).attr('y', yb + headH / 2).attr('dy', '0.35em').style('font-size', '12px').style('font-weight', 600).style('fill', gkColor(g)).text(g);
       svg.append('text').attr('x', W - 2).attr('y', yb + headH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').style('font-weight', 600).text(tally(gs, gm));
       yb += headH;
       zs.forEach((z) => {
         const yy = yb + subH / 2;
-        const inLane = gs.filter((s) => (s.zone || 'unknown') === z), offLane = gm.filter((s) => (s.zone || 'unknown') === z);
+        // shots on target by zone; every off-target shot in one row of its own
+        const inLane = z === 'off' ? [] : gs.filter((s) => (s.zone || 'unknown') === z), offLane = z === 'off' ? gm : [];
         svg.append('line').attr('x1', x(0)).attr('x2', x(60)).attr('y1', yy).attr('y2', yy).style('stroke', 'var(--cds-chart-grid)');
-        svg.append('text').attr('x', m.l - 8).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--color-fg)').text(gkLv(z));
+        svg.append('text').attr('x', m.l - 8).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--color-fg)').text(z === 'off' ? L.miss : gkLv(z));
         svg.append('text').attr('x', W - 2).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').text(tally(inLane, offLane));
         svg.append('g').selectAll('path.x').data(offLane).join('path').attr('transform', (s) => `translate(${x(s.minute)},${yy})`).attr('d', xPath(4))
           .style('fill', 'none').style('stroke', gkColor(g)).style('stroke-width', 1.6)
