@@ -4,7 +4,7 @@ FC Barcelona（ハンドボール）のGKのセーブ状況を、Liga ASOBAL と
 
 Save analysis of FC Barcelona's handball goalkeepers from the official play-by-play of Liga ASOBAL and the EHF Champions League.
 
-- ダッシュボード / Dashboard: https://claude.ai/artifact/H4gc2Gb5B9i8HpRphF5wuu
+- ダッシュボード / Dashboard: https://claude.ai/artifact/H4gc2Gb5B9i8HpRphF5wuu （日本語 / English / Español）
 
 ## 使い方 / Usage
 

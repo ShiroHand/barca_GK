@@ -1,11 +1,12 @@
-window.gkUI = {match: null, gk: 'ALL', factor: 'zone', lang: 'ja'};
-try { const l = localStorage.getItem('gk-lang'); if (l === 'en' || l === 'ja') gkUI.lang = l; } catch (e) {}
+window.gkUI = {match: null, gk: 'ALL', factor: 'zone', lang: 'ja', tlMode: 'gk'};
+try { const l = localStorage.getItem('gk-lang'); if (['ja', 'en', 'es'].includes(l)) gkUI.lang = l; } catch (e) {}
 window.gkI18n = {
   ja: {
     ALL: '全GK', all: '全シュート', save: 'セーブ', goal: '失点', inferred: '推定', recorded: '記録',
-    home: 'ホーム', away: 'アウェイ', vs: 'vs', at: '@', cum: '累積セーブ率', noshots: 'この試合の枠内シュート記録がありません',
+    cum: '累積セーブ率', noshots: 'この試合の枠内シュート記録がありません',
     loadfail: 'データを読み込めませんでした。', none: '該当するシュートがありません', before: 'シュート前', atTime: '時点', ci: '95%区間',
-    oddsratio: 'オッズ比', legendSG: '● セーブ　○ 失点', zoneUnknown: '位置不明',
+    oddsratio: 'オッズ比', legendSG: '● セーブ　○ 失点', zoneUnknown: '位置不明', fewShots: '10本未満', goalLabel: 'ゴール', courtView: '攻撃側から見た向き',
+    min: '分',
     factors: {zone: 'シュート位置', zone_group: '位置（6m/9m/ウイング/7m）', shooter_pos: 'シューターのポジション', time_band: '試合時間（分）',
       diff_band: '点差（シュート前・Barça視点）', numbers: '数的状況', stint_band: '出場してからの経過時間（分）', shot_in_stint_band: '出場後の何本目か',
       prev_band: '直前の枠内シュートの結果', gap_band: '前の枠内シュートからの間隔', venue: 'ホーム／アウェイ', comp: '大会',
@@ -20,9 +21,10 @@ window.gkI18n = {
   },
   en: {
     ALL: 'All goalkeepers', all: 'all shots', save: 'save', goal: 'goal', inferred: 'inferred', recorded: 'recorded',
-    home: 'home', away: 'away', vs: 'vs', at: '@', cum: 'Running save %', noshots: 'No shots on target recorded for this match',
+    cum: 'Running save %', noshots: 'No shots on target recorded for this match',
     loadfail: 'Could not load the data.', none: 'No shots in this group', before: 'Score before shot', atTime: '', ci: '95% CI',
-    oddsratio: 'Odds ratio', legendSG: '● save　○ goal', zoneUnknown: 'zone unknown',
+    oddsratio: 'Odds ratio', legendSG: '● save　○ goal', zoneUnknown: 'zone unknown', fewShots: 'under 10 shots', goalLabel: 'goal', courtView: 'seen from the attack',
+    min: ' min',
     factors: {zone: 'Shot zone', zone_group: 'Zone (6m / 9m / wing / 7m)', shooter_pos: "Shooter's position", time_band: 'Match time (min)',
       diff_band: "Score difference before the shot (Barça's view)", numbers: 'Numbers on court', stint_band: 'Minutes since entering', shot_in_stint_band: 'Shots faced since entering',
       prev_band: 'Previous shot on target', gap_band: 'Time since previous shot on target', venue: 'Home / away', comp: 'Competition',
@@ -34,10 +36,29 @@ window.gkI18n = {
       even: 'even', shorthanded: 'Barça short-handed', powerplay: 'Barça power play', '30+': '30+', '21+': '21st+',
       prev_save: 'previous saved', prev_goal: 'previous scored', under_1min: 'under 1 min', '1_to_3min': '1–3 min', over_3min: 'over 3 min',
       home: 'home', away: 'away'}
+  },
+  es: {
+    ALL: 'Todos los porteros', all: 'todos los lanzamientos', save: 'parada', goal: 'gol', inferred: 'inferido', recorded: 'registrado',
+    cum: '% de paradas acumulado', noshots: 'No hay lanzamientos a puerta registrados en este partido',
+    loadfail: 'No se pudieron cargar los datos.', none: 'No hay lanzamientos en este grupo', before: 'Marcador antes', atTime: '', ci: 'IC 95%',
+    oddsratio: 'Odds ratio', legendSG: '● parada　○ gol', zoneUnknown: 'zona desconocida', fewShots: 'menos de 10', goalLabel: 'portería', courtView: 'vista desde el ataque',
+    min: ' min',
+    factors: {zone: 'Zona de lanzamiento', zone_group: 'Zona (6m / 9m / extremo / 7m)', shooter_pos: 'Posición del lanzador', time_band: 'Minuto de partido',
+      diff_band: 'Diferencia en el marcador antes del lanzamiento (Barça)', numbers: 'Situación numérica', stint_band: 'Minutos desde que entró', shot_in_stint_band: 'Lanzamientos recibidos desde que entró',
+      prev_band: 'Lanzamiento a puerta anterior', gap_band: 'Tiempo desde el lanzamiento anterior', venue: 'Local / visitante', comp: 'Competición',
+      stint10: 'Tiempo desde que entró (por 10 min)', prev_s: 'Anterior lanzamiento parado', gap_long: 'Más de 3 min desde el anterior', gk: 'Portero'},
+    levels: {'6m_L': '6m izquierda', '6m_C': '6m centro', '6m_R': '6m derecha', '9m_L': '9m izquierda', '9m_C': '9m centro', '9m_R': '9m derecha', 'wing_L': 'extremo izquierdo', 'wing_R': 'extremo derecho',
+      '7m': '7m', own_half: 'campo propio', '6m': '6m', '9m': '9m', wing: 'extremo', own: 'campo propio', unknown: 'desconocida',
+      LW: 'extremo izquierdo', LB: 'lateral izquierdo', CB: 'central', RB: 'lateral derecho', RW: 'extremo derecho', PV: 'pivote', GK: 'portero',
+      trailing: 'perdiendo', '0_to_2': '0 a +2 (ajustado)', '3_to_5': '+3 a +5', '6_plus': '+6 o más',
+      even: 'igualdad', shorthanded: 'Barça en inferioridad', powerplay: 'Barça en superioridad', '30+': '30+', '21+': '21.º en adelante',
+      prev_save: 'anterior parado', prev_goal: 'anterior gol', under_1min: 'menos de 1 min', '1_to_3min': '1–3 min', over_3min: 'más de 3 min',
+      home: 'local', away: 'visitante'}
   }
 };
 window.gkL = () => gkI18n[gkUI.lang] || gkI18n.ja;
 window.gkLv = (v) => gkL().levels[v] ?? v;
+window.gkZones = ['wing_L', '6m_L', '6m_C', '6m_R', 'wing_R', '9m_L', '9m_C', '9m_R', '7m'];
 window.gkColor = function (gk) {
   const m = {'Hernández': 0, 'Hallgrímsson': 1, 'Novaković': 2};
   return dash.colors[m[gk] ?? 3];
@@ -64,8 +85,33 @@ window.gkTip = function (el) {
   };
 };
 window.gkMMSS = function (m) { const s = Math.round(m * 60); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-window.gkDraws = ['v', 'legend-tl', 'legend-trend', 'match-select', 'match-detail', 'timeline', 'trend', 'cond-gk-select', 'cond-f-select', 'cond', 'model', 'match-table'];
+window.gkDraws = ['v', 'legend-tl', 'legend-trend', 'match-select', 'match-detail', 'timeline', 'trend', 'court', 'cond-gk-select', 'cond-f-select', 'cond', 'model', 'match-table'];
 window.gkApplyLang = function () {
   document.querySelectorAll('.gk-t[lang]').forEach((el) => { el.hidden = el.getAttribute('lang') !== gkUI.lang; });
   document.querySelectorAll('[data-setlang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setlang === gkUI.lang)));
+  document.querySelectorAll('[data-tlmode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tlmode === gkUI.tlMode)));
+};
+
+// Handball half court in metres: goal centre at (0, 0), posts at x = ±1.5, the court runs to y = 14 and the sidelines are x = ±10.
+// A line at distance d from the goal is two quarter circles round the posts joined by a straight piece (the 6 m and 9 m lines).
+window.gkDLine = function (d, n = 40) {
+  const pts = [];
+  for (let i = 0; i <= n; i++) { const a = Math.PI - (Math.PI / 2) * (i / n); pts.push([-1.5 + d * Math.cos(a), d * Math.sin(a)]); }
+  for (let i = 0; i <= n; i++) { const a = Math.PI / 2 - (Math.PI / 2) * (i / n); pts.push([1.5 + d * Math.cos(a), d * Math.sin(a)]); }
+  return pts;
+};
+// Each zone is an angle band seen from the goal centre (0° = left goal line, 180° = right goal line) between two such lines.
+// Left and right are as the shooter sees them, facing the goal drawn at the top.
+window.gkZoneShape = {
+  wing_L: {a: [0, 32], d: [6, 11]}, '6m_L': {a: [32, 72], d: [6, 9]}, '6m_C': {a: [72, 108], d: [6, 9]},
+  '6m_R': {a: [108, 148], d: [6, 9]}, wing_R: {a: [148, 180], d: [6, 11]},
+  '9m_L': {a: [32, 72], d: [9, 15]}, '9m_C': {a: [72, 108], d: [9, 15]}, '9m_R': {a: [108, 148], d: [9, 15]}
+};
+window.gkZonePoly = function (z) {
+  const s = gkZoneShape[z];
+  const band = (d) => gkDLine(d, 160).filter((p) => {
+    const a = 180 - (Math.atan2(p[1], p[0]) * 180) / Math.PI;
+    return a >= s.a[0] - 0.01 && a <= s.a[1] + 0.01;
+  });
+  return [...band(s.d[0]), ...band(s.d[1]).reverse()];
 };

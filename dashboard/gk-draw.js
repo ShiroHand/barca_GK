@@ -6,6 +6,11 @@ document.querySelectorAll('[data-setlang]').forEach((b) => b.addEventListener('c
   gkApplyLang();
   gkDraws.forEach((n) => dash.draw(n));
 }));
+document.querySelectorAll('[data-tlmode]').forEach((b) => b.addEventListener('click', () => {
+  gkUI.tlMode = b.dataset.tlmode;
+  gkApplyLang();
+  dash.draw('timeline');
+}));
 
 dash.calc('coverage', {
   inputs: ['gk_match'],
@@ -79,33 +84,50 @@ dash.draw('timeline', (el) => {
   if (d.status !== 'ok' || !gkUI.match) { el.textContent = '—'; return; }
   const shots = d.data.filter((r) => r.match_id === gkUI.match && r.on_target === '1' && r.gk).map((r) => ({...r, minute: +r.minute, saved: +r.saved}));
   const gks = [...new Set(shots.map((r) => r.gk))];
-  const W = el.clientWidth || 600, laneH = 30, lineH = 170;
-  const m = {l: 100, r: 16, t: 8, b: 30};
-  const H = m.t + gks.length * laneH + 24 + lineH + m.b;
-  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', gkUI.lang === 'ja' ? 'GK別の枠内シュートの結果と累積セーブ率' : 'Shots on target by goalkeeper and running save percentage');
+  // top rows: one per goalkeeper, or one per shot zone
+  const byZone = gkUI.tlMode === 'zone';
+  const laneKey = (s) => byZone ? (s.zone || 'unknown') : s.gk;
+  const lanes = byZone ? [...gkZones, 'own_half', 'unknown'].filter((z) => shots.some((s) => laneKey(s) === z)) : gks;
+  const laneLabel = (k) => byZone ? gkLv(k) : k;
+  const W = el.clientWidth || 600, laneH = byZone ? 24 : 30, lineH = 170;
+  const svg = d3.select(el).append('svg').attr('role', 'img')
+    .attr('aria-label', ({ja: 'GK別の枠内シュートの結果と累積セーブ率', en: 'Shots on target and running save percentage', es: 'Lanzamientos a puerta y % de paradas acumulado'})[gkUI.lang]);
+  const labels = svg.append('g');
+  lanes.forEach((k) => labels.append('text').style('font-size', '12px').text(laneLabel(k)));
+  let lw = 0; labels.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+  labels.remove();
+  const m = {l: Math.max(70, Math.ceil(lw) + 14), r: 16, t: 8, b: 30};
+  const H = m.t + lanes.length * laneH + 24 + lineH + m.b;
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
   const x = d3.scaleLinear().domain([0, 60]).range([m.l, W - m.r]);
   const tip = gkTip(el);
-  const yLine0 = m.t + gks.length * laneH + 24;
+  const yLine0 = m.t + lanes.length * laneH + 24;
   svg.append('line').attr('x1', x(30)).attr('x2', x(30)).attr('y1', m.t).attr('y2', yLine0 + lineH).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
-  gks.forEach((g, i) => {
+  const showShot = (ev, s) => tip.show(ev, [
+    `${gkMMSS(s.minute)}  ${s.saved ? L.save : L.goal} (${s.gk}${s.gk_src === 'inferred' ? ' · ' + L.inferred : ''})`,
+    `${s.shooter || '?'}${s.shooter_pos ? ' (' + gkLv(s.shooter_pos) + ')' : ''}  ${s.zone ? gkLv(s.zone) : L.zoneUnknown}`,
+    `${L.before}: Barça ${s.bar_score} - ${s.opp_before}  ${gkLv(s.numbers)}`]);
+  lanes.forEach((k, i) => {
     const yy = m.t + i * laneH + laneH / 2;
+    const inLane = shots.filter((s) => laneKey(s) === k);
     svg.append('line').attr('x1', x(0)).attr('x2', x(60)).attr('y1', yy).attr('y2', yy).style('stroke', 'var(--cds-chart-grid)');
-    svg.append('text').attr('x', m.l - 8).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('fill', 'var(--color-fg)').style('font-size', '12px').text(g);
-    svg.append('g').selectAll('circle').data(shots.filter((s) => s.gk === g)).join('circle')
-      .attr('cx', (s) => x(s.minute)).attr('cy', yy).attr('r', 5.5)
-      .style('fill', (s) => s.saved ? gkColor(g) : 'var(--color-bg)').style('stroke', gkColor(g)).style('stroke-width', 1.6)
-      .on('pointerenter pointermove', (ev, s) => tip.show(ev, [
-        `${gkMMSS(s.minute)}  ${s.saved ? L.save : L.goal} (${s.gk}${s.gk_src === 'inferred' ? ' · ' + L.inferred : ''})`,
-        `${s.shooter || '?'}${s.shooter_pos ? ' (' + gkLv(s.shooter_pos) + ')' : ''}  ${s.zone ? gkLv(s.zone) : L.zoneUnknown}`,
-        `${L.before}: Barça ${s.bar_score} - ${s.opp_before}  ${gkLv(s.numbers)}`]))
+    svg.append('text').attr('x', m.l - 8).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('fill', 'var(--color-fg)').style('font-size', '12px').text(laneLabel(k));
+    if (byZone) {
+      const sv = inLane.filter((s) => s.saved).length;
+      svg.append('text').attr('x', W - m.r).attr('y', yy - laneH / 2 + 3).attr('text-anchor', 'end').attr('dy', '0.7em').style('font-size', '10px').text(`${sv}/${inLane.length}`);
+    }
+    svg.append('g').selectAll('path').data(inLane).join('path')
+      .attr('transform', (s) => `translate(${x(s.minute)},${yy})`)
+      .attr('d', (s) => d3.symbol(byZone ? gkSymbol(s.gk) : d3.symbolCircle, byZone ? 70 : 95)())
+      .style('fill', (s) => s.saved ? gkColor(s.gk) : 'var(--color-bg)').style('stroke', (s) => gkColor(s.gk)).style('stroke-width', 1.6)
+      .on('pointerenter pointermove', showShot)
       .on('pointerleave', () => tip.hide());
   });
   const y = d3.scaleLinear().domain([0, 100]).range([yLine0 + lineH, yLine0 + 6]);
   svg.append('g').attr('class', 'grid').selectAll('line').data([0, 25, 50, 75, 100]).join('line')
     .attr('x1', x(0)).attr('x2', x(60)).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, 25, 50, 75, 100]).tickFormat((v) => v + '%'));
-  svg.append('text').attr('x', m.l - 8).attr('y', yLine0 - 4).attr('text-anchor', 'end').text(L.cum);
+  svg.append('text').attr('x', m.l + 4).attr('y', yLine0 - 4).attr('text-anchor', 'start').text(L.cum);
   gks.forEach((g) => {
     let sv = 0, n = 0;
     const pts = shots.filter((s) => s.gk === g).map((s) => { n++; sv += s.saved; return {minute: s.minute, p: 100 * sv / n, n, sv}; });
@@ -119,6 +141,84 @@ dash.draw('timeline', (el) => {
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${yLine0 + lineH})`)
     .call(d3.axisBottom(x).tickValues([0, 10, 20, 30, 40, 50, 60]).tickFormat((v) => v + "'"));
   if (!shots.length) svg.append('text').attr('x', W / 2).attr('y', 40).attr('text-anchor', 'middle').text(L.noshots);
+});
+
+dash.draw('court', (el) => {
+  const L = gkL();
+  const d = dash.data('conditions');
+  el.replaceChildren();
+  if (d.status === 'error') { el.textContent = L.loadfail; return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const rows = d.data.filter((r) => r.factor === 'zone');
+  const color = d3.scaleSequential(d3.interpolateBlues).domain([0, 65]).clamp(true);
+  const grid = document.createElement('div'); grid.className = 'gk-courts'; el.appendChild(grid);
+  const tip = gkTip(el);
+  const who = ['ALL', 'Hernández', 'Hallgrímsson', 'Novaković'];
+  const cards = who.map((g) => { const c = document.createElement('div'); c.className = 'gk-court'; grid.appendChild(c); return c; });
+  cards.forEach((card, i) => {
+    const g = who[i];
+    const title = document.createElement('div'); title.className = 'gk-court-title';
+    if (g !== 'ALL') { const sw = document.createElement('i'); sw.className = 'gk-swatch'; sw.style.background = gkColor(g); title.appendChild(sw); }
+    title.append(g === 'ALL' ? L.ALL : g); card.appendChild(title);
+    const W = card.clientWidth || 260, s = W / 21, H = s * 16.6;
+    const X = (mx) => W / 2 + mx * s, Y = (my) => s * 1.1 + my * s;
+    const svg = d3.select(card).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', `${g === 'ALL' ? L.ALL : g}: ${L.factors.zone}`);
+    const clip = `gk-clip-${i}`;
+    svg.append('clipPath').attr('id', clip).append('rect').attr('x', X(-10)).attr('y', Y(0)).attr('width', 20 * s).attr('height', 14 * s);
+    const line = d3.line().x((p) => X(p[0])).y((p) => Y(p[1]));
+    const val = (z) => rows.find((r) => r.gk === g && r.level === z);
+    const zg = svg.append('g').attr('clip-path', `url(#${clip})`);
+    Object.keys(gkZoneShape).forEach((z) => {
+      const r = val(z); const n = r ? +r.shots : 0; const p = r ? +r.sv_pct : null;
+      zg.append('path').attr('d', line(gkZonePoly(z)) + 'Z')
+        .style('fill', p == null ? 'var(--color-panel)' : color(p)).style('fill-opacity', n >= 10 ? 1 : 0.4)
+        .style('stroke', 'var(--color-bg)').style('stroke-width', 1.5)
+        .on('pointerenter pointermove', (ev) => tip.show(ev, [`${g === 'ALL' ? L.ALL : g}: ${gkLv(z)}`, r ? `${r.saves} / ${r.shots} (${r.sv_pct}%)` : '—', r ? `${L.ci} ${r.ci_lo}–${r.ci_hi}%` : '']))
+        .on('pointerleave', () => tip.hide());
+    });
+    // court lines
+    const ink = 'var(--cds-chart-axis)';
+    svg.append('rect').attr('x', X(-10)).attr('y', Y(0)).attr('width', 20 * s).attr('height', 14 * s).style('fill', 'none').style('stroke', ink);
+    svg.append('path').attr('d', line(gkDLine(6).filter((p) => p[1] >= 0))).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.4).attr('clip-path', `url(#${clip})`);
+    svg.append('path').attr('d', line(gkDLine(9).filter((p) => p[1] >= 0))).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.1).style('stroke-dasharray', '4 3').attr('clip-path', `url(#${clip})`);
+    svg.append('line').attr('x1', X(-0.5)).attr('x2', X(0.5)).attr('y1', Y(7)).attr('y2', Y(7)).style('stroke', 'var(--color-fg)').style('stroke-width', 1.4);
+    svg.append('rect').attr('x', X(-1.5)).attr('y', Y(-0.9)).attr('width', 3 * s).attr('height', 0.9 * s).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.4);
+    svg.append('text').attr('x', X(0)).attr('y', Y(-0.45)).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', '9px').text(L.goalLabel);
+    // values
+    const lab = (z, cx, cy) => {
+      const r = val(z); if (!r) return;
+      const p = +r.sv_pct, n = +r.shots;
+      const dark = n >= 10 && p > 38;
+      const t = svg.append('text').attr('x', X(cx)).attr('y', Y(cy)).attr('text-anchor', 'middle').style('pointer-events', 'none');
+      t.append('tspan').attr('x', X(cx)).attr('dy', '-0.1em').style('font-size', '12px').style('font-weight', 600).style('fill', dark ? '#fff' : 'var(--color-fg)').text(`${r.sv_pct}%`);
+      t.append('tspan').attr('x', X(cx)).attr('dy', '1.15em').style('font-size', '9.5px').style('fill', dark ? '#fff' : 'var(--cds-text-secondary)').text(`${r.saves}/${r.shots}`);
+    };
+    const centre = (z) => { const pts = gkZonePoly(z).filter((p) => Math.abs(p[0]) <= 10 && p[1] <= 14); return [d3.mean(pts, (p) => p[0]), d3.mean(pts, (p) => p[1])]; };
+    ['wing_L', '6m_L', '6m_C', '6m_R', 'wing_R', '9m_L', '9m_C', '9m_R'].forEach((z) => {
+      let [cx, cy] = centre(z);
+      if (z === '6m_C') cy = 8.6; else if (z.startsWith('9m')) { cy = 11.6; if (z !== '9m_C') cx = Math.sign(cx) * 7; }
+      if (z === 'wing_L') { cx = -8.6; cy = 2.6; } if (z === 'wing_R') { cx = 8.6; cy = 2.6; }
+      lab(z, cx, cy);
+    });
+    // 7 m: a marker on the 7 m line, its value under the court
+    const r7 = val('7m');
+    if (r7) {
+      svg.append('circle').attr('cx', X(0)).attr('cy', Y(7)).attr('r', s * 0.5).style('fill', color(+r7.sv_pct)).style('fill-opacity', +r7.shots >= 10 ? 1 : 0.4).style('stroke', 'var(--color-fg)').style('stroke-width', 0.8)
+        .on('pointerenter pointermove', (ev) => tip.show(ev, [`${g === 'ALL' ? L.ALL : g}: 7m`, `${r7.saves} / ${r7.shots} (${r7.sv_pct}%)`, `${L.ci} ${r7.ci_lo}–${r7.ci_hi}%`]))
+        .on('pointerleave', () => tip.hide());
+      svg.append('text').attr('x', X(0)).attr('y', Y(14.9)).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--color-fg)').text(`7m: ${r7.sv_pct}% (${r7.saves}/${r7.shots})`);
+    }
+  });
+  // colour scale
+  const lw = Math.min(260, (el.clientWidth || 300) - 20), lh = 10;
+  const leg = d3.select(el).append('svg').attr('viewBox', `0 0 ${lw + 20} 40`).attr('width', lw + 20).attr('height', 40).attr('role', 'img').attr('aria-label', 'colour scale');
+  const gid = 'gk-court-grad';
+  const grad = leg.append('defs').append('linearGradient').attr('id', gid);
+  d3.range(0, 1.01, 0.1).forEach((t) => grad.append('stop').attr('offset', t).attr('stop-color', color(t * 65)));
+  leg.append('rect').attr('x', 10).attr('y', 4).attr('width', lw).attr('height', lh).style('fill', `url(#${gid})`);
+  const lx = d3.scaleLinear().domain([0, 65]).range([10, 10 + lw]);
+  leg.append('g').attr('class', 'axis').attr('transform', `translate(0,${4 + lh})`).call(d3.axisBottom(lx).tickValues([0, 20, 40, 60]).tickFormat((v) => v + '%').tickSize(3));
 });
 
 dash.draw('trend', (el) => {
