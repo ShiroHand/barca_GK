@@ -1114,3 +1114,15 @@ match_id,comp,date,opponent,venue,minute,bar_score,opp_before,numbers,shooter,sh
 35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,36.17,19,12,shorthanded,Arnau Fernández Plana,LB,9m_R,9m,GOAL,1,0,Novaković,inferred,1
 35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,38.32,20,13,even,Gonzalo Pérez Martinez,RW,wing_R,wing,SAVE,1,1,Novaković,recorded,1
 35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,38.7,20,13,even,Javier  Olivares Sanz,CB,6m_C,6m,GOAL,1,0,Novaković,inferred,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,40.05,21,14,even,Diego Olba Macho,LW,7m,7m,GOAL,1,0,Novaković,inferred,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,41.23,21,15,even,Gabriel Navarro Simón,RB,9m_R,9m,GOAL,1,0,Novaković,inferred,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,42.65,22,16,even,Jakob Pelko,RW,wing_R,wing,GOAL,1,0,Novaković,inferred,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,43.85,23,17,even,Antonio Capitán Barjola,LB,6m_C,6m,SAVE,1,1,Novaković,recorded,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,44.42,24,17,even,Gabriel Navarro Simón,RB,9m_C,9m,GOAL,1,0,Novaković,inferred,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,45.2,24,18,even,Javier  Olivares Sanz,CB,9m_C,9m,GOAL,1,0,Novaković,inferred,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,47.78,26,19,even,Arnau Fernández Plana,LB,,unknown,MISS,0,0,,,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,50.03,28,19,even,Arnau Fernández Plana,LB,9m_C,9m,GOAL,1,0,Novaković,inferred,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,51.37,28,20,even,Macrino Pérez Sanmartin,RB,,unknown,MISS,0,0,,,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,52.27,29,20,even,Francisco Thomas  Joosten Montoya,LB,9m_C,9m,SAVE,1,1,Novaković,recorded,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,52.6,29,20,even,Diego Olba Macho,LW,wing_L,wing,SAVE,1,1,Novaković,recorded,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,53.4,29,20,even,Diego Olba Macho,LW,6m_L,6m,GOAL,1,0,Novaković,inferred,1
