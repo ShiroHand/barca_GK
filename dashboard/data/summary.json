@@ -1,0 +1,24 @@
+{
+  "matches": {
+    "ASOBAL": 12,
+    "CL": 10
+  },
+  "last_match": "2026-12-09",
+  "on_target_shots": 920,
+  "model": {
+    "n_shots": 863,
+    "n_matches": 22
+  },
+  "validation_mismatches": [
+    {
+      "comp": "ASOBAL",
+      "match_id": "35405692",
+      "gk": "Hernández",
+      "official_saves": 12,
+      "official_faced": 25,
+      "pbp_saves": 12,
+      "pbp_faced": 26,
+      "ok": false
+    }
+  ]
+}

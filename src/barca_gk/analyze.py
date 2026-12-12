@@ -1,0 +1,132 @@
+"""Summaries, save rates by condition, and the logistic model."""
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+GKS = ["Hernández", "Hallgrímsson", "Novaković"]
+
+FACTORS = ["zone", "zone_group", "shooter_pos", "time_band", "diff_band", "numbers", "stint_band",
+           "shot_in_stint_band", "prev_band", "gap_band", "venue", "comp"]
+LEVEL_ORDER = {
+    "zone": ["6m_L", "6m_C", "6m_R", "9m_L", "9m_C", "9m_R", "wing_L", "wing_R", "7m", "own_half"],
+    "zone_group": ["6m", "9m", "wing", "7m", "own", "unknown"],
+    "shooter_pos": ["LW", "LB", "CB", "RB", "RW", "PV", "GK"],
+    "time_band": ["0-10", "10-20", "20-30", "30-40", "40-50", "50-60"],
+    "diff_band": ["trailing", "0_to_2", "3_to_5", "6_plus"],
+    "numbers": ["even", "shorthanded", "powerplay"],
+    "stint_band": ["0-10", "10-20", "20-30", "30+"],
+    "shot_in_stint_band": ["1-5", "6-10", "11-20", "21+"],
+    "prev_band": ["prev_save", "prev_goal"],
+    "gap_band": ["under_1min", "1_to_3min", "over_3min"],
+    "venue": ["home", "away"],
+    "comp": ["ASOBAL", "CL"],
+}
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return (np.nan, np.nan)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (c - h, c + h)
+
+
+def _rate(sub):
+    n, k = len(sub), int(sub.saved.sum())
+    lo, hi = wilson(k, n)
+    return dict(shots=n, saves=k, sv_pct=round(100 * k / n, 1) if n else np.nan,
+                ci_lo=round(100 * lo, 1) if n else np.nan, ci_hi=round(100 * hi, 1) if n else np.nan)
+
+
+def on_target(S):
+    return S[S.on_target].copy()
+
+
+def match_table(S, M):
+    OT = on_target(S)
+    rows = []
+    for (mid, gk), g in OT.groupby(["match_id", "gk"]):
+        m = M[M.match_id == mid].iloc[0]
+        p = g[g.zone == "7m"]
+        rows.append(dict(key=f"{mid}_{gk}", match_id=mid, date=m.date, comp=m.comp, round=m["round"],
+                         opponent=m.opponent, venue="home" if m.bar_home else "away",
+                         final_bar_opp=f"{m.final_bar}-{m.final_opp}", gk=gk, **{k: v for k, v in _rate(g).items() if k in ("shots", "saves", "sv_pct")},
+                         pen_shots=len(p), pen_saves=int(p.saved.sum()),
+                         first_min=round(g.minute.min(), 1), last_min=round(g.minute.max(), 1)))
+    return pd.DataFrame(rows).sort_values(["date", "gk"])
+
+
+def season_table(S):
+    OT = on_target(S)
+    rows = []
+    groups = list(OT.groupby(["comp", "gk"])) + [(("ALL", gk), g) for gk, g in OT.groupby("gk")]
+    for (comp, gk), g in groups:
+        for subset, sub in [("all", g), ("no7m", g[g.zone != "7m"]), ("7m", g[g.zone == "7m"])]:
+            rows.append(dict(key=f"{comp}_{gk}_{subset}", comp=comp, gk=gk, subset=subset,
+                             matches=g.match_id.nunique(), **_rate(sub)))
+    return pd.DataFrame(rows)
+
+
+def condition_table(S):
+    OT = on_target(S)
+    rows = []
+    for gk_lab, base in [("ALL", OT)] + [(g, OT[OT.gk == g]) for g in GKS]:
+        for f in FACTORS:
+            order = LEVEL_ORDER.get(f, [])
+            for lev, sub in base.groupby(f):
+                rows.append(dict(key=f"{gk_lab}_{f}_{lev}", gk=gk_lab, factor=f, level=str(lev),
+                                 order=order.index(lev) if lev in order else 99, **_rate(sub)))
+    return pd.DataFrame(rows).sort_values(["gk", "factor", "order", "level"])
+
+
+MODEL_FORMULA = ("saved ~ C(gk, Treatment('Hernández')) + C(comp, Treatment('ASOBAL')) + C(zone, Treatment('9m_C'))"
+                 " + C(time_band, Treatment('0-10')) + C(diff_band, Treatment('0_to_2')) + C(numbers, Treatment('even'))"
+                 " + stint10 + prev_s + gap_long + C(venue, Treatment('away'))")
+
+
+def model_table(S):
+    """Logistic regression of a save on shot zone and game context.
+
+    Shots: on target, known GK, zone in 6m / 9m / wing (7m and unknown zone left out).
+    Standard errors are cluster-robust by match.
+    """
+    M = on_target(S)
+    M = M[M.zone_group.isin(["6m", "9m", "wing"]) & M.gk.isin(GKS)].copy()
+    M["stint10"] = M.min_in_stint / 10
+    M["gap_long"] = (M.gap_prev_s > 180).astype(int)
+    M["prev_s"] = M.prev_saved.fillna(0.5)  # first shot after entering: neutral
+    fit = smf.glm(MODEL_FORMULA, data=M, family=sm.families.Binomial()).fit(
+        cov_type="cluster", cov_kwds={"groups": pd.factorize(M.match_id)[0]})
+    ci = fit.conf_int()
+    out = pd.DataFrame({"term_raw": fit.params.index, "OR": np.exp(fit.params.values),
+                        "lo": np.exp(ci[0].values), "hi": np.exp(ci[1].values), "p": fit.pvalues.values})
+    out = out[out.term_raw != "Intercept"].copy()
+
+    def code(t):
+        import re
+        m = re.match(r"C\((\w+), Treatment\('([^']+)'\)\)\[T\.([^\]]+)\]", t)
+        if m:
+            return f"{m.group(1)}:{m.group(3)}:{m.group(2)}"  # factor:level:reference
+        return f"{t}::"
+    out["term"] = out.term_raw.map(code)
+    out[["OR", "lo", "hi"]] = out[["OR", "lo", "hi"]].round(3)
+    out["p"] = out.p.round(4)
+    meta = dict(n_shots=int(len(M)), n_matches=int(M.match_id.nunique()))
+    return out[["term", "OR", "lo", "hi", "p"]].reset_index(drop=True), meta
+
+
+def validate(S, M):
+    """Compare play-by-play goalkeeper counts with the official box scores."""
+    OT = on_target(S)
+    rows = []
+    for m in M.itertuples():
+        for gk, (sv, fc) in (m.official or {}).items():
+            g = OT[(OT.match_id == m.match_id) & (OT.gk == gk)]
+            rows.append(dict(comp=m.comp, match_id=m.match_id, gk=gk, official_saves=sv, official_faced=fc,
+                             pbp_saves=int(g.saved.sum()), pbp_faced=len(g)))
+    V = pd.DataFrame(rows)
+    V["ok"] = (V.official_saves == V.pbp_saves) & (V.official_faced == V.pbp_faced)
+    return V
