@@ -1,23 +1,24 @@
-comp,match_id,round,date,opponent,bar_home,final_bar,final_opp,attribution
-CL,202711020101049,GP,2026-10-22,Montpellier Handball,True,40,34,
-CL,202711020101050,GP,2026-09-17,Montpellier Handball,False,28,27,
-CL,202711020101051,GP,2026-10-08,Dinamo Bucuresti,True,34,27,
-CL,202711020101052,GP,2026-10-15,Dinamo Bucuresti,False,36,22,
-CL,202711020101053,GP,2026-09-09,SAH - Aarhus,True,39,28,
-CL,202711020101054,GP,2026-10-29,SAH - Aarhus,False,30,27,
-CL,202711020103027,MR,2026-11-19,Industria Kielce,False,32,24,
-CL,202711020103030,MR,2026-11-26,GOG,True,35,28,
-CL,202711020103033,MR,2026-12-03,Sporting Clube de Portugal,False,33,32,
-CL,202711020103035,MR,2026-12-09,SC Magdeburg,True,32,34,
-ASOBAL,35405604,J1,2026-09-11,Dicorpebal Logroño La Rioja,False,47,32,1 optimal assignment(s)
-ASOBAL,35405617,J2,2026-09-20,Cajasol Ángel Ximénez P. Genil,False,39,27,1 optimal assignment(s)
-ASOBAL,35405620,J3,2026-11-10,BM Caserío Ciudad Real,True,33,18,1 optimal assignment(s)
-ASOBAL,35405632,J4,2026-10-03,HORNEO BM. Alicante,True,46,31,1 optimal assignment(s)
-ASOBAL,35405636,J5,2026-10-11,Tubos Aranda Villa de Aranda,False,39,33,1 optimal assignment(s)
-ASOBAL,35405648,J6,2026-10-18,Frigoríficos del Morrazo,False,37,28,1 optimal assignment(s)
-ASOBAL,35405652,J7,2026-10-23,REBI Balonmano Cuenca,True,45,27,1 optimal assignment(s)
-ASOBAL,35405660,J8,2026-11-01,Fraikin BM. Granollers,False,36,25,1 optimal assignment(s)
-ASOBAL,35405668,J9,2026-11-13,Cajasol Sevilla Bm. Proin,True,37,28,1 optimal assignment(s)
-ASOBAL,35405678,J10,2026-11-21,IRUDEK Bidasoa Irun,False,42,25,1 optimal assignment(s)
-ASOBAL,35405684,J11,2026-11-28,Viveros Herol BM. Nava,True,42,33,1 optimal assignment(s)
-ASOBAL,35405692,J12,2026-12-05,Recoletas Salud At. Valladolid,True,40,25,14 optimal assignment(s)
+comp,match_id,round,date,opponent,bar_home,final_bar,final_opp,attribution,live
+CL,202711020101049,GP,2026-10-22,Montpellier Handball,True,40,34,,False
+CL,202711020101050,GP,2026-09-17,Montpellier Handball,False,28,27,,False
+CL,202711020101051,GP,2026-10-08,Dinamo Bucuresti,True,34,27,,False
+CL,202711020101052,GP,2026-10-15,Dinamo Bucuresti,False,36,22,,False
+CL,202711020101053,GP,2026-09-09,SAH - Aarhus,True,39,28,,False
+CL,202711020101054,GP,2026-10-29,SAH - Aarhus,False,30,27,,False
+CL,202711020103027,MR,2026-11-19,Industria Kielce,False,32,24,,False
+CL,202711020103030,MR,2026-11-26,GOG,True,35,28,,False
+CL,202711020103033,MR,2026-12-03,Sporting Clube de Portugal,False,33,32,,False
+CL,202711020103035,MR,2026-12-09,SC Magdeburg,True,32,34,,False
+ASOBAL,35405604,J1,2026-09-11,Dicorpebal Logroño La Rioja,False,47,32,1 optimal assignment(s),False
+ASOBAL,35405617,J2,2026-09-20,Cajasol Ángel Ximénez P. Genil,False,39,27,1 optimal assignment(s),False
+ASOBAL,35405620,J3,2026-11-10,BM Caserío Ciudad Real,True,33,18,1 optimal assignment(s),False
+ASOBAL,35405632,J4,2026-10-03,HORNEO BM. Alicante,True,46,31,1 optimal assignment(s),False
+ASOBAL,35405636,J5,2026-10-11,Tubos Aranda Villa de Aranda,False,39,33,1 optimal assignment(s),False
+ASOBAL,35405648,J6,2026-10-18,Frigoríficos del Morrazo,False,37,28,1 optimal assignment(s),False
+ASOBAL,35405652,J7,2026-10-23,REBI Balonmano Cuenca,True,45,27,1 optimal assignment(s),False
+ASOBAL,35405660,J8,2026-11-01,Fraikin BM. Granollers,False,36,25,1 optimal assignment(s),False
+ASOBAL,35405668,J9,2026-11-13,Cajasol Sevilla Bm. Proin,True,37,28,1 optimal assignment(s),False
+ASOBAL,35405678,J10,2026-11-21,IRUDEK Bidasoa Irun,False,42,25,1 optimal assignment(s),False
+ASOBAL,35405684,J11,2026-11-28,Viveros Herol BM. Nava,True,42,33,1 optimal assignment(s),False
+ASOBAL,35405692,J12,2026-12-05,Recoletas Salud At. Valladolid,True,40,25,14 optimal assignment(s),False
+ASOBAL,35405707,J13,2026-12-12,Fertiberia Puerto Sagunto,False,14,9,1 optimal assignment(s),True
