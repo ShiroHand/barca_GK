@@ -20,7 +20,7 @@ const gkTimeInput = (which) => (ev) => {
   const t0 = document.querySelector('#gk-t0'), t1 = document.querySelector('#gk-t1');
   if (!t0 || !t1) return;
   let a = +t0.value, b = +t1.value;
-  if (a > b - 1) { if (which === 0) { a = b - 1; t0.value = a; } else { b = a + 1; t1.value = b; } }
+  if (a > b - 10) { if (which === 0) { a = b - 10; t0.value = a; } else { b = a + 10; t1.value = b; } }
   document.querySelectorAll('.gk-range-fill').forEach((f) => { f.style.left = (a / 60 * 100) + '%'; f.style.width = ((b - a) / 60 * 100) + '%'; });
   dash.setParams({court_from: a, court_to: b});
   document.querySelectorAll('[data-cpreset]').forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.cpreset === `${a}-${b}`)));
@@ -185,11 +185,14 @@ dash.draw('timeline', (el) => {
   const svg = d3.select(el).append('svg').attr('role', 'img')
     .attr('aria-label', ({ja: 'GK別の枠内シュートの結果と累積セーブ率', en: 'Shots on target and running save percentage', es: 'Lanzamientos a puerta y % de paradas acumulado'})[gkUI.lang]);
   const labels = svg.append('g');
-  lanes.forEach((k) => labels.append('text').style('font-size', '12px').text(laneLabel(k)));
+  const blocks = gks.map((g) => ({g, zs: [...gkZones, 'own_half', 'unknown'].filter((z) => shots.some((s) => s.gk === g && (s.zone || 'unknown') === z))}));
+  [...lanes.map(laneLabel), ...blocks.flatMap((b) => b.zs.map(gkLv))].forEach((t) => labels.append('text').style('font-size', '12px').text(t));
   let lw = 0; labels.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
   labels.remove();
-  const m = {l: Math.max(70, Math.ceil(lw) + 14), r: 16, t: 8, b: 30};
-  const H = m.t + lanes.length * laneH + 24 + lineH + m.b;
+  const m = {l: Math.max(70, Math.ceil(lw) + 14), r: 44, t: 8, b: 30};
+  const subH = 20, headH = 24, gap = 50;
+  const blocksH = blocks.reduce((t, b) => t + headH + b.zs.length * subH, 0);
+  const H = m.t + lanes.length * laneH + 24 + lineH + (blocks.length ? gap + blocksH + 26 : 0) + m.b;
   svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
   const x = d3.scaleLinear().domain([0, 60]).range([m.l, W - m.r]);
   const tip = gkTip(el);
@@ -206,7 +209,7 @@ dash.draw('timeline', (el) => {
     svg.append('text').attr('x', m.l - 8).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('fill', 'var(--color-fg)').style('font-size', '12px').text(laneLabel(k));
     if (byZone) {
       const sv = inLane.filter((s) => s.saved).length;
-      svg.append('text').attr('x', W - m.r).attr('y', yy - laneH / 2 + 3).attr('text-anchor', 'end').attr('dy', '0.7em').style('font-size', '10px').text(`${sv}/${inLane.length}`);
+      svg.append('text').attr('x', W - 2).attr('y', yy).attr('text-anchor', 'end').attr('dy', '0.35em').style('font-size', '10px').text(`${sv}/${inLane.length}`);
     }
     svg.append('g').selectAll('path').data(inLane).join('path')
       .attr('transform', (s) => `translate(${x(s.minute)},${yy})`)
@@ -232,6 +235,31 @@ dash.draw('timeline', (el) => {
   });
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${yLine0 + lineH})`)
     .call(d3.axisBottom(x).tickValues([0, 10, 20, 30, 40, 50, 60]).tickFormat((v) => v + "'"));
+  // below: one block per goalkeeper, one row per shot zone
+  if (blocks.length) {
+    let yb = yLine0 + lineH + gap;
+    const yTop = yb;
+    svg.append('text').attr('x', 0).attr('y', yb - 12).style('font-size', '12px').style('font-weight', 600).style('fill', 'var(--color-fg)').text(L.byGkZone);
+    blocks.forEach(({g, zs}) => {
+      const gs = shots.filter((s) => s.gk === g);
+      svg.append('text').attr('x', 0).attr('y', yb + headH / 2).attr('dy', '0.35em').style('font-size', '12px').style('font-weight', 600).style('fill', gkColor(g)).text(g);
+      svg.append('text').attr('x', W - 2).attr('y', yb + headH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').style('font-weight', 600).text(`${gs.filter((s) => s.saved).length}/${gs.length}`);
+      yb += headH;
+      zs.forEach((z) => {
+        const yy = yb + subH / 2;
+        const inLane = gs.filter((s) => (s.zone || 'unknown') === z);
+        svg.append('line').attr('x1', x(0)).attr('x2', x(60)).attr('y1', yy).attr('y2', yy).style('stroke', 'var(--cds-chart-grid)');
+        svg.append('text').attr('x', m.l - 8).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--color-fg)').text(gkLv(z));
+        svg.append('text').attr('x', W - 2).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').text(`${inLane.filter((s) => s.saved).length}/${inLane.length}`);
+        svg.append('g').selectAll('circle').data(inLane).join('circle').attr('cx', (s) => x(s.minute)).attr('cy', yy).attr('r', 4.5)
+          .style('fill', (s) => s.saved ? gkColor(g) : 'var(--color-bg)').style('stroke', gkColor(g)).style('stroke-width', 1.5)
+          .on('pointerenter pointermove', showShot).on('pointerleave', () => tip.hide());
+        yb += subH;
+      });
+    });
+    svg.append('line').attr('x1', x(30)).attr('x2', x(30)).attr('y1', yTop).attr('y2', yb).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${yb})`).call(d3.axisBottom(x).tickValues([0, 10, 20, 30, 40, 50, 60]).tickFormat((v) => v + "'"));
+  }
   if (!shots.length) svg.append('text').attr('x', W / 2).attr('y', 40).attr('text-anchor', 'middle').text(L.noshots);
 });
 
