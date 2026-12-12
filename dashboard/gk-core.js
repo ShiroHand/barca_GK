@@ -1,4 +1,4 @@
-window.gkUI = window.gkUI || {match: null, gk: 'ALL', factor: 'zone', lang: 'ja'};
+window.gkUI = {match: null, gk: 'ALL', factor: 'zone', lang: 'ja'};
 try { const l = localStorage.getItem('gk-lang'); if (l === 'en' || l === 'ja') gkUI.lang = l; } catch (e) {}
 window.gkI18n = {
   ja: {
@@ -36,7 +36,7 @@ window.gkI18n = {
       home: 'home', away: 'away'}
   }
 };
-window.gkL = () => gkI18n[gkUI.lang];
+window.gkL = () => gkI18n[gkUI.lang] || gkI18n.ja;
 window.gkLv = (v) => gkL().levels[v] ?? v;
 window.gkColor = function (gk) {
   const m = {'Hernández': 0, 'Hallgrímsson': 1, 'Novaković': 2};
@@ -68,5 +68,4 @@ window.gkDraws = ['v', 'legend-tl', 'legend-trend', 'match-select', 'match-detai
 window.gkApplyLang = function () {
   document.querySelectorAll('.gk-t[lang]').forEach((el) => { el.hidden = el.getAttribute('lang') !== gkUI.lang; });
   document.querySelectorAll('[data-setlang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setlang === gkUI.lang)));
-  document.querySelectorAll('#takeaway').forEach((p) => p.setAttribute('lang', gkUI.lang));
 };
