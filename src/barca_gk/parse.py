@@ -51,7 +51,7 @@ def _ath(c):
 
 def parse_ehf():
     shots, susp, matches = [], [], []
-    for f in sorted((C.RAW / "ehf").glob("*.json")):
+    for f in sorted(p for p in (C.RAW / "ehf").glob("*.json") if not p.name.startswith("_")):
         mid = f.stem
         d = json.loads(f.read_text())
         ev = d["events"][0] if isinstance(d["events"], list) else d["events"]
@@ -282,7 +282,9 @@ def build():
     S = pd.concat([se, sa], ignore_index=True)
     SU = pd.concat([sue, sua], ignore_index=True)
     M = pd.DataFrame(me + ma)
-    S = S.merge(M[["match_id", "round", "date", "opponent", "bar_home"]], on="match_id", how="left")
+    from .fetch import live_ids
+    M["live"] = M.match_id.astype(str).isin(live_ids())
+    S = S.merge(M[["match_id", "round", "date", "opponent", "bar_home", "live"]], on="match_id", how="left")
     S["final_score"] = S.match_id.map({r.match_id: f"{r.final_bar}-{r.final_opp}" for r in M.itertuples()})
     if "gk_prob" not in S:
         S["gk_prob"] = np.nan

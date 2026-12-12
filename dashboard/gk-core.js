@@ -3,6 +3,7 @@ try { const l = localStorage.getItem('gk-lang'); if (['ja', 'en', 'es'].includes
 window.gkI18n = {
   ja: {
     byGkZone: '選手別・シュート位置別',
+    live: '試合中',
     compAll: 'すべて', allMatches: '全試合', nMatches: (n) => `${n}試合を選択`, selectAll: '全選択', clearAll: '最新試合のみ',
     ALL: '全GK', all: '全シュート', save: 'セーブ', goal: '失点', inferred: '推定', recorded: '記録',
     cum: '累積セーブ率', noshots: 'この試合の枠内シュート記録がありません',
@@ -23,6 +24,7 @@ window.gkI18n = {
   },
   en: {
     byGkZone: 'By goalkeeper and shot zone',
+    live: 'LIVE',
     compAll: 'All', allMatches: 'All matches', nMatches: (n) => `${n} matches selected`, selectAll: 'Select all', clearAll: 'Latest only',
     ALL: 'All goalkeepers', all: 'all shots', save: 'save', goal: 'goal', inferred: 'inferred', recorded: 'recorded',
     cum: 'Running save %', noshots: 'No shots on target recorded for this match',
@@ -43,6 +45,7 @@ window.gkI18n = {
   },
   es: {
     byGkZone: 'Por portero y zona',
+    live: 'EN DIRECTO',
     compAll: 'Todas', allMatches: 'Todos los partidos', nMatches: (n) => `${n} partidos seleccionados`, selectAll: 'Marcar todos', clearAll: 'Solo el último',
     ALL: 'Todos los porteros', all: 'todos los lanzamientos', save: 'parada', goal: 'gol', inferred: 'inferido', recorded: 'registrado',
     cum: '% de paradas acumulado', noshots: 'No hay lanzamientos a puerta registrados en este partido',

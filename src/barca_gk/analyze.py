@@ -53,7 +53,7 @@ def match_table(S, M):
         p = g[g.zone == "7m"]
         rows.append(dict(key=f"{mid}_{gk}", match_id=mid, date=m.date, comp=m.comp, round=m["round"],
                          opponent=m.opponent, venue="home" if m.bar_home else "away",
-                         final_bar_opp=f"{m.final_bar}-{m.final_opp}", gk=gk, **{k: v for k, v in _rate(g).items() if k in ("shots", "saves", "sv_pct")},
+                         final_bar_opp=f"{m.final_bar}-{m.final_opp}", live=int(bool(m.get("live", False))), gk=gk, **{k: v for k, v in _rate(g).items() if k in ("shots", "saves", "sv_pct")},
                          pen_shots=len(p), pen_saves=int(p.saved.sum()),
                          first_min=round(g.minute.min(), 1), last_min=round(g.minute.max(), 1)))
     return pd.DataFrame(rows).sort_values(["date", "gk"])

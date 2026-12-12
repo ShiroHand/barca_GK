@@ -40,7 +40,7 @@ dash.calc('court_stats', {
   fn: (shots) => {
     const p = gkCourtP();
     const keep = shots.filter((r) => r.on_target === '1' && r.gk && (p.comp === 'ALL' || r.comp === p.comp) &&
-      (!p.matches.length || p.matches.includes(String(r.match_id))) && +r.minute >= p.from && (p.to >= 60 || +r.minute < p.to));
+      (p.matches.length ? p.matches.includes(String(r.match_id)) : r.live !== '1') && +r.minute >= p.from && (p.to >= 60 || +r.minute < p.to));
     const wilson = (k, n) => {
       const z = 1.96, ph = k / n, d = 1 + z * z / n, c = (ph + z * z / (2 * n)) / d, h = z * Math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / d;
       return [c - h, c + h];
@@ -74,6 +74,7 @@ dash.draw('court-matches', (el) => {
   d.data.forEach((r) => { if (!seen.has(r.match_id) && (p.comp === 'ALL' || r.comp === p.comp)) seen.set(r.match_id, r); });
   const list = [...seen.values()].sort((a, b) => d3.descending(a.date, b.date));
   const chosen = new Set(p.matches);
+  const fin = list.filter((x) => x.live !== '1').map((x) => String(x.match_id));
   const bar = document.createElement('div'); bar.className = 'gk-pick-bar';
   const mk = (txt, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.onclick = fn; return b; };
   bar.append(mk(L.selectAll, () => dash.setParams({court_matches: []})), mk(L.clearAll, () => dash.setParams({court_matches: [list[0]?.match_id].filter(Boolean)})));
@@ -81,13 +82,13 @@ dash.draw('court-matches', (el) => {
   list.forEach((r) => {
     const lab = document.createElement('label'); lab.className = 'gk-pick-item';
     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = r.match_id;
-    cb.checked = !chosen.size || chosen.has(String(r.match_id));
+    cb.checked = chosen.size ? chosen.has(String(r.match_id)) : r.live !== '1';
     cb.onchange = () => {
-      const all = list.map((x) => String(x.match_id));
-      let cur = chosen.size ? new Set(chosen) : new Set(all);
+      let cur = chosen.size ? new Set(chosen) : new Set(fin);
       if (cb.checked) cur.add(String(r.match_id)); else cur.delete(String(r.match_id));
       if (!cur.size) { cb.checked = true; return; }
-      dash.setParams({court_matches: cur.size === all.length ? [] : [...cur]});
+      const isDefault = cur.size === fin.length && fin.every((id) => cur.has(id));
+      dash.setParams({court_matches: isDefault ? [] : [...cur]});
     };
     lab.append(cb, ' ' + gkMatchLabel(r));
     el.appendChild(lab);
@@ -104,8 +105,9 @@ dash.calc('coverage', {
   title: 'Matches covered',
   description: 'Number of matches per competition and the latest match date in the per-match table.',
   fn: (gk_match) => {
-    const ids = (c) => new Set(gk_match.filter((r) => r.comp === c).map((r) => r.match_id)).size;
-    return [{id: 1, asobal_matches: ids('ASOBAL'), cl_matches: ids('CL'), last_date: d3.max(gk_match, (r) => r.date) || ''}];
+    const fin = gk_match.filter((r) => r.live !== '1');
+    const ids = (c) => new Set(fin.filter((r) => r.comp === c).map((r) => r.match_id)).size;
+    return [{id: 1, asobal_matches: ids('ASOBAL'), cl_matches: ids('CL'), last_date: d3.max(fin, (r) => r.date) || ''}];
   }
 });
 
@@ -135,7 +137,7 @@ dash.draw('legend-trend', (el) => {
   }));
 });
 
-window.gkMatchLabel = (r) => `${r.date} ${r.comp} ${r.round} ${r.venue === 'home' ? 'vs' : '@'} ${r.opponent} (${r.final_bar_opp})`;
+window.gkMatchLabel = (r) => `${r.live === '1' ? '● ' + gkL().live + ' ' : ''}${r.date} ${r.comp} ${r.round} ${r.venue === 'home' ? 'vs' : '@'} ${r.opponent} (${r.final_bar_opp})`;
 
 dash.draw('match-select', (sel) => {
   const d = dash.data('gk_match');
@@ -342,7 +344,7 @@ dash.draw('trend', (el) => {
   el.replaceChildren();
   if (d.status === 'error') { el.textContent = L.loadfail; return; }
   if (d.status !== 'ok') { el.textContent = '—'; return; }
-  const rows = d.data.map((r) => ({...r, dt: new Date(r.date + 'T12:00:00Z'), sv: +r.sv_pct, n: +r.shots}));
+  const rows = d.data.filter((r) => r.live !== '1').map((r) => ({...r, dt: new Date(r.date + 'T12:00:00Z'), sv: +r.sv_pct, n: +r.shots}));
   const W = el.clientWidth || 600, H = 260, m = {l: 44, r: 16, t: 10, b: 30};
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', gkUI.lang === 'ja' ? '試合別セーブ率の推移' : 'Save percentage by match');
   const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.dt)).nice().range([m.l, W - m.r]);
@@ -450,7 +452,7 @@ dash.draw('match-table', (tb) => {
   const F = [['date', ''], ['comp', ''], ['round', ''], ['opponent', ''], ['venue', ''], ['final_bar_opp', ''], ['gk', ''], ['shots', 'n'], ['saves', 'n'], ['sv_pct', 'n'], ['pen_saves', 'n'], ['pen_shots', 'n']];
   tb.replaceChildren(...rows.map((r) => {
     const tr = document.createElement('tr'); tr.dataset.key = r.key;
-    F.forEach(([f, c]) => { const td = document.createElement('td'); td.textContent = f === 'venue' ? gkLv(r[f]) : r[f]; if (c) td.className = c; tr.appendChild(td); });
+    F.forEach(([f, c]) => { const td = document.createElement('td'); td.textContent = f === 'venue' ? gkLv(r[f]) : f === 'final_bar_opp' && r.live === '1' ? `${r[f]} (${gkL().live})` : r[f]; if (c) td.className = c; tr.appendChild(td); });
     return tr;
   }));
 });

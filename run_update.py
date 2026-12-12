@@ -1,6 +1,6 @@
 """Update everything: download new matches, rebuild the shot table, recompute the analysis.
 
-    python run_update.py            # fetch new finished matches, then rebuild
+    python run_update.py            # fetch new matches (a match in progress too), then rebuild
     python run_update.py --no-fetch # rebuild from the cached files only
     python run_update.py --refetch  # download every match again
 """
@@ -25,18 +25,21 @@ def main():
         print(f"new matches downloaded: {len(new)}")
 
     S, M = parse.build()
+    # A match still in progress shows in the per-match views; season tables, conditions and the model
+    # use finished matches only.
+    SF, MF = S[~S.live].copy(), M[~M.live].copy()
     C.PROCESSED.mkdir(parents=True, exist_ok=True)
     C.DASH_DATA.mkdir(parents=True, exist_ok=True)
 
-    V = analyze.validate(S, M)
+    V = analyze.validate(SF, MF)
     V.to_csv(C.PROCESSED / "validation_vs_official.csv", index=False)
     S.to_csv(C.PROCESSED / "shots_against_barca.csv", index=False)
     M.drop(columns=["official"]).to_csv(C.PROCESSED / "matches.csv", index=False)
 
     mt = analyze.match_table(S, M)
-    se = analyze.season_table(S)
-    co = analyze.condition_table(S)
-    mo, meta = analyze.model_table(S)
+    se = analyze.season_table(SF)
+    co = analyze.condition_table(SF)
+    mo, meta = analyze.model_table(SF)
     mo["n_shots"], mo["n_matches"] = meta["n_shots"], meta["n_matches"]
     for name, df in [("gk_match", mt), ("gk_season", se), ("conditions", co), ("model", mo)]:
         df.to_csv(C.PROCESSED / f"{name}.csv", index=False)
@@ -44,16 +47,18 @@ def main():
 
     # compact shot file for the dashboard's timeline
     cols = ["match_id", "comp", "date", "opponent", "venue", "minute", "bar_score", "opp_before", "numbers",
-            "shooter", "shooter_pos", "zone", "zone_group", "result", "on_target", "saved", "gk", "gk_src"]
+            "shooter", "shooter_pos", "zone", "zone_group", "result", "on_target", "saved", "gk", "gk_src", "live"]
     sh = S[cols].copy()
     sh["on_target"] = sh.on_target.astype(int)
+    sh["live"] = sh.live.astype(int)
     sh["minute"] = sh.minute.round(2)
     sh.to_csv(C.DASH_DATA / "shots.csv", index=False)
 
     summary = dict(
-        matches={c: int((M.comp == c).sum()) for c in ["ASOBAL", "CL"]},
-        last_match=str(M.date.max()),
-        on_target_shots=int(S.on_target.sum()),
+        matches={c: int((MF.comp == c).sum()) for c in ["ASOBAL", "CL"]},
+        last_match=str(MF.date.max()),
+        live_matches=M.loc[M.live, ["match_id", "comp", "date", "opponent"]].astype(str).to_dict("records"),
+        on_target_shots=int(SF.on_target.sum()),
         model=meta,
         validation_mismatches=V.loc[~V.ok].to_dict("records"),
     )

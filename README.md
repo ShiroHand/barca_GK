@@ -20,6 +20,10 @@ GitHub Actions（`.github/workflows/update.yml`）が毎週月・木に同じ処
 
 GitHub Actions runs the same command every Monday and Thursday and commits any new data; it can also be started by hand from the Actions tab.
 
+試合中に手動で実行すると、その時点までのデータを「試合中」として取り込みます。試合中の試合は試合別の表示にだけ出し、シーズン成績・条件別・回帰には試合終了後に加えます。実行のたびに取り直し、終了後の実行で確定版に置き換わります。
+
+Run by hand during a match, the update takes in the match so far as live. A live match appears in the per-match views only and joins the season figures, conditions and model once it has finished; each run fetches it again, and the first run after the final whistle replaces it with the final version.
+
 公開ページは `.github/workflows/pages.yml` が作ります。データ更新が成功した後と、`dashboard/`・`site/` を変更してプッシュした時に、`build_site.py` でページを組み立てて GitHub Pages に載せ直します。
 
 The public page is built by `.github/workflows/pages.yml`: after each successful data update, and on every push that changes `dashboard/` or `site/`, `build_site.py` assembles it and republishes it to GitHub Pages.
