@@ -6,11 +6,6 @@ document.querySelectorAll('[data-setlang]').forEach((b) => b.addEventListener('c
   gkApplyLang();
   gkDraws.forEach((n) => dash.draw(n));
 }));
-document.querySelectorAll('[data-tlmode]').forEach((b) => b.addEventListener('click', () => {
-  gkUI.tlMode = b.dataset.tlmode;
-  gkApplyLang();
-  dash.draw('timeline');
-}));
 // court filters
 document.querySelectorAll('[data-ccomp]').forEach((b) => b.addEventListener('click', () => {
   dash.setParams({court_comp: b.dataset.ccomp, court_matches: []});
