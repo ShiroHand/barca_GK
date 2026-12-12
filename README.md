@@ -4,7 +4,8 @@ FC Barcelona（ハンドボール）のGKのセーブ状況を、Liga ASOBAL と
 
 Save analysis of FC Barcelona's handball goalkeepers from the official play-by-play of Liga ASOBAL and the EHF Champions League.
 
-- ダッシュボード / Dashboard: https://claude.ai/artifact/H4gc2Gb5B9i8HpRphF5wuu （日本語 / English / Español）
+- 公開ページ / Public page (GitHub Pages): https://shirohand.github.io/barca_GK/ （日本語 / English / Español）
+- Claude 上のダッシュボード / Dashboard in Claude: https://claude.ai/artifact/H4gc2Gb5B9i8HpRphF5wuu
 
 ## 使い方 / Usage
 
@@ -19,7 +20,11 @@ GitHub Actions（`.github/workflows/update.yml`）が毎週月・木に同じ処
 
 GitHub Actions runs the same command every Monday and Thursday and commits any new data; it can also be started by hand from the Actions tab.
 
-ダッシュボードへの反映手順は [UPDATE.md](UPDATE.md) を参照してください。 / See UPDATE.md for refreshing the dashboard.
+公開ページは `.github/workflows/pages.yml` が作ります。データ更新が成功した後と、`dashboard/`・`site/` を変更してプッシュした時に、`build_site.py` でページを組み立てて GitHub Pages に載せ直します。
+
+The public page is built by `.github/workflows/pages.yml`: after each successful data update, and on every push that changes `dashboard/` or `site/`, `build_site.py` assembles it and republishes it to GitHub Pages.
+
+Claude 上のダッシュボードへの反映手順は [UPDATE.md](UPDATE.md) を参照してください。 / See UPDATE.md for refreshing the dashboard in Claude.
 
 ## 構成 / Layout
 
@@ -34,6 +39,8 @@ GitHub Actions runs the same command every Monday and Thursday and commits any n
 | `data/processed/` | 分析用の表（CSV） / analysis tables |
 | `dashboard/index.html` | ダッシュボードのページ / dashboard page |
 | `dashboard/data/` | ダッシュボードに載せるCSV / CSVs uploaded to the dashboard |
+| `site/` | 公開ページ用の枠・配色・データ読み込み・d3 / Pages shell, theme, data loader and d3 |
+| `build_site.py` | `_site/` に公開ページを組み立てる / builds the public page into `_site/` |
 
 ## 方法の要点 / Method in brief
 
