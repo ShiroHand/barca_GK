@@ -125,7 +125,7 @@ dash.draw('legend-tl', (el) => {
   el.replaceChildren(...['Hernández', 'Hallgrímsson', 'Novaković'].map((g) => {
     const s = document.createElement('span'); const sw = document.createElement('i');
     sw.className = 'gk-swatch'; sw.style.background = gkColor(g); s.append(sw, g); return s;
-  }), (() => { const s = document.createElement('span'); s.textContent = gkL().legendSG; return s; })());
+  }), (() => { const s = document.createElement('span'); s.textContent = gkL().legendSG; return s; })(), (() => { const s = document.createElement('span'); s.textContent = gkL().legendMiss; return s; })());
 });
 
 dash.draw('legend-trend', (el) => {
@@ -173,6 +173,13 @@ dash.draw('timeline', (el) => {
   if (d.status !== 'ok' || !gkUI.match) { el.textContent = '—'; return; }
   const shots = d.data.filter((r) => r.match_id === gkUI.match && r.on_target === '1' && r.gk).map((r) => ({...r, minute: +r.minute, saved: +r.saved}));
   const gks = [...new Set(shots.map((r) => r.gk))];
+  // off-target shots (post or wide): no goalkeeper is recorded, so use the goalkeeper of the nearest earlier shot on target (or the next one)
+  const misses = d.data.filter((r) => r.match_id === gkUI.match && r.result === 'MISS').map((r) => {
+    const t = +r.minute;
+    const prev = shots.filter((s) => s.minute <= t).pop(), next = shots.find((s) => s.minute > t);
+    return {...r, minute: t, gk: (prev || next || {}).gk, miss: true};
+  }).filter((r) => r.gk);
+  const xPath = (r) => `M${-r},${-r}L${r},${r}M${-r},${r}L${r},${-r}`;
   // top rows: one per goalkeeper, or one per shot zone
   const byZone = gkUI.tlMode === 'zone';
   const laneKey = (s) => byZone ? (s.zone || 'unknown') : s.gk;
@@ -182,11 +189,11 @@ dash.draw('timeline', (el) => {
   const svg = d3.select(el).append('svg').attr('role', 'img')
     .attr('aria-label', ({ja: 'GK別の枠内シュートの結果と累積セーブ率', en: 'Shots on target and running save percentage', es: 'Lanzamientos a puerta y % de paradas acumulado'})[gkUI.lang]);
   const labels = svg.append('g');
-  const blocks = gks.map((g) => ({g, zs: [...gkZones, 'own_half', 'unknown'].filter((z) => shots.some((s) => s.gk === g && (s.zone || 'unknown') === z))}));
+  const blocks = gks.map((g) => ({g, zs: [...gkZones, 'own_half', 'unknown'].filter((z) => [...shots, ...misses].some((s) => s.gk === g && (s.zone || 'unknown') === z))}));
   [...lanes.map(laneLabel), ...blocks.flatMap((b) => b.zs.map(gkLv))].forEach((t) => labels.append('text').style('font-size', '12px').text(t));
   let lw = 0; labels.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
   labels.remove();
-  const m = {l: Math.max(70, Math.ceil(lw) + 14), r: 44, t: 8, b: 30};
+  const m = {l: Math.max(70, Math.ceil(lw) + 14), r: 64, t: 8, b: 30};
   const subH = 20, headH = 24, gap = 50;
   const blocksH = blocks.reduce((t, b) => t + headH + b.zs.length * subH, 0);
   const H = m.t + lanes.length * laneH + 24 + lineH + (blocks.length ? gap + blocksH + 26 : 0) + m.b;
@@ -196,7 +203,7 @@ dash.draw('timeline', (el) => {
   const yLine0 = m.t + lanes.length * laneH + 24;
   svg.append('line').attr('x1', x(30)).attr('x2', x(30)).attr('y1', m.t).attr('y2', yLine0 + lineH).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
   const showShot = (ev, s) => tip.show(ev, [
-    `${gkMMSS(s.minute)}  ${s.saved ? L.save : L.goal} (${s.gk}${s.gk_src === 'inferred' ? ' · ' + L.inferred : ''})`,
+    s.miss ? `${gkMMSS(s.minute)}  ${L.miss} (${L.gkInGoal}: ${s.gk})` : `${gkMMSS(s.minute)}  ${s.saved ? L.save : L.goal} (${s.gk}${s.gk_src === 'inferred' ? ' · ' + L.inferred : ''})`,
     `${s.shooter || '?'}${s.shooter_pos ? ' (' + gkLv(s.shooter_pos) + ')' : ''}  ${s.zone ? gkLv(s.zone) : L.zoneUnknown}`,
     `${L.before}: Barça ${s.bar_score} - ${s.opp_before}  ${gkLv(s.numbers)}`]);
   lanes.forEach((k, i) => {
@@ -214,6 +221,12 @@ dash.draw('timeline', (el) => {
       .style('fill', (s) => s.saved ? gkColor(s.gk) : 'var(--color-bg)').style('stroke', (s) => gkColor(s.gk)).style('stroke-width', 1.6)
       .on('pointerenter pointermove', showShot)
       .on('pointerleave', () => tip.hide());
+    if (!byZone) {
+      svg.append('g').selectAll('path').data(misses.filter((s) => s.gk === k)).join('path')
+        .attr('transform', (s) => `translate(${x(s.minute)},${yy})`).attr('d', xPath(4.5))
+        .style('fill', 'none').style('stroke', gkColor(k)).style('stroke-width', 1.8)
+        .on('pointerenter pointermove', showShot).on('pointerleave', () => tip.hide());
+    }
   });
   const y = d3.scaleLinear().domain([0, 100]).range([yLine0 + lineH, yLine0 + 6]);
   svg.append('g').attr('class', 'grid').selectAll('line').data([0, 25, 50, 75, 100]).join('line')
@@ -238,16 +251,20 @@ dash.draw('timeline', (el) => {
     const yTop = yb;
     svg.append('text').attr('x', 0).attr('y', yb - 12).style('font-size', '12px').style('font-weight', 600).style('fill', 'var(--color-fg)').text(L.byGkZone);
     blocks.forEach(({g, zs}) => {
-      const gs = shots.filter((s) => s.gk === g);
+      const gs = shots.filter((s) => s.gk === g), gm = misses.filter((s) => s.gk === g);
+      const tally = (on, off) => `${on.filter((s) => s.saved).length}/${on.length}${off.length ? ' ×' + off.length : ''}`;
       svg.append('text').attr('x', 0).attr('y', yb + headH / 2).attr('dy', '0.35em').style('font-size', '12px').style('font-weight', 600).style('fill', gkColor(g)).text(g);
-      svg.append('text').attr('x', W - 2).attr('y', yb + headH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').style('font-weight', 600).text(`${gs.filter((s) => s.saved).length}/${gs.length}`);
+      svg.append('text').attr('x', W - 2).attr('y', yb + headH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').style('font-weight', 600).text(tally(gs, gm));
       yb += headH;
       zs.forEach((z) => {
         const yy = yb + subH / 2;
-        const inLane = gs.filter((s) => (s.zone || 'unknown') === z);
+        const inLane = gs.filter((s) => (s.zone || 'unknown') === z), offLane = gm.filter((s) => (s.zone || 'unknown') === z);
         svg.append('line').attr('x1', x(0)).attr('x2', x(60)).attr('y1', yy).attr('y2', yy).style('stroke', 'var(--cds-chart-grid)');
         svg.append('text').attr('x', m.l - 8).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--color-fg)').text(gkLv(z));
-        svg.append('text').attr('x', W - 2).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').text(`${inLane.filter((s) => s.saved).length}/${inLane.length}`);
+        svg.append('text').attr('x', W - 2).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').text(tally(inLane, offLane));
+        svg.append('g').selectAll('path.x').data(offLane).join('path').attr('transform', (s) => `translate(${x(s.minute)},${yy})`).attr('d', xPath(4))
+          .style('fill', 'none').style('stroke', gkColor(g)).style('stroke-width', 1.6)
+          .on('pointerenter pointermove', showShot).on('pointerleave', () => tip.hide());
         svg.append('g').selectAll('circle').data(inLane).join('circle').attr('cx', (s) => x(s.minute)).attr('cy', yy).attr('r', 4.5)
           .style('fill', (s) => s.saved ? gkColor(g) : 'var(--color-bg)').style('stroke', gkColor(g)).style('stroke-width', 1.5)
           .on('pointerenter pointermove', showShot).on('pointerleave', () => tip.hide());
