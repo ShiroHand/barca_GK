@@ -72,22 +72,22 @@
     if (!el) return;
     try {
       const r = await fetch('https://api.github.com/repos/ShiroHand/barca_GK/actions/workflows/update.yml/runs?per_page=1');
-      if (!r.ok) return;
-      const run = (await r.json()).workflow_runs?.[0];
-      if (!run) return;
       const lang = (window.gkUI && gkUI.lang) || 'ja';
       const t = {
-        ja: {last: '最終更新', ok: '成功', bad: '失敗', run: '実行中'},
-        en: {last: 'Last update', ok: 'succeeded', bad: 'failed', run: 'running'},
-        es: {last: 'Última actualización', ok: 'correcta', bad: 'fallida', run: 'en curso'}
+        ja: {last: '最終更新', ok: '成功', bad: '失敗', run: '実行中', none: 'データ更新はまだ実行されていません', na: '更新状況を取得できませんでした'},
+        en: {last: 'Last update', ok: 'succeeded', bad: 'failed', run: 'running', none: 'The data update has not run yet', na: 'Could not read the update status'},
+        es: {last: 'Última actualización', ok: 'correcta', bad: 'fallida', run: 'en curso', none: 'La actualización de datos aún no se ha ejecutado', na: 'No se pudo leer el estado de la actualización'}
       }[lang] || {};
+      if (!r.ok) { el.textContent = r.status === 404 ? t.none : t.na; return; }
+      const run = (await r.json()).workflow_runs?.[0];
+      if (!run) { el.textContent = t.none; return; }
       const when = new Date(run.updated_at || run.created_at).toLocaleString(lang === 'ja' ? 'ja-JP' : lang, {dateStyle: 'medium', timeStyle: 'short'});
       const st = run.status !== 'completed' ? ['', t.run] : run.conclusion === 'success' ? ['ok', t.ok] : ['bad', t.bad];
       el.innerHTML = '';
       el.append(`${t.last}: ${when} · `);
       const b = document.createElement('a'); b.href = run.html_url; b.target = '_blank'; b.rel = 'noopener'; b.className = st[0]; b.textContent = st[1];
       el.append(b);
-    } catch (e) {}
+    } catch (e) { el.textContent = ''; }
   }
   document.addEventListener('click', (ev) => { if (ev.target.closest && ev.target.closest('[data-setlang]')) setTimeout(showRun, 0); });
   document.addEventListener('DOMContentLoaded', () => { load(); showRun(); });
