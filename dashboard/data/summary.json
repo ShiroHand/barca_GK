@@ -1,21 +1,14 @@
 {
   "matches": {
-    "ASOBAL": 12,
+    "ASOBAL": 13,
     "CL": 10
   },
-  "last_match": "2026-12-09",
-  "live_matches": [
-    {
-      "match_id": "35405707",
-      "comp": "ASOBAL",
-      "date": "2026-12-12",
-      "opponent": "Fertiberia Puerto Sagunto"
-    }
-  ],
-  "on_target_shots": 920,
+  "last_match": "2026-12-12",
+  "live_matches": [],
+  "on_target_shots": 955,
   "model": {
-    "n_shots": 863,
-    "n_matches": 22
+    "n_shots": 896,
+    "n_matches": 23
   },
   "validation_mismatches": [
     {

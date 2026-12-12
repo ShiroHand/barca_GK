@@ -1088,41 +1088,48 @@ match_id,comp,date,opponent,venue,minute,bar_score,opp_before,numbers,shooter,sh
 202711020103035,CL,2026-12-09,SC Magdeburg,home,57.97,30,31,even,Lagergren,RB,6m_R,6m,GOAL,1,0,Hallgrímsson,recorded,0
 202711020103035,CL,2026-12-09,SC Magdeburg,home,59.02,31,32,even,Rasmussen,RW,wing_R,wing,GOAL,1,0,Hallgrímsson,recorded,0
 202711020103035,CL,2026-12-09,SC Magdeburg,home,60.0,32,33,even,Mertens,LW,6m_L,6m,GOAL,1,0,Hallgrímsson,recorded,0
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,0.55,0,0,even,Antonio Capitán Barjola,LB,9m_C,9m,GOAL,1,0,Hallgrímsson,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,1.73,0,1,even,Antonio Capitán Barjola,LB,,unknown,MISS,0,0,,,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,2.7,1,1,even,Gabriel Navarro Simón,RB,9m_C,9m,SAVE,1,1,Hallgrímsson,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,7.27,3,1,shorthanded,Gabriel Navarro Simón,RB,6m_R,6m,GOAL,1,0,Hallgrímsson,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,8.33,3,2,shorthanded,Antonio Capitán Barjola,LB,9m_L,9m,GOAL,1,0,Hallgrímsson,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,10.65,4,3,even,Javier  Olivares Sanz,CB,6m_L,6m,SAVE,1,1,Hallgrímsson,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,11.88,5,3,even,Gonzalo Pérez Martinez,RW,,unknown,MISS,0,0,,,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,12.67,6,3,even,Arnau Fernández Plana,LB,6m_R,6m,GOAL,1,0,Hallgrímsson,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,14.58,8,4,even,Gonzalo Pérez Martinez,RW,wing_R,wing,SAVE,1,1,Hallgrímsson,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,15.63,8,4,even,Javier  Olivares Sanz,CB,6m_C,6m,GOAL,1,0,Hallgrímsson,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,17.55,9,5,even,Arnau Fernández Plana,LB,7m,7m,GOAL,1,0,Hallgrímsson,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,21.33,9,6,even,Antonio Capitán Barjola,LB,6m_C,6m,GOAL,1,0,Hallgrímsson,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,22.3,9,7,even,Guillermo Soler Méndez,PV,6m_C,6m,SAVE,1,1,Hallgrímsson,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,24.08,10,7,even,Alberto Serradilla,CB,6m_L,6m,GOAL,1,0,Hallgrímsson,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,24.83,11,8,even,Gabriel Navarro Simón,RB,,unknown,MISS,0,0,,,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,26.68,13,8,even,Antonio Capitán Barjola,LB,9m_C,9m,SAVE,1,1,Hallgrímsson,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,28.48,14,8,even,Antonio Capitán Barjola,LB,9m_C,9m,GOAL,1,0,Hallgrímsson,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,29.55,15,9,even,Jakob Pelko,RW,wing_R,wing,GOAL,1,0,Hallgrímsson,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,32.57,17,10,even,Antonio Capitán Barjola,LB,9m_R,9m,SAVE,1,1,Novaković,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,33.22,17,10,even,Miguel Llorens,PV,6m_C,6m,SAVE,1,1,Novaković,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,34.05,19,10,even,Javier  Olivares Sanz,CB,6m_C,6m,GOAL,1,0,Novaković,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,35.25,19,11,shorthanded,Jorge Romanillos,PV,6m_C,6m,GOAL,1,0,Novaković,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,36.17,19,12,shorthanded,Antonio Capitán Barjola,LB,,unknown,MISS,0,0,,,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,36.17,19,12,shorthanded,Arnau Fernández Plana,LB,9m_R,9m,GOAL,1,0,Novaković,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,38.32,20,13,even,Gonzalo Pérez Martinez,RW,wing_R,wing,SAVE,1,1,Novaković,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,38.7,20,13,even,Javier  Olivares Sanz,CB,6m_C,6m,GOAL,1,0,Novaković,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,40.05,21,14,even,Diego Olba Macho,LW,7m,7m,GOAL,1,0,Novaković,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,41.23,21,15,even,Gabriel Navarro Simón,RB,9m_R,9m,GOAL,1,0,Novaković,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,42.65,22,16,even,Jakob Pelko,RW,wing_R,wing,GOAL,1,0,Novaković,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,43.85,23,17,even,Antonio Capitán Barjola,LB,6m_C,6m,SAVE,1,1,Novaković,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,44.42,24,17,even,Gabriel Navarro Simón,RB,9m_C,9m,GOAL,1,0,Novaković,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,45.2,24,18,even,Javier  Olivares Sanz,CB,9m_C,9m,GOAL,1,0,Novaković,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,47.78,26,19,even,Arnau Fernández Plana,LB,,unknown,MISS,0,0,,,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,50.03,28,19,even,Arnau Fernández Plana,LB,9m_C,9m,GOAL,1,0,Novaković,inferred,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,51.37,28,20,even,Macrino Pérez Sanmartin,RB,,unknown,MISS,0,0,,,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,52.27,29,20,even,Francisco Thomas  Joosten Montoya,LB,9m_C,9m,SAVE,1,1,Novaković,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,52.6,29,20,even,Diego Olba Macho,LW,wing_L,wing,SAVE,1,1,Novaković,recorded,1
-35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,53.4,29,20,even,Diego Olba Macho,LW,6m_L,6m,GOAL,1,0,Novaković,inferred,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,0.55,0,0,even,Antonio Capitán Barjola,LB,9m_C,9m,GOAL,1,0,Hallgrímsson,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,1.73,0,1,even,Antonio Capitán Barjola,LB,,unknown,MISS,0,0,,,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,2.7,1,1,even,Gabriel Navarro Simón,RB,9m_C,9m,SAVE,1,1,Hallgrímsson,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,7.27,3,1,shorthanded,Gabriel Navarro Simón,RB,6m_R,6m,GOAL,1,0,Hallgrímsson,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,8.33,3,2,shorthanded,Antonio Capitán Barjola,LB,9m_L,9m,GOAL,1,0,Hallgrímsson,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,10.65,4,3,even,Javier  Olivares Sanz,CB,6m_L,6m,SAVE,1,1,Hallgrímsson,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,11.88,5,3,even,Gonzalo Pérez Martinez,RW,,unknown,MISS,0,0,,,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,12.67,6,3,even,Arnau Fernández Plana,LB,6m_R,6m,GOAL,1,0,Hallgrímsson,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,14.58,8,4,even,Gonzalo Pérez Martinez,RW,wing_R,wing,SAVE,1,1,Hallgrímsson,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,15.63,8,4,even,Javier  Olivares Sanz,CB,6m_C,6m,GOAL,1,0,Hallgrímsson,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,17.55,9,5,even,Arnau Fernández Plana,LB,7m,7m,GOAL,1,0,Hallgrímsson,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,21.33,9,6,even,Antonio Capitán Barjola,LB,6m_C,6m,GOAL,1,0,Hallgrímsson,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,22.3,9,7,even,Guillermo Soler Méndez,PV,6m_C,6m,SAVE,1,1,Hallgrímsson,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,24.08,10,7,even,Alberto Serradilla,CB,6m_L,6m,GOAL,1,0,Hallgrímsson,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,24.83,11,8,even,Gabriel Navarro Simón,RB,,unknown,MISS,0,0,,,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,26.68,13,8,even,Antonio Capitán Barjola,LB,9m_C,9m,SAVE,1,1,Hallgrímsson,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,28.48,14,8,even,Antonio Capitán Barjola,LB,9m_C,9m,GOAL,1,0,Hallgrímsson,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,29.55,15,9,even,Jakob Pelko,RW,wing_R,wing,GOAL,1,0,Hallgrímsson,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,32.57,17,10,even,Antonio Capitán Barjola,LB,9m_R,9m,SAVE,1,1,Novaković,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,33.22,17,10,even,Miguel Llorens,PV,6m_C,6m,SAVE,1,1,Novaković,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,34.05,19,10,even,Javier  Olivares Sanz,CB,6m_C,6m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,35.25,19,11,shorthanded,Jorge Romanillos,PV,6m_C,6m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,36.17,19,12,shorthanded,Antonio Capitán Barjola,LB,,unknown,MISS,0,0,,,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,36.17,19,12,shorthanded,Arnau Fernández Plana,LB,9m_R,9m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,38.32,20,13,even,Gonzalo Pérez Martinez,RW,wing_R,wing,SAVE,1,1,Novaković,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,38.7,20,13,even,Javier  Olivares Sanz,CB,6m_C,6m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,40.05,21,14,even,Diego Olba Macho,LW,7m,7m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,41.23,21,15,even,Gabriel Navarro Simón,RB,9m_R,9m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,42.65,22,16,even,Jakob Pelko,RW,wing_R,wing,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,43.85,23,17,even,Antonio Capitán Barjola,LB,6m_C,6m,SAVE,1,1,Novaković,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,44.42,24,17,even,Gabriel Navarro Simón,RB,9m_C,9m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,45.2,24,18,even,Javier  Olivares Sanz,CB,9m_C,9m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,47.78,26,19,even,Arnau Fernández Plana,LB,,unknown,MISS,0,0,,,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,50.03,28,19,even,Arnau Fernández Plana,LB,9m_C,9m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,51.37,28,20,even,Macrino Pérez Sanmartin,RB,,unknown,MISS,0,0,,,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,52.27,29,20,even,Francisco Thomas  Joosten Montoya,LB,9m_C,9m,SAVE,1,1,Novaković,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,52.6,29,20,even,Diego Olba Macho,LW,wing_L,wing,SAVE,1,1,Novaković,recorded,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,53.4,29,20,even,Diego Olba Macho,LW,6m_L,6m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,54.1,30,21,shorthanded,Guillermo Soler Méndez,PV,6m_C,6m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,54.98,31,22,shorthanded,Antonio Capitán Barjola,LB,9m_C,9m,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,55.72,32,23,even,Antonio Capitán Barjola,LB,,unknown,MISS,0,0,,,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,57.85,32,23,even,Macrino Pérez Sanmartin,RB,,unknown,MISS,0,0,,,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,58.18,33,23,even,Antonio Capitán Barjola,LB,,unknown,MISS,0,0,,,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,59.0,33,23,even,Diego Olba Macho,LW,wing_L,wing,GOAL,1,0,Novaković,inferred,0
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,59.65,33,24,even,Diego Olba Macho,LW,,unknown,MISS,0,0,,,0
