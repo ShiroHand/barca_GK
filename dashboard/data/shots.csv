@@ -1105,3 +1105,4 @@ match_id,comp,date,opponent,venue,minute,bar_score,opp_before,numbers,shooter,sh
 35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,24.83,11,8,even,Gabriel Navarro Simón,RB,,unknown,MISS,0,0,,,1
 35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,26.68,13,8,even,Antonio Capitán Barjola,LB,9m_C,9m,SAVE,1,1,Hallgrímsson,recorded,1
 35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,28.48,14,8,even,Antonio Capitán Barjola,LB,9m_C,9m,GOAL,1,0,Hallgrímsson,inferred,1
+35405707,ASOBAL,2026-12-12,Fertiberia Puerto Sagunto,away,29.55,15,9,even,Jakob Pelko,RW,wing_R,wing,GOAL,1,0,Hallgrímsson,inferred,1
