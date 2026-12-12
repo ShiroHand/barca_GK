@@ -65,5 +65,30 @@
     let t;
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(drawAll, 150); });
   }
-  document.addEventListener('DOMContentLoaded', load);
+
+  // Latest run of the data-update workflow, from GitHub's public API (no sign-in needed).
+  async function showRun() {
+    const el = document.getElementById('site-run');
+    if (!el) return;
+    try {
+      const r = await fetch('https://api.github.com/repos/ShiroHand/barca_GK/actions/workflows/update.yml/runs?per_page=1');
+      if (!r.ok) return;
+      const run = (await r.json()).workflow_runs?.[0];
+      if (!run) return;
+      const lang = (window.gkUI && gkUI.lang) || 'ja';
+      const t = {
+        ja: {last: '最終更新', ok: '成功', bad: '失敗', run: '実行中'},
+        en: {last: 'Last update', ok: 'succeeded', bad: 'failed', run: 'running'},
+        es: {last: 'Última actualización', ok: 'correcta', bad: 'fallida', run: 'en curso'}
+      }[lang] || {};
+      const when = new Date(run.updated_at || run.created_at).toLocaleString(lang === 'ja' ? 'ja-JP' : lang, {dateStyle: 'medium', timeStyle: 'short'});
+      const st = run.status !== 'completed' ? ['', t.run] : run.conclusion === 'success' ? ['ok', t.ok] : ['bad', t.bad];
+      el.innerHTML = '';
+      el.append(`${t.last}: ${when} · `);
+      const b = document.createElement('a'); b.href = run.html_url; b.target = '_blank'; b.rel = 'noopener'; b.className = st[0]; b.textContent = st[1];
+      el.append(b);
+    } catch (e) {}
+  }
+  document.addEventListener('click', (ev) => { if (ev.target.closest && ev.target.closest('[data-setlang]')) setTimeout(showRun, 0); });
+  document.addEventListener('DOMContentLoaded', () => { load(); showRun(); });
 })();
