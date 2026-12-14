@@ -15,7 +15,7 @@ const gkTimeInput = (which) => (ev) => {
   const t0 = document.querySelector('#gk-t0'), t1 = document.querySelector('#gk-t1');
   if (!t0 || !t1) return;
   let a = +t0.value, b = +t1.value;
-  if (a > b - 10) { if (which === 0) { a = b - 10; t0.value = a; } else { b = a + 10; t1.value = b; } }
+  if (a > b - 5) { if (which === 0) { a = b - 5; t0.value = a; } else { b = a + 5; t1.value = b; } }
   document.querySelectorAll('.gk-range-fill').forEach((f) => { f.style.left = (a / 60 * 100) + '%'; f.style.width = ((b - a) / 60 * 100) + '%'; });
   dash.setParams({court_from: a, court_to: b});
   document.querySelectorAll('[data-cpreset]').forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.cpreset === `${a}-${b}`)));
@@ -47,8 +47,11 @@ dash.calc('court_stats', {
     };
     const row = (gk, level, sub) => {
       const n = sub.length, k = sub.filter((r) => r.saved === '1').length, [lo, hi] = wilson(k, n);
+      // expected save % = mean of each shot's expected save probability (zone rate in its competition)
+      const ex = sub.filter((r) => r.p_exp !== undefined && r.p_exp !== '');
+      const exp = ex.length === n ? 100 * d3.mean(ex, (r) => +r.p_exp) : null;
       return {key: `${gk}_${level}`, gk, level, shots: n, saves: k, sv_pct: (100 * k / n).toFixed(1), ci_lo: (100 * lo).toFixed(1), ci_hi: (100 * hi).toFixed(1),
-        matches: new Set(sub.map((r) => r.match_id)).size};
+        exp_pct: exp == null ? '' : exp.toFixed(1), matches: new Set(sub.map((r) => r.match_id)).size};
     };
     const out = [];
     ['ALL', 'Hernández', 'Hallgrímsson', 'Novaković'].forEach((gk) => {
@@ -542,7 +545,7 @@ dash.draw('court', (el) => {
       zg.append('path').attr('d', line(gkZonePoly(z)) + 'Z')
         .style('fill', p == null ? 'var(--color-panel)' : color(p)).style('fill-opacity', n >= 10 ? 1 : 0.4)
         .style('stroke', 'var(--color-bg)').style('stroke-width', 1.5)
-        .on('pointerenter pointermove', (ev) => tip.show(ev, [`${g === 'ALL' ? L.ALL : g}: ${gkLv(z)}`, r ? `${r.saves} / ${r.shots} (${r.sv_pct}%)` : '—', r ? `${L.ci} ${r.ci_lo}–${r.ci_hi}%` : '']))
+        .on('pointerenter pointermove', (ev) => tip.show(ev, [`${g === 'ALL' ? L.ALL : g}: ${gkLv(z)}`, r ? `${r.saves} / ${r.shots} (${r.sv_pct}%)` : '—', r ? `${L.ci} ${r.ci_lo}–${r.ci_hi}%` : '', ...(r && r.exp_pct !== '' ? [L.expLine(r.exp_pct, r.sv_pct)] : [])]))
         .on('pointerleave', () => tip.hide());
     });
     // court lines
@@ -550,32 +553,33 @@ dash.draw('court', (el) => {
     svg.append('rect').attr('x', X(-10)).attr('y', Y(0)).attr('width', 20 * s).attr('height', 14 * s).style('fill', 'none').style('stroke', ink);
     svg.append('path').attr('d', line(gkDLine(6).filter((p) => p[1] >= 0))).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.4).attr('clip-path', `url(#${clip})`);
     svg.append('path').attr('d', line(gkDLine(9).filter((p) => p[1] >= 0))).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.1).style('stroke-dasharray', '4 3').attr('clip-path', `url(#${clip})`);
-    svg.append('line').attr('x1', X(-0.5)).attr('x2', X(0.5)).attr('y1', Y(7)).attr('y2', Y(7)).style('stroke', 'var(--color-fg)').style('stroke-width', 1.4);
     svg.append('rect').attr('x', X(-1.5)).attr('y', Y(-0.9)).attr('width', 3 * s).attr('height', 0.9 * s).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.4);
     svg.append('text').attr('x', X(0)).attr('y', Y(-0.45)).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', '9px').text(L.goalLabel);
     // values
     const lab = (z, cx, cy) => {
       const r = val(z); if (!r) return;
+      const k = z === '6m_C' ? 0.9 : 1;   // the 6 m centre zone is the shortest
       const p = +r.sv_pct, n = +r.shots;
       const dark = n >= 10 && p > 38;
       const t = svg.append('text').attr('x', X(cx)).attr('y', Y(cy)).attr('text-anchor', 'middle').style('pointer-events', 'none');
-      t.append('tspan').attr('x', X(cx)).attr('dy', '-0.1em').style('font-size', '12px').style('font-weight', 600).style('fill', dark ? '#fff' : 'var(--color-fg)').text(`${r.sv_pct}%`);
-      t.append('tspan').attr('x', X(cx)).attr('dy', '1.15em').style('font-size', '9.5px').style('fill', dark ? '#fff' : 'var(--cds-text-secondary)').text(`${r.saves}/${r.shots}`);
+      const hasE = r.exp_pct !== '';
+      t.append('tspan').attr('x', X(cx)).attr('dy', hasE ? '-0.55em' : '-0.1em').style('font-size', `${12 * k}px`).style('font-weight', 600).style('fill', dark ? '#fff' : 'var(--color-fg)').text(`${r.sv_pct}%`);
+      t.append('tspan').attr('x', X(cx)).attr('dy', '1.1em').style('font-size', `${9.5 * k}px`).style('fill', dark ? '#fff' : 'var(--cds-text-secondary)').text(`${r.saves}/${r.shots}`);
+      if (hasE) t.append('tspan').attr('x', X(cx)).attr('dy', '1.1em').style('font-size', `${9 * k}px`).style('font-style', 'italic').style('fill', dark ? '#fff' : 'var(--cds-text-secondary)').text(L.expShort(r.exp_pct));
     };
     const centre = (z) => { const pts = gkZonePoly(z).filter((p) => Math.abs(p[0]) <= 10 && p[1] <= 14); return [d3.mean(pts, (p) => p[0]), d3.mean(pts, (p) => p[1])]; };
     ['wing_L', '6m_L', '6m_C', '6m_R', 'wing_R', '9m_L', '9m_C', '9m_R'].forEach((z) => {
       let [cx, cy] = centre(z);
-      if (z === '6m_C') cy = 8.6; else if (z.startsWith('9m')) { cy = 11.6; if (z !== '9m_C') cx = Math.sign(cx) * 7; }
+      if (z === '6m_C') cy = 7.6; else if (z.startsWith('9m')) { cy = 11.6; if (z !== '9m_C') cx = Math.sign(cx) * 7; }
       if (z === 'wing_L') { cx = -8.6; cy = 2.6; } if (z === 'wing_R') { cx = 8.6; cy = 2.6; }
       lab(z, cx, cy);
     });
     // 7 m: a marker on the 7 m line, its value under the court
     const r7 = val('7m');
     if (r7) {
-      svg.append('circle').attr('cx', X(0)).attr('cy', Y(7)).attr('r', s * 0.5).style('fill', color(+r7.sv_pct)).style('fill-opacity', +r7.shots >= 10 ? 1 : 0.4).style('stroke', 'var(--color-fg)').style('stroke-width', 0.8)
-        .on('pointerenter pointermove', (ev) => tip.show(ev, [`${g === 'ALL' ? L.ALL : g}: 7m`, `${r7.saves} / ${r7.shots} (${r7.sv_pct}%)`, `${L.ci} ${r7.ci_lo}–${r7.ci_hi}%`]))
+      svg.append('text').attr('x', X(0)).attr('y', Y(14.9)).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--color-fg)').text(`7m: ${r7.sv_pct}% (${r7.saves}/${r7.shots})${r7.exp_pct !== '' ? ' · ' + L.expShort(r7.exp_pct) : ''}`)
+        .on('pointerenter pointermove', (ev) => tip.show(ev, [`${g === 'ALL' ? L.ALL : g}: 7m`, `${r7.saves} / ${r7.shots} (${r7.sv_pct}%)`, `${L.ci} ${r7.ci_lo}–${r7.ci_hi}%`, ...(r7.exp_pct !== '' ? [L.expLine(r7.exp_pct, r7.sv_pct)] : [])]))
         .on('pointerleave', () => tip.hide());
-      svg.append('text').attr('x', X(0)).attr('y', Y(14.9)).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--color-fg)').text(`7m: ${r7.sv_pct}% (${r7.saves}/${r7.shots})`);
     }
   });
   // colour scale
