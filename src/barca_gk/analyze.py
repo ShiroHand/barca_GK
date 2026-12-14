@@ -92,6 +92,7 @@ def condition_table(S):
         for f in FACTORS:
             order = LEVEL_ORDER.get(f, [])
             tab = pd.crosstab(base[f].astype(str), base.saved)
+            tab = tab[tab.sum(axis=1) >= 5]   # levels with fewer than 5 shots make the chi-square approximation unreliable
             if tab.shape[0] > 1 and tab.shape[1] > 1:
                 chi2, p_chi, _, _ = stats.chi2_contingency(tab, correction=False)
                 # bias-corrected Cramér's V (Bergsma 2013): about 0 when there is no association
