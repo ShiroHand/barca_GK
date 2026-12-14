@@ -237,3 +237,81 @@ def time_table(S, width=5, boot=2000, seed=1):
                                  sax_per100=round(100 * d[:, b].sum() / nn, 1), lo95=round(lo, 1), hi95=round(hi, 1),
                                  p_joint=round(p_joint, 3)))
     return pd.DataFrame(rows)
+
+
+def entry_time(S):
+    """Minutes since the goalkeeper came on, for each shot on target, and whether he started the match.
+
+    The records do not give the moment of a goalkeeper change, so: the first goalkeeper of a match enters at
+    minute 0; a goalkeeper who comes on enters halfway between the last shot his predecessor faced and his own
+    first shot. Returns a DataFrame with columns entry_min, min_since_entry, started (aligned with S)."""
+    out = pd.DataFrame(index=S.index, columns=["entry_min", "min_since_entry", "started"], dtype=float)
+    OT = on_target(S)
+    for mid, g in OT.sort_values(["match_id", "minute"], kind="stable").groupby("match_id"):
+        prev_gk, prev_t, entry, first = None, None, 0.0, True
+        for i, r in g.iterrows():
+            if r.gk != prev_gk:
+                entry = 0.0 if prev_gk is None else (prev_t + r.minute) / 2
+                first = prev_gk is None
+                prev_gk = r.gk
+            out.loc[i] = [entry, max(0.0, r.minute - entry), float(first)]
+            prev_t = r.minute
+    return out
+
+
+def _band_rows(D, col, width, comp_list, extra, boot, rng):
+    """Saves above expected per 100 shots by `width`-minute bands of column `col`, all goalkeepers and each,
+    with match-bootstrap intervals and a likelihood-ratio test of the bands."""
+    nb = 60 // width
+    D = D.assign(bin=(D[col].clip(0, 59.99) // width).astype(int))
+    rows = []
+    for comp in comp_list:
+        CS = D if comp == "ALL" else D[D.comp == comp]
+        if CS.empty:
+            continue
+        sub = CS.assign(lo=np.log(CS.p_exp / (1 - CS.p_exp)), saved=CS.saved.astype(int))
+        try:
+            fam = sm.families.Binomial()
+            rhs = " + C(gk)" if sub.gk.nunique() > 1 else ""
+            full = smf.glm("saved ~ C(bin)" + rhs, sub, family=fam, offset=sub["lo"]).fit()
+            red = smf.glm("saved ~ 1" + rhs, sub, family=fam, offset=sub["lo"]).fit()
+            p_joint = float(stats.chi2.sf(2 * (full.llf - red.llf), full.df_model - red.df_model)) if full.df_model > red.df_model else np.nan
+        except Exception as err:
+            print("band test failed for", comp, extra, err)
+            p_joint = np.nan
+        matches = CS.match_id.unique(); idx = {m: i for i, m in enumerate(matches)}
+        for gk in ["ALL"] + GKS:
+            G = CS if gk == "ALL" else CS[CS.gk == gk]
+            if G.empty:
+                continue
+            n = np.zeros((len(matches), nb)); k = np.zeros_like(n); e = np.zeros_like(n)
+            for (m, b), g in G.groupby(["match_id", "bin"]):
+                n[idx[m], b] = len(g); k[idx[m], b] = g.saved.sum(); e[idx[m], b] = g.p_exp.sum()
+            d = k - e
+            pick = rng.integers(0, len(matches), size=(boot, len(matches)))
+            with np.errstate(invalid="ignore", divide="ignore"):
+                bs = 100 * d[pick].sum(1) / n[pick].sum(1)
+            for b in range(nb):
+                nn = n[:, b].sum()
+                if nn == 0:
+                    continue
+                lo, hi = np.nanpercentile(bs[:, b], [2.5, 97.5])
+                rows.append(dict(key="_".join([comp, *[str(v) for v in extra.values()], gk, str(b)]), comp=comp, **extra, gk=gk,
+                                 bin=b, start=b * width, n=int(nn), saves=int(k[:, b].sum()), expected=round(e[:, b].sum(), 2),
+                                 sv_pct=round(100 * k[:, b].sum() / nn, 1), exp_pct=round(100 * e[:, b].sum() / nn, 1),
+                                 sax_per100=round(100 * d[:, b].sum() / nn, 1), lo95=round(lo, 1), hi95=round(hi, 1),
+                                 p_joint=round(p_joint, 3)))
+    return rows
+
+
+def elapsed_table(S, width=5, boot=2000, seed=2):
+    """Like time_table, but by minutes since the goalkeeper came on (see entry_time); for all stints, for
+    goalkeepers who started the match and for those who came on."""
+    OT = on_target(S)
+    OT = OT[~OT.live & OT.gk.notna() & OT.p_exp.notna()].copy()
+    OT = OT.join(entry_time(S)[["min_since_entry", "started"]])
+    rng = np.random.default_rng(seed)
+    rows = []
+    for who, D in [("all", OT), ("start", OT[OT.started == 1]), ("sub", OT[OT.started == 0])]:
+        rows += _band_rows(D, "min_since_entry", width, ["ALL", "ASOBAL", "CL"], {"who": who}, boot, rng)
+    return pd.DataFrame(rows)

@@ -1,9 +1,10 @@
-window.gkUI = {tcomp: 'ALL', match: null, gk: 'ALL', factor: 'zone', lang: 'ja', tlMode: 'gk'};
+window.gkUI = {tcomp: 'ALL', ecomp: 'ALL', ewho: 'all', match: null, gk: 'ALL', factor: 'zone', lang: 'ja', tlMode: 'gk'};
 try { const l = localStorage.getItem('gk-lang'); if (['ja', 'en', 'es'].includes(l)) gkUI.lang = l; } catch (e) {}
 window.gkI18n = {
   ja: {
     byGkZone: '選手別・シュート位置別',
     live: '試合中',
+    elX: '出場してからの経過時間（分）',
     tbAll: '全GK', tbP: (p) => `時間帯の差の検定 p = ${p}`, tbTip: (g, a, b, r) => [`${g}  ${a}–${b}分`, `セーブ ${r.saves}/${r.n}（${r.sv_pct}%）・見込み ${r.exp_pct}%`, `期待との差 ${+r.sax_per100 > 0 ? '+' : ''}${r.sax_per100}／100本（95%: ${r.lo95}〜${r.hi95}）`], tbY: '期待との差（100本あたり）',
     expDiff: '期待との差（累積、シュート位置から見込んだセーブ数との差）', expAt: (c, k, e) => `期待との差 ${c >= 0 ? '+' : ''}${c.toFixed(1)}（セーブ ${k} / 期待 ${e.toFixed(1)}）`,
     est: '推定値', legendEst: '┄ 推定値（ベイズ）と80%信用区間', estAt: (e, lo, hi) => `推定値 ${e.toFixed(1)}%（80%: ${lo.toFixed(0)}–${hi.toFixed(0)}%）`,
@@ -31,6 +32,7 @@ window.gkI18n = {
   en: {
     byGkZone: 'By goalkeeper and shot zone',
     live: 'LIVE',
+    elX: 'Minutes since coming on',
     tbAll: 'All goalkeepers', tbP: (p) => `test of time bands p = ${p}`, tbTip: (g, a, b, r) => [`${g}  ${a}–${b} min`, `saves ${r.saves}/${r.n} (${r.sv_pct}%) · expected ${r.exp_pct}%`, `above expected ${+r.sax_per100 > 0 ? '+' : ''}${r.sax_per100} per 100 (95%: ${r.lo95} to ${r.hi95})`], tbY: 'Saves above expected per 100 shots',
     expDiff: 'Saves above expected (cumulative, expected from shot zone)', expAt: (c, k, e) => `saves above expected ${c >= 0 ? '+' : ''}${c.toFixed(1)} (saves ${k} / expected ${e.toFixed(1)})`,
     est: 'estimate', legendEst: '┄ Bayesian estimate and 80% credible interval', estAt: (e, lo, hi) => `estimate ${e.toFixed(1)}% (80%: ${lo.toFixed(0)}–${hi.toFixed(0)}%)`,
@@ -58,6 +60,7 @@ window.gkI18n = {
   es: {
     byGkZone: 'Por portero y zona',
     live: 'EN DIRECTO',
+    elX: 'Minutos desde que entró',
     tbAll: 'Todos los porteros', tbP: (p) => `prueba de franjas p = ${p}`, tbTip: (g, a, b, r) => [`${g}  ${a}–${b} min`, `paradas ${r.saves}/${r.n} (${r.sv_pct}%) · esperado ${r.exp_pct}%`, `sobre lo esperado ${+r.sax_per100 > 0 ? '+' : ''}${r.sax_per100} por 100 (95%: ${r.lo95} a ${r.hi95})`], tbY: 'Paradas sobre lo esperado por 100 lanzamientos',
     expDiff: 'Paradas sobre lo esperado (acumulado, según la zona)', expAt: (c, k, e) => `paradas sobre lo esperado ${c >= 0 ? '+' : ''}${c.toFixed(1)} (paradas ${k} / esperadas ${e.toFixed(1)})`,
     est: 'estimación', legendEst: '┄ estimación bayesiana e intervalo creíble del 80%', estAt: (e, lo, hi) => `estimación ${e.toFixed(1)}% (80%: ${lo.toFixed(0)}–${hi.toFixed(0)}%)`,
@@ -112,7 +115,7 @@ window.gkTip = function (el) {
   };
 };
 window.gkMMSS = function (m) { const s = Math.round(m * 60); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-window.gkDraws = ['v', 'legend-tl', 'legend-trend', 'match-select', 'match-detail', 'timeline', 'timeband', 'trend', 'court', 'court-pick-label', 'court-matches', 'court-time-label', 'cond-gk-select', 'cond-f-select', 'cond', 'model', 'match-table'];
+window.gkDraws = ['v', 'legend-tl', 'legend-trend', 'match-select', 'match-detail', 'timeline', 'timeband', 'elapsed', 'trend', 'court', 'court-pick-label', 'court-matches', 'court-time-label', 'cond-gk-select', 'cond-f-select', 'cond', 'model', 'match-table'];
 window.gkApplyLang = function () {
   document.querySelectorAll('.gk-t[lang]').forEach((el) => { el.hidden = el.getAttribute('lang') !== gkUI.lang; });
   document.querySelectorAll('[data-setlang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setlang === gkUI.lang)));

@@ -164,17 +164,17 @@ document.querySelectorAll('[data-tcomp]').forEach((b) => b.addEventListener('cli
   document.querySelectorAll('[data-tcomp]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.tcomp === gkUI.tcomp)));
   dash.draw('timeband');
 }));
-dash.draw('timeband', (el) => {
+window.gkBandPanels = (el, source, filter, xlab) => {
   const L = gkL();
-  const d = dash.data('time_sax');
+  const d = dash.data(source);
   el.replaceChildren();
   if (d.status === 'error') { el.textContent = L.loadfail; return; }
   if (d.status !== 'ok') { el.textContent = '—'; return; }
-  const rows = d.data.filter((r) => r.comp === gkUI.tcomp);
+  const rows = d.data.filter(filter);
   if (!rows.length) { el.textContent = L.noshots; return; }
   const panels = ['ALL', 'Hernández', 'Hallgrímsson', 'Novaković'].filter((g) => rows.some((r) => r.gk === g));
   const W = el.clientWidth || 600, cols = W < 640 ? 2 : panels.length, rowsN = Math.ceil(panels.length / cols);
-  const ph = 190, top = 44, gapX = 14, gapY = 46, ml = 44, mb = 28;
+  const ph = 190, top = 44, gapX = 14, gapY = 46, ml = 44, mb = xlab ? 44 : 28;
   const pw = (W - ml - gapX * (cols - 1)) / cols;
   const H = top + rowsN * ph + (rowsN - 1) * gapY + mb;
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', L.tbY);
@@ -204,7 +204,21 @@ dash.draw('timeband', (el) => {
       .on('pointerenter pointermove', (ev, r) => tip.show(ev, L.tbTip(g === 'ALL' ? L.tbAll : g, r.s, r.s + 5, r))).on('pointerleave', () => tip.hide());
   });
   svg.append('text').attr('transform', `translate(10,${top + (H - top - mb) / 2}) rotate(-90)`).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--cds-text-secondary)').text(L.tbY);
-});
+  if (xlab) svg.append('text').attr('x', ml + (W - ml) / 2).attr('y', H - 2).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--cds-text-secondary)').text(xlab);
+};
+dash.draw('timeband', (el) => gkBandPanels(el, 'time_sax', (r) => r.comp === gkUI.tcomp));
+// saves above expected by minutes since the goalkeeper came on
+document.querySelectorAll('[data-ecomp]').forEach((b) => b.addEventListener('click', () => {
+  gkUI.ecomp = b.dataset.ecomp;
+  document.querySelectorAll('[data-ecomp]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.ecomp === gkUI.ecomp)));
+  dash.draw('elapsed');
+}));
+document.querySelectorAll('[data-ewho]').forEach((b) => b.addEventListener('click', () => {
+  gkUI.ewho = b.dataset.ewho;
+  document.querySelectorAll('[data-ewho]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.ewho === gkUI.ewho)));
+  dash.draw('elapsed');
+}));
+dash.draw('elapsed', (el) => gkBandPanels(el, 'elapsed_sax', (r) => r.comp === gkUI.ecomp && r.who === gkUI.ewho, gkL().elX));
 
 window.gkAggShots = (rows, comp) => rows.filter((r) => r.live !== '1' && (comp === 'ALL' || r.comp === comp));
 window.gkWilson = (k, n) => {

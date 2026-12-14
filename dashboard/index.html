@@ -245,6 +245,34 @@
     </div>
   </section>
 
+  <section class="gk-sec" id="elapsed-sec" data-embeddable>
+    <h2><span class="gk-t" lang="ja">出場してからの経過時間と期待との差（5分ごと）</span><span class="gk-t" lang="en" hidden>Saves above expected by time since coming on (per 5 minutes)</span><span class="gk-t" lang="es" hidden>Paradas sobre lo esperado según el tiempo desde que entró (cada 5 minutos)</span></h2>
+    <p class="gk-note"><span class="gk-t" lang="ja">出場してから何分たったときに、見込みより多く（少なく）止めているか。先発と途中出場を分けて見られます。点は100本あたりの「実際のセーブ − シュート位置から見込んだセーブ」、縦線は95%区間。白抜きは20本未満の時間帯です。</span><span class="gk-t" lang="en" hidden>How do goalkeepers do relative to expectation, by how long they have been on court? Starters and substitutes can be viewed apart. Points are actual minus expected saves per 100 shots; bars are 95% intervals. Open markers: bands with fewer than 20 shots.</span><span class="gk-t" lang="es" hidden>¿Cómo rinden los porteros frente a lo esperado según cuánto llevan en pista? Se pueden ver por separado titulares y suplentes. Los puntos son paradas reales menos esperadas por cada 100 lanzamientos; las barras, intervalos del 95%. Marcadores huecos: franjas con menos de 20 lanzamientos.</span></p>
+    <div class="gk-controls">
+      <div class="gk-grp"><span class="gk-t" lang="ja">大会</span><span class="gk-t" lang="en" hidden>Competition</span><span class="gk-t" lang="es" hidden>Competición</span>
+        <div class="gk-toggle" role="group" aria-label="Competition">
+          <button type="button" data-ecomp="ALL" aria-pressed="true"><span class="gk-t" lang="ja">すべて</span><span class="gk-t" lang="en" hidden>All</span><span class="gk-t" lang="es" hidden>Todas</span></button>
+          <button type="button" data-ecomp="ASOBAL" aria-pressed="false">ASOBAL</button>
+          <button type="button" data-ecomp="CL" aria-pressed="false">CL</button>
+        </div>
+      </div>
+      <div class="gk-grp"><span class="gk-t" lang="ja">出場</span><span class="gk-t" lang="en" hidden>Entry</span><span class="gk-t" lang="es" hidden>Entrada</span>
+        <div class="gk-toggle" role="group" aria-label="Entry">
+          <button type="button" data-ewho="all" aria-pressed="true"><span class="gk-t" lang="ja">すべて</span><span class="gk-t" lang="en" hidden>All</span><span class="gk-t" lang="es" hidden>Todos</span></button>
+          <button type="button" data-ewho="start" aria-pressed="false"><span class="gk-t" lang="ja">先発</span><span class="gk-t" lang="en" hidden>Started</span><span class="gk-t" lang="es" hidden>Titular</span></button>
+          <button type="button" data-ewho="sub" aria-pressed="false"><span class="gk-t" lang="ja">途中出場</span><span class="gk-t" lang="en" hidden>Came on</span><span class="gk-t" lang="es" hidden>Entró</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="gk-chart" id="elapsed-chart" data-draw="elapsed" data-source="elapsed_sax"></div>
+    <details class="gk-method" id="method-elapsed">
+      <summary><span class="gk-t" lang="ja">方法：出場してからの経過時間</span><span class="gk-t" lang="en" hidden>Method: time since coming on</span><span class="gk-t" lang="es" hidden>Método: tiempo desde que entró</span></summary>
+      <div class="gk-t" lang="ja"><p>公式記録にはGKが交代した時刻がないため、出場した時刻を次のように決めています。試合の最初のGKは0分。途中から出たGKは、前のGKが最後にシュートを受けた時刻と、そのGKが最初にシュートを受けた時刻のちょうど中間です。同じGKが2回出場した場合は、出場のたびに0分から数え直します。「先発」は試合の最初のGKの最初の出場、「途中出場」はそれ以外の出場です。</p><p>「期待との差」・95%区間・p 値の求め方は、上の「時間帯ごとの期待との差」と同じです（シュート位置から見込んだセーブとの差、試合単位のブートストラップ、尤度比検定）。途中出場は出場時間が短いことが多いので、経過時間が長い時間帯ほど本数が少なくなります。ASOBAL・CL、先発・途中出場の組み合わせで9通りの p 値を見ることになるので、1つが0.05を下回っても偶然の可能性があります。</p></div>
+      <div class="gk-t" lang="en" hidden><p>The records do not give the time of a goalkeeper change, so entry is set as follows: the first goalkeeper of a match enters at minute 0; a goalkeeper who comes on enters halfway between the last shot his predecessor faced and his own first shot. If the same goalkeeper goes on twice, the count restarts from 0 each time. “Started” is the first goalkeeper's first spell; “came on” is every other spell.</p><p>Saves above expected, the 95% intervals and the p value are computed as in “Saves above expected by time of match” above (difference from the zone-based expected saves, match bootstrap, likelihood-ratio test). Substitutes often play short spells, so later bands hold fewer shots. With nine p values across competitions and entry types, one below 0.05 can happen by chance.</p></div>
+      <div class="gk-t" lang="es" hidden><p>El registro no indica cuándo cambia el portero, así que la entrada se fija así: el primer portero del partido entra en el minuto 0; un portero que entra después lo hace a mitad de camino entre el último lanzamiento que recibió su antecesor y su propio primer lanzamiento. Si el mismo portero entra dos veces, la cuenta vuelve a 0 cada vez. «Titular» es el primer tramo del primer portero; «entró», cualquier otro tramo.</p><p>Las paradas sobre lo esperado, los intervalos del 95% y el valor p se calculan como en «Paradas sobre lo esperado según el minuto» (diferencia con las paradas esperadas por zona, bootstrap por partido, prueba de razón de verosimilitud). Los suplentes suelen jugar tramos cortos, así que las franjas tardías tienen menos lanzamientos. Con nueve valores p entre competiciones y tipos de entrada, uno por debajo de 0,05 puede salir por azar.</p></div>
+    </details>
+  </section>
+
   <details class="gk-method" id="notes">
     <summary><span class="gk-t" lang="ja">データの出どころ・ASOBALのGK推定・更新方法</span><span class="gk-t" lang="en" hidden>Data sources, ASOBAL goalkeeper inference, updating</span><span class="gk-t" lang="es" hidden>Fuentes, inferencia del portero en ASOBAL, actualización</span></summary>
     <div class="gk-t" lang="ja">
