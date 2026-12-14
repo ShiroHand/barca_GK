@@ -73,15 +73,36 @@ def season_table(S):
     return pd.DataFrame(rows)
 
 
+def cohen_h(p1, p2):
+    """Cohen's h for two proportions (0-1): 2·asin(√p1) − 2·asin(√p2). About 0.2 small, 0.5 medium, 0.8 large."""
+    return 2 * np.arcsin(np.sqrt(p1)) - 2 * np.arcsin(np.sqrt(p2))
+
+
 def condition_table(S):
+    """Save % by condition level, with Cohen's h of each level against the goalkeeper's overall save %,
+    and, per condition, Cramér's V and the chi-square test of level × saved."""
     OT = on_target(S)
     rows = []
     for gk_lab, base in [("ALL", OT)] + [(g, OT[OT.gk == g]) for g in GKS]:
+        p_all = base.saved.mean()
         for f in FACTORS:
             order = LEVEL_ORDER.get(f, [])
+            tab = pd.crosstab(base[f].astype(str), base.saved)
+            if tab.shape[0] > 1 and tab.shape[1] > 1:
+                chi2, p_chi, _, _ = stats.chi2_contingency(tab, correction=False)
+                # bias-corrected Cramér's V (Bergsma 2013): about 0 when there is no association
+                nn, (r, c) = tab.values.sum(), tab.shape
+                phi2 = max(0.0, chi2 / nn - (r - 1) * (c - 1) / (nn - 1))
+                rc, cc = r - (r - 1) ** 2 / (nn - 1), c - (c - 1) ** 2 / (nn - 1)
+                V = float(np.sqrt(phi2 / max(min(rc - 1, cc - 1), 1e-9)))
+            else:
+                p_chi, V = np.nan, np.nan
             for lev, sub in base.groupby(f):
+                r = _rate(sub)
                 rows.append(dict(key=f"{gk_lab}_{f}_{lev}", gk=gk_lab, factor=f, level=str(lev),
-                                 order=order.index(lev) if lev in order else 99, **_rate(sub)))
+                                 order=order.index(lev) if lev in order else 99, **r,
+                                 h_vs_all=round(float(cohen_h(sub.saved.mean(), p_all)), 3),
+                                 cramer_v=round(V, 3), p_chi2=round(float(p_chi), 4) if p_chi == p_chi else np.nan))
     return pd.DataFrame(rows).sort_values(["gk", "factor", "order", "level"])
 
 
@@ -186,57 +207,12 @@ def expected_save(S, smooth=5):
 
 
 def time_table(S, width=5, boot=2000, seed=1):
-    """Saves above expected per 100 shots on target, by `width`-minute band, for all goalkeepers and each one,
-    in all matches and per competition. 95% intervals bootstrap whole matches. Also a joint Wald test of the
-    bands (logistic model with the expected save as offset and goalkeeper as a factor, clustered by match).
-    Needs S.p_exp (see expected_save)."""
+    """Saves above expected per 100 shots on target by `width`-minute band of match time, for all goalkeepers
+    and each one, in all matches and per competition: match-bootstrap 95% intervals, Cohen's h against the
+    expected save rate, and a likelihood-ratio test of the bands with Cohen's w. Needs S.p_exp."""
     OT = on_target(S)
     OT = OT[~OT.live & OT.gk.notna() & OT.p_exp.notna()].copy()
-    nb = 60 // width
-    OT["bin"] = (OT.minute.clip(0, 59.99) // width).astype(int)
-    rng = np.random.default_rng(seed)
-    rows = []
-    for comp in ["ALL", "ASOBAL", "CL"]:
-        CS = OT if comp == "ALL" else OT[OT.comp == comp]
-        if CS.empty:
-            continue
-        sub = CS.assign(lo=np.log(CS.p_exp / (1 - CS.p_exp)), saved=CS.saved.astype(int))
-        # likelihood-ratio test of the bands (a clustered Wald test with this many bands and few matches is
-        # overconfident; within-match dependence was not detectable, see the README)
-        try:
-            fam = sm.families.Binomial()
-            full = smf.glm("saved ~ C(bin) + C(gk)", sub, family=fam, offset=sub["lo"]).fit()
-            red = smf.glm("saved ~ C(gk)", sub, family=fam, offset=sub["lo"]).fit()
-            p_joint = float(stats.chi2.sf(2 * (full.llf - red.llf), full.df_model - red.df_model))
-        except Exception as err:
-            print("time_table: test failed for", comp, err)
-            p_joint = np.nan
-        matches = CS.match_id.unique()
-        for gk in ["ALL"] + GKS:
-            G = CS if gk == "ALL" else CS[CS.gk == gk]
-            if G.empty:
-                continue
-            # per match x bin sums, then resample matches
-            idx = {m: i for i, m in enumerate(matches)}
-            n = np.zeros((len(matches), nb)); d = np.zeros((len(matches), nb)); k = np.zeros((len(matches), nb)); e = np.zeros((len(matches), nb))
-            for (m, b), g in G.groupby(["match_id", "bin"]):
-                i = idx[m]; n[i, b] = len(g); k[i, b] = g.saved.sum(); e[i, b] = g.p_exp.sum()
-            d = k - e
-            pick = rng.integers(0, len(matches), size=(boot, len(matches)))
-            bn, bd = n[pick].sum(1), d[pick].sum(1)
-            with np.errstate(invalid="ignore", divide="ignore"):
-                bs = 100 * bd / bn
-            for b in range(nb):
-                nn = n[:, b].sum()
-                if nn == 0:
-                    continue
-                lo, hi = np.nanpercentile(bs[:, b], [2.5, 97.5])
-                rows.append(dict(key=f"{comp}_{gk}_{b}", comp=comp, gk=gk, bin=b, start=b * width, n=int(nn),
-                                 saves=int(k[:, b].sum()), expected=round(e[:, b].sum(), 2),
-                                 sv_pct=round(100 * k[:, b].sum() / nn, 1), exp_pct=round(100 * e[:, b].sum() / nn, 1),
-                                 sax_per100=round(100 * d[:, b].sum() / nn, 1), lo95=round(lo, 1), hi95=round(hi, 1),
-                                 p_joint=round(p_joint, 3)))
-    return pd.DataFrame(rows)
+    return pd.DataFrame(_band_rows(OT, "minute", width, ["ALL", "ASOBAL", "CL"], {}, boot, np.random.default_rng(seed)))
 
 
 def entry_time(S):
@@ -275,10 +251,13 @@ def _band_rows(D, col, width, comp_list, extra, boot, rng):
             rhs = " + C(gk)" if sub.gk.nunique() > 1 else ""
             full = smf.glm("saved ~ C(bin)" + rhs, sub, family=fam, offset=sub["lo"]).fit()
             red = smf.glm("saved ~ 1" + rhs, sub, family=fam, offset=sub["lo"]).fit()
-            p_joint = float(stats.chi2.sf(2 * (full.llf - red.llf), full.df_model - red.df_model)) if full.df_model > red.df_model else np.nan
+            lr = 2 * (full.llf - red.llf)
+            p_joint = float(stats.chi2.sf(lr, full.df_model - red.df_model)) if full.df_model > red.df_model else np.nan
+            # Cohen's w for the test of the bands, bias-corrected (chi-square minus its df): about 0 with no effect
+            w = float(np.sqrt(max(lr - (full.df_model - red.df_model), 0) / len(sub)))
         except Exception as err:
             print("band test failed for", comp, extra, err)
-            p_joint = np.nan
+            p_joint, w = np.nan, np.nan
         matches = CS.match_id.unique(); idx = {m: i for i, m in enumerate(matches)}
         for gk in ["ALL"] + GKS:
             G = CS if gk == "ALL" else CS[CS.gk == gk]
@@ -290,17 +269,22 @@ def _band_rows(D, col, width, comp_list, extra, boot, rng):
             d = k - e
             pick = rng.integers(0, len(matches), size=(boot, len(matches)))
             with np.errstate(invalid="ignore", divide="ignore"):
-                bs = 100 * d[pick].sum(1) / n[pick].sum(1)
+                bn_, bk_, be_ = n[pick].sum(1), k[pick].sum(1), e[pick].sum(1)
+                bs = 100 * (bk_ - be_) / bn_
+                bh = cohen_h(bk_ / bn_, be_ / bn_)
             for b in range(nb):
                 nn = n[:, b].sum()
                 if nn == 0:
                     continue
                 lo, hi = np.nanpercentile(bs[:, b], [2.5, 97.5])
+                hlo, hhi = np.nanpercentile(bh[:, b], [2.5, 97.5])
+                h = float(cohen_h(k[:, b].sum() / nn, e[:, b].sum() / nn))
                 rows.append(dict(key="_".join([comp, *[str(v) for v in extra.values()], gk, str(b)]), comp=comp, **extra, gk=gk,
                                  bin=b, start=b * width, n=int(nn), saves=int(k[:, b].sum()), expected=round(e[:, b].sum(), 2),
                                  sv_pct=round(100 * k[:, b].sum() / nn, 1), exp_pct=round(100 * e[:, b].sum() / nn, 1),
                                  sax_per100=round(100 * d[:, b].sum() / nn, 1), lo95=round(lo, 1), hi95=round(hi, 1),
-                                 p_joint=round(p_joint, 3)))
+                                 p_joint=round(p_joint, 3), h=round(h, 3), h_lo=round(hlo, 3), h_hi=round(hhi, 3),
+                                 w=round(w, 3)))
     return rows
 
 

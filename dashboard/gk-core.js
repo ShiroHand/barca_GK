@@ -4,6 +4,12 @@ window.gkI18n = {
   ja: {
     byGkZone: '選手別・シュート位置別',
     live: '試合中',
+    esz: (h) => { const a = Math.abs(h); return a < 0.2 ? 'ごく小' : a < 0.5 ? '小' : a < 0.8 ? '中' : '大'; },
+    esV: (v) => v < 0.1 ? 'ごく小' : v < 0.3 ? '小' : v < 0.5 ? '中' : '大',
+    hLine: (h, lo, hi) => `効果量 h = ${h >= 0 ? '+' : ''}${h.toFixed(2)}（${gkL().esz(h)}${lo != null ? `、95%: ${lo.toFixed(2)}〜${hi.toFixed(2)}` : ''}）`,
+    hAll: (h) => `効果量 h（このGKの全体比）= ${h >= 0 ? '+' : ''}${h.toFixed(2)}（${gkL().esz(h)}）`,
+    wText: (w) => `効果量 w = ${(+w).toFixed(2)}（${gkL().esV(+w)}）`,
+    vText: (v, p) => `この条件の効果量 Cramér's V = ${(+v).toFixed(2)}（${gkL().esV(+v)}）・χ²検定 p = ${p}`,
     expShort: (e) => `期待 ${Math.round(+e)}%`, expLine: (e, sv) => `期待 ${e}%（差 ${(+sv - +e) >= 0 ? '+' : ''}${(+sv - +e).toFixed(1)}ポイント）`,
     elX: '出場してからの経過時間（分）',
     tbAll: '全GK', tbP: (p) => `時間帯の差の検定 p = ${p}`, tbTip: (g, a, b, r) => [`${g}  ${a}–${b}分`, `セーブ ${r.saves}/${r.n}（${r.sv_pct}%）・見込み ${r.exp_pct}%`, `期待との差 ${+r.sax_per100 > 0 ? '+' : ''}${r.sax_per100}／100本（95%: ${r.lo95}〜${r.hi95}）`], tbY: '期待との差（100本あたり）',
@@ -33,6 +39,12 @@ window.gkI18n = {
   en: {
     byGkZone: 'By goalkeeper and shot zone',
     live: 'LIVE',
+    esz: (h) => { const a = Math.abs(h); return a < 0.2 ? 'negligible' : a < 0.5 ? 'small' : a < 0.8 ? 'medium' : 'large'; },
+    esV: (v) => v < 0.1 ? 'negligible' : v < 0.3 ? 'small' : v < 0.5 ? 'medium' : 'large',
+    hLine: (h, lo, hi) => `effect size h = ${h >= 0 ? '+' : ''}${h.toFixed(2)} (${gkL().esz(h)}${lo != null ? `; 95%: ${lo.toFixed(2)} to ${hi.toFixed(2)}` : ''})`,
+    hAll: (h) => `effect size h (vs this goalkeeper overall) = ${h >= 0 ? '+' : ''}${h.toFixed(2)} (${gkL().esz(h)})`,
+    wText: (w) => `effect size w = ${(+w).toFixed(2)} (${gkL().esV(+w)})`,
+    vText: (v, p) => `effect size of this condition: Cramér's V = ${(+v).toFixed(2)} (${gkL().esV(+v)}) · chi-square p = ${p}`,
     expShort: (e) => `exp. ${Math.round(+e)}%`, expLine: (e, sv) => `expected ${e}% (difference ${(+sv - +e) >= 0 ? '+' : ''}${(+sv - +e).toFixed(1)} points)`,
     elX: 'Minutes since coming on',
     tbAll: 'All goalkeepers', tbP: (p) => `test of time bands p = ${p}`, tbTip: (g, a, b, r) => [`${g}  ${a}–${b} min`, `saves ${r.saves}/${r.n} (${r.sv_pct}%) · expected ${r.exp_pct}%`, `above expected ${+r.sax_per100 > 0 ? '+' : ''}${r.sax_per100} per 100 (95%: ${r.lo95} to ${r.hi95})`], tbY: 'Saves above expected per 100 shots',
@@ -62,6 +74,12 @@ window.gkI18n = {
   es: {
     byGkZone: 'Por portero y zona',
     live: 'EN DIRECTO',
+    esz: (h) => { const a = Math.abs(h); return a < 0.2 ? 'despreciable' : a < 0.5 ? 'pequeño' : a < 0.8 ? 'mediano' : 'grande'; },
+    esV: (v) => v < 0.1 ? 'despreciable' : v < 0.3 ? 'pequeño' : v < 0.5 ? 'mediano' : 'grande',
+    hLine: (h, lo, hi) => `tamaño del efecto h = ${h >= 0 ? '+' : ''}${h.toFixed(2)} (${gkL().esz(h)}${lo != null ? `; 95%: ${lo.toFixed(2)} a ${hi.toFixed(2)}` : ''})`,
+    hAll: (h) => `tamaño del efecto h (frente al total del portero) = ${h >= 0 ? '+' : ''}${h.toFixed(2)} (${gkL().esz(h)})`,
+    wText: (w) => `tamaño del efecto w = ${(+w).toFixed(2)} (${gkL().esV(+w)})`,
+    vText: (v, p) => `tamaño del efecto de esta condición: V de Cramér = ${(+v).toFixed(2)} (${gkL().esV(+v)}) · chi cuadrado p = ${p}`,
     expShort: (e) => `esp. ${Math.round(+e)}%`, expLine: (e, sv) => `esperado ${e}% (diferencia ${(+sv - +e) >= 0 ? '+' : ''}${(+sv - +e).toFixed(1)} puntos)`,
     elX: 'Minutos desde que entró',
     tbAll: 'Todos los porteros', tbP: (p) => `prueba de franjas p = ${p}`, tbTip: (g, a, b, r) => [`${g}  ${a}–${b} min`, `paradas ${r.saves}/${r.n} (${r.sv_pct}%) · esperado ${r.exp_pct}%`, `sobre lo esperado ${+r.sax_per100 > 0 ? '+' : ''}${r.sax_per100} por 100 (95%: ${r.lo95} a ${r.hi95})`], tbY: 'Paradas sobre lo esperado por 100 lanzamientos',
@@ -189,3 +207,6 @@ window.gkBetaI = (x, a, b) => {
 window.gkBetaQ = (p, a, b) => { let lo = 0, hi = 1; for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (gkBetaI(mid, a, b) < p) lo = mid; else hi = mid; } return (lo + hi) / 2; };
 // Posterior estimate after k saves of n shots: mean and 80% credible interval, in %.
 window.gkEst = (k, n, pr) => { const a = pr.a + k, b = pr.b + n - k; return {e: 100 * a / (a + b), lo: 100 * gkBetaQ(0.1, a, b), hi: 100 * gkBetaQ(0.9, a, b)}; };
+
+// Cohen's h between two percentages (0–100)
+window.gkH = (a, b) => 2 * Math.asin(Math.sqrt(+a / 100)) - 2 * Math.asin(Math.sqrt(+b / 100));
