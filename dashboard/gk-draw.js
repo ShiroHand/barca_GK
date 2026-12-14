@@ -245,22 +245,22 @@ window.gkDrawAgg = (el, comp) => {
   if (!on.length) { el.textContent = L.noshots; return; }
   const bins5 = d3.range(12), bins10 = d3.range(6);
   const color = d3.scaleSequential(d3.interpolateBlues).domain([0, 65]).clamp(true);
-  const ink = (p) => p > 42 ? '#fff' : 'var(--color-fg)';
+  const ink = (p) => p > 42 ? '#fff' : '#1f1e1b';   // follows the cell colour, not the page theme
   const blocks = gks.map((g) => ({g, zs: [...[...gkZones, 'own_half', 'unknown'].filter((z) => on.some((r) => r.gk === g && (r.zone || 'unknown') === z)), ...(off.some((r) => r.gk === g) ? ['off'] : [])]}));
-  const W = el.clientWidth || 600, laneH = 30, lineH = 170, subH = 20, headH = 24, gap = 50;
+  const W = el.clientWidth || 600, laneH = 46, lineH = 170, subH = 20, headH = 24, gap = 50;
   const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', L.aggAria);
   const labels = svg.append('g');
   [...gks, ...blocks.flatMap((b) => b.zs.map((z) => z === 'off' ? L.miss : gkLv(z)))].forEach((t) => labels.append('text').style('font-size', '12px').text(t));
   let lw = 0; labels.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
   labels.remove();
-  const m = {l: Math.max(70, Math.ceil(lw) + 14), r: 64, t: 22, b: 30};
+  const m = {l: Math.max(70, Math.ceil(lw) + 14), r: 96, t: 22, b: 30};
   const blocksH = blocks.reduce((t, b) => t + headH + b.zs.length * subH, 0);
   const yLine0 = m.t + gks.length * laneH + 34;
   const H = yLine0 + lineH + gap + blocksH + 26 + m.b;
   svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
   const x = d3.scaleLinear().domain([0, 60]).range([m.l, W - m.r]);
   const tip = gkTip(el);
-  const cellTip = (head, k, n, extra) => { const [lo, hi] = gkWilson(k, n); return [head, n ? `${k} / ${n} (${(100 * k / n).toFixed(1)}%)` : '—', n ? `95% CI ${lo.toFixed(0)}–${hi.toFixed(0)}%` : '', ...(extra || [])].filter(Boolean); };
+  const cellTip = (head, k, n, extra) => { const [lo, hi] = gkWilson(k, n); return [head, n ? `${k} / ${n} (${(100 * k / n).toFixed(1)}%)` : '—', n ? `${L.ci} ${lo.toFixed(0)}–${hi.toFixed(0)}%` : '', ...(extra || [])].filter(Boolean); };
   const span = (b, w) => `${b * w}'–${(b + 1) * w}'`;
   svg.append('text').attr('x', 0).attr('y', 12).style('font-size', '12px').style('font-weight', 600).style('fill', 'var(--color-fg)').text(`${L.aggTop} · ${L.nMatchesShort(nM)}`);
   // top: one row per goalkeeper, a cell per 5 minutes coloured by save percentage
@@ -270,14 +270,24 @@ window.gkDrawAgg = (el, comp) => {
     const gs = on.filter((r) => r.gk === g);
     bins5.forEach((b) => {
       const c = gs.filter((r) => Math.floor(r.minute / 5) === b), k = c.filter((r) => r.saved).length, n = c.length, p = n ? 100 * k / n : null;
+      const ce = c.filter((r) => r.p_exp !== undefined && r.p_exp !== ''), e = n && ce.length === n ? 100 * d3.mean(ce, (r) => +r.p_exp) : null;
       const gx = svg.append('g');
       gx.append('rect').attr('x', x(b * 5) + 1).attr('y', y0).attr('width', x(5) - x(0) - 2).attr('height', ch).attr('rx', 3)
         .style('fill', n ? color(p) : 'var(--color-panel)').style('opacity', n && n < 10 ? 0.45 : 1);
-      if (n && x(5) - x(0) > 34) gx.append('text').attr('x', x(b * 5 + 2.5)).attr('y', y0 + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', '10px').style('fill', n < 10 ? 'var(--color-fg)' : ink(p)).text(`${k}/${n}`);
-      gx.on('pointerenter pointermove', (ev) => tip.show(ev, cellTip(`${g}  ${span(b, 5)}`, k, n))).on('pointerleave', () => tip.hide());
+      if (n) {
+        // actual (saves/shots and %) on the first line, expected % on the second
+        const cw = x(5) - x(0), fill = n < 10 ? 'var(--color-fg)' : ink(p);
+        const t = gx.append('text').attr('x', x(b * 5 + 2.5)).attr('y', y0 + ch / 2).attr('text-anchor', 'middle').style('pointer-events', 'none');
+        t.append('tspan').attr('x', x(b * 5 + 2.5)).attr('dy', e != null ? '-0.25em' : '0.35em').style('font-size', '10px').style('font-weight', 600).style('fill', fill)
+          .text(cw > 74 ? `${k}/${n} (${Math.round(p)}%)` : cw > 40 ? `${Math.round(p)}%` : '');
+        if (e != null && cw > 40) t.append('tspan').attr('x', x(b * 5 + 2.5)).attr('dy', '1.2em').style('font-size', '9px').style('font-style', 'italic').style('fill', fill).text(L.expShort(e));
+      }
+      gx.on('pointerenter pointermove', (ev) => tip.show(ev, cellTip(`${g}  ${span(b, 5)}`, k, n, e != null ? [L.expLine(e.toFixed(1), (100 * k / n).toFixed(1)), L.hLine(gkH(100 * k / n, e)), L.pmLine((100 * k / n - e) * gkPM / 100), (({up, down}) => L.swcLine(up, down))(gkSwcNormal(100 * k / n - e, n, 100 * k / n))] : []))).on('pointerleave', () => tip.hide());
     });
-    const k = gs.filter((r) => r.saved).length;
-    svg.append('text').attr('x', W - 2).attr('y', y0 + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').style('font-weight', 600).text(`${k}/${gs.length}`);
+    const k = gs.filter((r) => r.saved).length, ge = gs.filter((r) => r.p_exp !== undefined && r.p_exp !== '');
+    const tt = svg.append('text').attr('x', W - 2).attr('y', y0 + ch / 2).attr('text-anchor', 'end');
+    tt.append('tspan').attr('x', W - 2).attr('dy', '-0.25em').style('font-size', '10px').style('font-weight', 600).text(`${k}/${gs.length} (${(100 * k / gs.length).toFixed(1)}%)`);
+    if (ge.length === gs.length) tt.append('tspan').attr('x', W - 2).attr('dy', '1.2em').style('font-size', '9px').style('font-style', 'italic').style('fill', 'var(--cds-text-secondary)').text(L.expShort(100 * d3.mean(ge, (r) => +r.p_exp)));
   });
   svg.append('line').attr('x1', x(30)).attr('x2', x(30)).attr('y1', m.t).attr('y2', yLine0 + lineH).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
   // middle: save percentage per 5 minutes, one line per goalkeeper
@@ -560,12 +570,12 @@ dash.draw('court', (el) => {
       const r = val(z); if (!r) return;
       const k = z === '6m_C' ? 0.9 : 1;   // the 6 m centre zone is the shortest
       const p = +r.sv_pct, n = +r.shots;
-      const dark = n >= 10 && p > 38;
+      const dark = n >= 10 && p > 38, solid = n >= 10;   // solid zones: text colour follows the zone, not the theme
       const t = svg.append('text').attr('x', X(cx)).attr('y', Y(cy)).attr('text-anchor', 'middle').style('pointer-events', 'none');
       const hasE = r.exp_pct !== '';
-      t.append('tspan').attr('x', X(cx)).attr('dy', hasE ? '-0.55em' : '-0.1em').style('font-size', `${12 * k}px`).style('font-weight', 600).style('fill', dark ? '#fff' : 'var(--color-fg)').text(`${r.sv_pct}%`);
-      t.append('tspan').attr('x', X(cx)).attr('dy', '1.1em').style('font-size', `${9.5 * k}px`).style('fill', dark ? '#fff' : 'var(--cds-text-secondary)').text(`${r.saves}/${r.shots}`);
-      if (hasE) t.append('tspan').attr('x', X(cx)).attr('dy', '1.1em').style('font-size', `${9 * k}px`).style('font-style', 'italic').style('fill', dark ? '#fff' : 'var(--cds-text-secondary)').text(L.expShort(r.exp_pct));
+      t.append('tspan').attr('x', X(cx)).attr('dy', hasE ? '-0.55em' : '-0.1em').style('font-size', `${12 * k}px`).style('font-weight', 600).style('fill', dark ? '#fff' : solid ? '#1f1e1b' : 'var(--color-fg)').text(`${r.sv_pct}%`);
+      t.append('tspan').attr('x', X(cx)).attr('dy', '1.1em').style('font-size', `${9.5 * k}px`).style('fill', dark ? '#fff' : solid ? '#4a4945' : 'var(--cds-text-secondary)').text(`${r.saves}/${r.shots}`);
+      if (hasE) t.append('tspan').attr('x', X(cx)).attr('dy', '1.1em').style('font-size', `${9 * k}px`).style('font-style', 'italic').style('fill', dark ? '#fff' : solid ? '#4a4945' : 'var(--cds-text-secondary)').text(L.expShort(r.exp_pct));
     };
     const centre = (z) => { const pts = gkZonePoly(z).filter((p) => Math.abs(p[0]) <= 10 && p[1] <= 14); return [d3.mean(pts, (p) => p[0]), d3.mean(pts, (p) => p[1])]; };
     ['wing_L', '6m_L', '6m_C', '6m_R', 'wing_R', '9m_L', '9m_C', '9m_R'].forEach((z) => {
