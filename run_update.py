@@ -40,8 +40,9 @@ def main():
     se = analyze.season_table(SF)
     co = analyze.condition_table(SF)
     mo, meta = analyze.model_table(SF)
+    pr = analyze.prior_table(SF, MF)
     mo["n_shots"], mo["n_matches"] = meta["n_shots"], meta["n_matches"]
-    for name, df in [("gk_match", mt), ("gk_season", se), ("conditions", co), ("model", mo)]:
+    for name, df in [("gk_match", mt), ("gk_season", se), ("conditions", co), ("model", mo), ("prior", pr)]:
         df.to_csv(C.PROCESSED / f"{name}.csv", index=False)
         df.to_csv(C.DASH_DATA / f"{name}.csv", index=False)
 

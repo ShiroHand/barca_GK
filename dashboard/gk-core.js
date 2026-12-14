@@ -4,6 +4,7 @@ window.gkI18n = {
   ja: {
     byGkZone: '選手別・シュート位置別',
     live: '試合中',
+    est: '推定値', legendEst: '┄ 推定値（ベイズ）と80%信用区間', estAt: (e, lo, hi) => `推定値 ${e.toFixed(1)}%（80%: ${lo.toFixed(0)}–${hi.toFixed(0)}%）`,
     aggGroup: '集計', matchGroup: '試合', aggAll: '全試合（集計）', aggASOBAL: 'ASOBAL（集計）', aggCL: 'CL（集計）', nMatchesShort: (n) => `${n}試合`,
     aggTop: '5分ごとのセーブ（GK別）', aggLine: '5分ごとのセーブ率', aggZone: '選手別・シュート位置別（10分ごと）', aggAria: '時間帯別のセーブ率の集計',
     miss: '枠外', gkInGoal: 'その時のGK', legendMiss: '× 枠外（ポスト含む）',
@@ -28,6 +29,7 @@ window.gkI18n = {
   en: {
     byGkZone: 'By goalkeeper and shot zone',
     live: 'LIVE',
+    est: 'estimate', legendEst: '┄ Bayesian estimate and 80% credible interval', estAt: (e, lo, hi) => `estimate ${e.toFixed(1)}% (80%: ${lo.toFixed(0)}–${hi.toFixed(0)}%)`,
     aggGroup: 'Totals', matchGroup: 'Matches', aggAll: 'All matches (totals)', aggASOBAL: 'ASOBAL (totals)', aggCL: 'CL (totals)', nMatchesShort: (n) => `${n} matches`,
     aggTop: 'Saves per 5 minutes by goalkeeper', aggLine: 'Save % per 5 minutes', aggZone: 'By goalkeeper and shot zone (per 10 minutes)', aggAria: 'Save percentage by time of match, totals',
     miss: 'off target', gkInGoal: 'in goal', legendMiss: '× off target (incl. post)',
@@ -52,6 +54,7 @@ window.gkI18n = {
   es: {
     byGkZone: 'Por portero y zona',
     live: 'EN DIRECTO',
+    est: 'estimación', legendEst: '┄ estimación bayesiana e intervalo creíble del 80%', estAt: (e, lo, hi) => `estimación ${e.toFixed(1)}% (80%: ${lo.toFixed(0)}–${hi.toFixed(0)}%)`,
     aggGroup: 'Totales', matchGroup: 'Partidos', aggAll: 'Todos los partidos (totales)', aggASOBAL: 'ASOBAL (totales)', aggCL: 'CL (totales)', nMatchesShort: (n) => `${n} partidos`,
     aggTop: 'Paradas cada 5 minutos por portero', aggLine: '% de paradas cada 5 minutos', aggZone: 'Por portero y zona (cada 10 minutos)', aggAria: 'Porcentaje de paradas por minuto del partido, totales',
     miss: 'fuera', gkInGoal: 'en portería', legendMiss: '× fuera (incl. poste)',
@@ -148,3 +151,29 @@ window.gkZonePoly = function (z) {
   });
   return [...band(s.d[0]), ...band(s.d[1]).reverse()];
 };
+
+// Beta prior for the "estimate" lines (prior.csv: comp, p0 in %, m). Returns {a, b, p0, m} or null.
+window.gkPrior = (comp) => {
+  const d = dash.data('prior');
+  if (!d || d.status !== 'ok') return null;
+  const r = d.data.find((x) => x.comp === comp);
+  if (!r) return null;
+  const p0 = +r.p0 / 100, m = +r.m;
+  return {a: m * p0, b: m * (1 - p0), p0, m};
+};
+// Regularised incomplete beta I_x(a, b) (continued fraction) and its inverse by bisection.
+window.gkBetaI = (x, a, b) => {
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  const lbeta = (p, q) => { const lg = (z) => { const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]; z -= 1; let s = c[0]; for (let i = 1; i < 9; i++) s += c[i] / (z + i); const t = z + g + 0.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(s); }; return lg(p) + lg(q) - lg(p + q); };
+  const front = Math.exp(a * Math.log(x) + b * Math.log(1 - x) - lbeta(a, b));
+  const cf = (x, a, b) => { let c = 1, d = 1 - (a + b) * x / (a + 1); d = 1 / (Math.abs(d) < 1e-30 ? 1e-30 : d); let h = d;
+    for (let m = 1; m <= 200; m++) { const m2 = 2 * m; let aa = m * (b - m) * x / ((a + m2 - 1) * (a + m2));
+      d = 1 + aa * d; d = 1 / (Math.abs(d) < 1e-30 ? 1e-30 : d); c = 1 + aa / c; c = Math.abs(c) < 1e-30 ? 1e-30 : c; h *= d * c;
+      aa = -(a + m) * (a + b + m) * x / ((a + m2) * (a + m2 + 1));
+      d = 1 + aa * d; d = 1 / (Math.abs(d) < 1e-30 ? 1e-30 : d); c = 1 + aa / c; c = Math.abs(c) < 1e-30 ? 1e-30 : c; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-10) break; }
+    return h; };
+  return x < (a + 1) / (a + b + 2) ? front * cf(x, a, b) / a : 1 - front * cf(1 - x, b, a) / b;
+};
+window.gkBetaQ = (p, a, b) => { let lo = 0, hi = 1; for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (gkBetaI(mid, a, b) < p) lo = mid; else hi = mid; } return (lo + hi) / 2; };
+// Posterior estimate after k saves of n shots: mean and 80% credible interval, in %.
+window.gkEst = (k, n, pr) => { const a = pr.a + k, b = pr.b + n - k; return {e: 100 * a / (a + b), lo: 100 * gkBetaQ(0.1, a, b), hi: 100 * gkBetaQ(0.9, a, b)}; };

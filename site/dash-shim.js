@@ -2,7 +2,7 @@
 // Datasets are the CSVs in data/, read as strings (as the viewer does); calcs are recomputed when read;
 // filter values live in memory and in localStorage; every drawing is redrawn after a change.
 (function () {
-  const datasets = ['shots', 'gk_match', 'gk_season', 'conditions', 'model'];
+  const datasets = ['shots', 'gk_match', 'gk_season', 'conditions', 'model', 'prior'];
   const store = {};            // name -> {status, data}
   const calcs = {};            // name -> {inputs, fn}
   const drawers = {};          // name -> fn(el)

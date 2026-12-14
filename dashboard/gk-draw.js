@@ -125,7 +125,7 @@ dash.draw('legend-tl', (el) => {
   el.replaceChildren(...['Hernández', 'Hallgrímsson', 'Novaković'].map((g) => {
     const s = document.createElement('span'); const sw = document.createElement('i');
     sw.className = 'gk-swatch'; sw.style.background = gkColor(g); s.append(sw, g); return s;
-  }), (() => { const s = document.createElement('span'); s.textContent = gkL().legendSG; return s; })(), (() => { const s = document.createElement('span'); s.textContent = gkL().legendMiss; return s; })());
+  }), (() => { const s = document.createElement('span'); s.textContent = gkL().legendSG; return s; })(), (() => { const s = document.createElement('span'); s.textContent = gkL().legendMiss; return s; })(), (() => { const s = document.createElement('span'); s.textContent = gkL().legendEst; return s; })());
 });
 
 dash.draw('legend-trend', (el) => {
@@ -217,14 +217,21 @@ window.gkDrawAgg = (el, comp) => {
   svg.append('g').attr('class', 'grid').selectAll('line').data([0, 25, 50, 75, 100]).join('line').attr('x1', x(0)).attr('x2', x(60)).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, 25, 50, 75, 100]).tickFormat((v) => v + '%'));
   svg.append('text').attr('x', m.l + 4).attr('y', yLine0 - 4).text(L.aggLine);
+  const pr = gkPrior(comp);
   gks.forEach((g) => {
     const gs = on.filter((r) => r.gk === g);
-    const pts = bins5.map((b) => { const c = gs.filter((r) => Math.floor(r.minute / 5) === b); const k = c.filter((r) => r.saved).length; return {b, k, n: c.length, p: c.length ? 100 * k / c.length : null}; }).filter((q) => q.n);
+    const pts = bins5.map((b) => { const c = gs.filter((r) => Math.floor(r.minute / 5) === b); const k = c.filter((r) => r.saved).length; return {b, k, n: c.length, p: c.length ? 100 * k / c.length : null, ...(pr ? gkEst(k, c.length, pr) : {})}; }).filter((q) => q.n);
+    if (pr && pts.length) {
+      svg.append('path').datum(pts).attr('d', d3.area().x((q) => x(q.b * 5 + 2.5)).y0((q) => y(q.lo)).y1((q) => y(q.hi)))
+        .style('fill', gkColor(g)).style('opacity', 0.12).style('pointer-events', 'none');
+      svg.append('path').datum(pts).attr('d', d3.line().x((q) => x(q.b * 5 + 2.5)).y((q) => y(q.e)))
+        .style('fill', 'none').style('stroke', gkColor(g)).style('stroke-width', 1.6).style('stroke-dasharray', '5 3').style('pointer-events', 'none');
+    }
     svg.append('path').datum(pts.filter((q) => q.n >= 10)).attr('d', d3.line().defined((q) => q.p != null).x((q) => x(q.b * 5 + 2.5)).y((q) => y(q.p)))
       .style('fill', 'none').style('stroke', gkColor(g)).style('stroke-width', 2);
     svg.append('g').selectAll('path').data(pts).join('path').attr('transform', (q) => `translate(${x(q.b * 5 + 2.5)},${y(q.p)})`)
       .attr('d', d3.symbol(gkSymbol(g), 46)()).style('fill', gkColor(g)).style('opacity', (q) => q.n >= 10 ? 1 : 0.35)
-      .on('pointerenter pointermove', (ev, q) => tip.show(ev, cellTip(`${g}  ${span(q.b, 5)}`, q.k, q.n))).on('pointerleave', () => tip.hide());
+      .on('pointerenter pointermove', (ev, q) => tip.show(ev, cellTip(`${g}  ${span(q.b, 5)}`, q.k, q.n, q.e != null ? [L.estAt(q.e, q.lo, q.hi)] : []))).on('pointerleave', () => tip.hide());
   });
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${yLine0 + lineH})`).call(d3.axisBottom(x).tickValues([0, 10, 20, 30, 40, 50, 60]).tickFormat((v) => v + "'"));
   // bottom: goalkeeper × shot zone, a cell per 10 minutes; off-target shots counted in their own row
@@ -359,14 +366,25 @@ dash.draw('timeline', (el) => {
     .attr('x1', x(0)).attr('x2', x(60)).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, 25, 50, 75, 100]).tickFormat((v) => v + '%'));
   svg.append('text').attr('x', m.l + 4).attr('y', yLine0 - 4).attr('text-anchor', 'start').text(L.cum);
-  gks.forEach((g) => {
+  const comp = (d.data.find((r) => r.match_id === gkUI.match) || {}).comp;
+  const pr = gkPrior(comp);
+  gks.forEach((g, gi) => {
     let sv = 0, n = 0;
-    const pts = shots.filter((s) => s.gk === g).map((s) => { n++; sv += s.saved; return {minute: s.minute, p: 100 * sv / n, n, sv}; });
+    const pts = shots.filter((s) => s.gk === g).map((s) => { n++; sv += s.saved; return {minute: s.minute, p: 100 * sv / n, n, sv, ...(pr ? gkEst(sv, n, pr) : {})}; });
+    if (pr && pts.length) {
+      // the estimate starts at the prior mean when the goalkeeper comes in (minute 0 for the first goalkeeper of the match)
+      const start = {minute: gi === 0 ? 0 : pts[0].minute, n: 0, sv: 0, ...gkEst(0, 0, pr)};
+      const ep = [start, ...pts];
+      svg.append('path').datum(ep).attr('d', d3.area().x((p) => x(p.minute)).y0((p) => y(p.lo)).y1((p) => y(p.hi)))
+        .style('fill', gkColor(g)).style('opacity', 0.12).style('pointer-events', 'none');
+      svg.append('path').datum(ep).attr('d', d3.line().x((p) => x(p.minute)).y((p) => y(p.e)))
+        .style('fill', 'none').style('stroke', gkColor(g)).style('stroke-width', 1.6).style('stroke-dasharray', '5 3').style('pointer-events', 'none');
+    }
     svg.append('path').datum(pts).attr('d', d3.line().x((p) => x(p.minute)).y((p) => y(p.p)))
       .style('fill', 'none').style('stroke', gkColor(g)).style('stroke-width', 2);
     svg.append('g').selectAll('path').data(pts).join('path').attr('transform', (p) => `translate(${x(p.minute)},${y(p.p)})`)
       .attr('d', d3.symbol(gkSymbol(g), 30)()).style('fill', gkColor(g))
-      .on('pointerenter pointermove', (ev, p) => tip.show(ev, [`${g}  ${gkMMSS(p.minute)} ${L.atTime}`, `${p.sv} / ${p.n} (${p.p.toFixed(1)}%)`]))
+      .on('pointerenter pointermove', (ev, p) => tip.show(ev, [`${g}  ${gkMMSS(p.minute)} ${L.atTime}`, `${p.sv} / ${p.n} (${p.p.toFixed(1)}%)`, ...(p.e != null ? [L.estAt(p.e, p.lo, p.hi)] : [])]))
       .on('pointerleave', () => tip.hide());
   });
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${yLine0 + lineH})`)

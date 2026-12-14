@@ -2,6 +2,8 @@
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+from scipy.optimize import minimize_scalar
+from scipy.special import betaln
 import statsmodels.formula.api as smf
 
 GKS = ["Hernández", "Hallgrímsson", "Novaković"]
@@ -130,3 +132,34 @@ def validate(S, M):
     V = pd.DataFrame(rows)
     V["ok"] = (V.official_saves == V.pbp_saves) & (V.official_faced == V.pbp_faced)
     return V
+
+
+def prior_table(S, M):
+    """Beta prior for the 'estimate' lines: mean = pooled save % of Barça's goalkeepers in each
+    competition (ALL = both), strength m = the weakest strength the data allow.
+
+    m is fitted by maximum likelihood of a beta-binomial model over goalkeeper-by-match counts
+    (mean fixed at the pooled rate). When matches vary no more than chance alone would, the
+    likelihood keeps rising towards an infinitely strong prior, so we use the lower end of the
+    95% profile-likelihood interval for all matches pooled, the same m for every competition.
+    """
+    OT = on_target(S)
+    u = OT.groupby(["match_id", "gk"]).agg(k=("saved", "sum"), n=("saved", "size")).reset_index()
+    u = u.merge(M[["match_id", "comp"]], on="match_id")
+
+    def nll(logm, k, n, p0):
+        m = np.exp(logm)
+        return -np.sum(betaln(k + m * p0, n - k + m * (1 - p0)) - betaln(m * p0, m * (1 - p0)))
+
+    grid = np.linspace(np.log(1), np.log(5000), 4000)
+    k, n = u.k.values, u.n.values
+    p_all = k.sum() / n.sum()
+    ll = -np.array([nll(t, k, n, p_all) for t in grid])
+    m_lo = float(np.exp(grid[ll >= ll.max() - 1.92].min()))
+    m_mle = float(np.exp(minimize_scalar(nll, bounds=(grid[0], grid[-1]), args=(k, n, p_all), method="bounded").x))
+    rows = []
+    for comp in ["ASOBAL", "CL", "ALL"]:
+        sub = u if comp == "ALL" else u[u.comp == comp]
+        rows.append(dict(comp=comp, p0=round(100 * sub.k.sum() / sub.n.sum(), 2), m=round(m_lo, 1),
+                         m_mle=round(m_mle, 1), units=len(sub), shots=int(sub.n.sum())))
+    return pd.DataFrame(rows)
