@@ -154,7 +154,58 @@ dash.draw('match-select', (sel) => {
   gm.append(...list.map((r) => new Option(gkMatchLabel(r), r.match_id)));
   sel.replaceChildren(ga, gm);
   sel.value = gkUI.match;
-  sel.onchange = () => { gkUI.match = sel.value; // Aggregate view of the timeline: all finished matches, or one competition, binned by minute.
+  sel.onchange = () => { gkUI.match = sel.value; dash.draw('timeline'); dash.draw('match-detail'); };
+});
+
+// Aggregate view of the timeline: all finished matches, or one competition, binned by minute.
+// saves above expected by 5-minute band (season), one panel for all goalkeepers and one per goalkeeper
+document.querySelectorAll('[data-tcomp]').forEach((b) => b.addEventListener('click', () => {
+  gkUI.tcomp = b.dataset.tcomp;
+  document.querySelectorAll('[data-tcomp]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.tcomp === gkUI.tcomp)));
+  dash.draw('timeband');
+}));
+dash.draw('timeband', (el) => {
+  const L = gkL();
+  const d = dash.data('time_sax');
+  el.replaceChildren();
+  if (d.status === 'error') { el.textContent = L.loadfail; return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const rows = d.data.filter((r) => r.comp === gkUI.tcomp);
+  if (!rows.length) { el.textContent = L.noshots; return; }
+  const panels = ['ALL', 'Hernández', 'Hallgrímsson', 'Novaković'].filter((g) => rows.some((r) => r.gk === g));
+  const W = el.clientWidth || 600, cols = W < 640 ? 2 : panels.length, rowsN = Math.ceil(panels.length / cols);
+  const ph = 190, top = 44, gapX = 14, gapY = 46, ml = 44, mb = 28;
+  const pw = (W - ml - gapX * (cols - 1)) / cols;
+  const H = top + rowsN * ph + (rowsN - 1) * gapY + mb;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', L.tbY);
+  const ext = Math.max(10, d3.max(rows, (r) => Math.max(Math.abs(+r.lo95), Math.abs(+r.hi95))));
+  const lim = Math.ceil(Math.min(ext, 60) / 10) * 10;
+  const tip = gkTip(el);
+  const pj = rows[0].p_joint;
+  svg.append('text').attr('x', W).attr('y', 12).attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--cds-text-secondary)').text(pj !== '' && pj != null ? L.tbP(pj) : '');
+  panels.forEach((g, i) => {
+    const cx = ml + (i % cols) * (pw + gapX), cy = top + Math.floor(i / cols) * (ph + gapY);
+    const x = d3.scaleLinear().domain([0, 60]).range([cx + 4, cx + pw - 4]);
+    const y = d3.scaleLinear().domain([-lim, lim]).range([cy + ph, cy]).clamp(true);
+    const col = g === 'ALL' ? 'var(--color-fg)' : gkColor(g);
+    const rs = rows.filter((r) => r.gk === g).map((r) => ({...r, s: +r.start, v: +r.sax_per100, lo: +r.lo95, hi: +r.hi95, n: +r.n}));
+    const tot = d3.sum(rs, (r) => r.n);
+    svg.append('text').attr('x', cx).attr('y', cy - 8).style('font-size', '12px').style('font-weight', 600).style('fill', col).text(`${g === 'ALL' ? L.tbAll : g} (n=${tot})`);
+    svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', cx).attr('x2', cx + pw).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
+    svg.append('line').attr('x1', cx).attr('x2', cx + pw).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    svg.append('line').attr('x1', x(30)).attr('x2', x(30)).attr('y1', cy).attr('y2', cy + ph).style('stroke', 'var(--cds-chart-grid)');
+    if (i % cols === 0) svg.append('g').attr('class', 'axis').attr('transform', `translate(${cx},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => (v > 0 ? '+' : '') + v));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${cy + ph})`).call(d3.axisBottom(x).tickValues([0, 15, 30, 45, 60]).tickFormat((v) => v + "'"));
+    const gg = svg.append('g').selectAll('g').data(rs).join('g');
+    gg.append('line').attr('x1', (r) => x(r.s + 2.5)).attr('x2', (r) => x(r.s + 2.5)).attr('y1', (r) => y(r.lo)).attr('y2', (r) => y(r.hi)).style('stroke', col).style('stroke-width', 1.4).style('opacity', (r) => r.n < 20 ? 0.5 : 1);
+    gg.append('circle').attr('cx', (r) => x(r.s + 2.5)).attr('cy', (r) => y(r.v)).attr('r', 3.6)
+      .style('fill', (r) => r.n < 20 ? 'var(--color-bg)' : col).style('stroke', col).style('stroke-width', 1.4);
+    gg.append('rect').attr('x', (r) => x(r.s)).attr('width', (r) => x(r.s + 5) - x(r.s)).attr('y', cy).attr('height', ph).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => tip.show(ev, L.tbTip(g === 'ALL' ? L.tbAll : g, r.s, r.s + 5, r))).on('pointerleave', () => tip.hide());
+  });
+  svg.append('text').attr('transform', `translate(10,${top + (H - top - mb) / 2}) rotate(-90)`).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--cds-text-secondary)').text(L.tbY);
+});
+
 window.gkAggShots = (rows, comp) => rows.filter((r) => r.live !== '1' && (comp === 'ALL' || r.comp === comp));
 window.gkWilson = (k, n) => {
   if (!n) return [0, 0];
@@ -274,8 +325,6 @@ window.gkDrawAgg = (el, comp) => {
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${yb})`).call(d3.axisBottom(x).tickValues([0, 10, 20, 30, 40, 50, 60]).tickFormat((v) => v + "'"));
 };
 
-dash.draw('timeline'); dash.draw('match-detail'); };
-});
 
 dash.draw('match-detail', (tb) => {
   const d = dash.data('gk_match');

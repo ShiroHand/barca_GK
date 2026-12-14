@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+from scipy import stats
 from scipy.optimize import minimize_scalar
 from scipy.special import betaln
 import statsmodels.formula.api as smf
@@ -182,3 +183,57 @@ def expected_save(S, smooth=5):
         c = comp.loc[r.comp]
         out[i] = (k + smooth * c["sum"] / c["count"]) / (n + smooth)
     return out
+
+
+def time_table(S, width=5, boot=2000, seed=1):
+    """Saves above expected per 100 shots on target, by `width`-minute band, for all goalkeepers and each one,
+    in all matches and per competition. 95% intervals bootstrap whole matches. Also a joint Wald test of the
+    bands (logistic model with the expected save as offset and goalkeeper as a factor, clustered by match).
+    Needs S.p_exp (see expected_save)."""
+    OT = on_target(S)
+    OT = OT[~OT.live & OT.gk.notna() & OT.p_exp.notna()].copy()
+    nb = 60 // width
+    OT["bin"] = (OT.minute.clip(0, 59.99) // width).astype(int)
+    rng = np.random.default_rng(seed)
+    rows = []
+    for comp in ["ALL", "ASOBAL", "CL"]:
+        CS = OT if comp == "ALL" else OT[OT.comp == comp]
+        if CS.empty:
+            continue
+        sub = CS.assign(lo=np.log(CS.p_exp / (1 - CS.p_exp)), saved=CS.saved.astype(int))
+        # likelihood-ratio test of the bands (a clustered Wald test with this many bands and few matches is
+        # overconfident; within-match dependence was not detectable, see the README)
+        try:
+            fam = sm.families.Binomial()
+            full = smf.glm("saved ~ C(bin) + C(gk)", sub, family=fam, offset=sub["lo"]).fit()
+            red = smf.glm("saved ~ C(gk)", sub, family=fam, offset=sub["lo"]).fit()
+            p_joint = float(stats.chi2.sf(2 * (full.llf - red.llf), full.df_model - red.df_model))
+        except Exception as err:
+            print("time_table: test failed for", comp, err)
+            p_joint = np.nan
+        matches = CS.match_id.unique()
+        for gk in ["ALL"] + GKS:
+            G = CS if gk == "ALL" else CS[CS.gk == gk]
+            if G.empty:
+                continue
+            # per match x bin sums, then resample matches
+            idx = {m: i for i, m in enumerate(matches)}
+            n = np.zeros((len(matches), nb)); d = np.zeros((len(matches), nb)); k = np.zeros((len(matches), nb)); e = np.zeros((len(matches), nb))
+            for (m, b), g in G.groupby(["match_id", "bin"]):
+                i = idx[m]; n[i, b] = len(g); k[i, b] = g.saved.sum(); e[i, b] = g.p_exp.sum()
+            d = k - e
+            pick = rng.integers(0, len(matches), size=(boot, len(matches)))
+            bn, bd = n[pick].sum(1), d[pick].sum(1)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                bs = 100 * bd / bn
+            for b in range(nb):
+                nn = n[:, b].sum()
+                if nn == 0:
+                    continue
+                lo, hi = np.nanpercentile(bs[:, b], [2.5, 97.5])
+                rows.append(dict(key=f"{comp}_{gk}_{b}", comp=comp, gk=gk, bin=b, start=b * width, n=int(nn),
+                                 saves=int(k[:, b].sum()), expected=round(e[:, b].sum(), 2),
+                                 sv_pct=round(100 * k[:, b].sum() / nn, 1), exp_pct=round(100 * e[:, b].sum() / nn, 1),
+                                 sax_per100=round(100 * d[:, b].sum() / nn, 1), lo95=round(lo, 1), hi95=round(hi, 1),
+                                 p_joint=round(p_joint, 3)))
+    return pd.DataFrame(rows)

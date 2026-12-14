@@ -41,8 +41,10 @@ def main():
     co = analyze.condition_table(SF)
     mo, meta = analyze.model_table(SF)
     pr = analyze.prior_table(SF, MF)
+    S["p_exp"] = analyze.expected_save(S)
+    tt = analyze.time_table(S)
     mo["n_shots"], mo["n_matches"] = meta["n_shots"], meta["n_matches"]
-    for name, df in [("gk_match", mt), ("gk_season", se), ("conditions", co), ("model", mo), ("prior", pr)]:
+    for name, df in [("gk_match", mt), ("gk_season", se), ("conditions", co), ("model", mo), ("prior", pr), ("time_sax", tt)]:
         df.to_csv(C.PROCESSED / f"{name}.csv", index=False)
         df.to_csv(C.DASH_DATA / f"{name}.csv", index=False)
 
@@ -52,7 +54,7 @@ def main():
     sh = S[cols].copy()
     sh["on_target"] = sh.on_target.astype(int)
     sh["live"] = sh.live.astype(int)
-    sh["p_exp"] = analyze.expected_save(S).loc[sh.index].round(4)
+    sh["p_exp"] = S.loc[sh.index, "p_exp"].round(4)
     sh["minute"] = sh.minute.round(2)
     sh.to_csv(C.DASH_DATA / "shots.csv", index=False)
 
