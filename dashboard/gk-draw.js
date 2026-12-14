@@ -329,7 +329,9 @@ dash.draw('timeline', (el) => {
   const m = {l: Math.max(70, Math.ceil(lw) + 14), r: 64, t: 8, b: 30};
   const subH = 20, headH = 24, gap = 50;
   const blocksH = blocks.reduce((t, b) => t + headH + b.zs.length * subH, 0);
-  const H = m.t + lanes.length * laneH + 24 + lineH + (blocks.length ? gap + blocksH + 26 : 0) + m.b;
+  const hasExp = shots.some((s) => s.p_exp !== undefined && s.p_exp !== '');
+  const expH = 130, expGap = 44, expOff = hasExp ? expGap + expH : 0;
+  const H = m.t + lanes.length * laneH + 24 + lineH + expOff + (blocks.length ? gap + blocksH + 26 : 0) + m.b;
   svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
   const x = d3.scaleLinear().domain([0, 60]).range([m.l, W - m.r]);
   const tip = gkTip(el);
@@ -389,9 +391,33 @@ dash.draw('timeline', (el) => {
   });
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${yLine0 + lineH})`)
     .call(d3.axisBottom(x).tickValues([0, 10, 20, 30, 40, 50, 60]).tickFormat((v) => v + "'"));
+  // saves above expected: running sum of (saved − expected save probability from the shot zone), one line per goalkeeper
+  if (hasExp) {
+    const yE0 = yLine0 + lineH + expGap;
+    const series = gks.map((g) => {
+      let c = 0, k = 0, e = 0;
+      const pts = shots.filter((s) => s.gk === g).map((s) => { const pe = +s.p_exp; c += s.saved - pe; k += s.saved; e += pe; return {minute: s.minute, c, k, e}; });
+      return {g, pts: pts.length ? [{minute: pts[0].minute, c: 0, k: 0, e: 0, start: true}, ...pts] : []};
+    });
+    const ext = Math.max(2, Math.ceil(d3.max(series.flatMap((q) => q.pts), (p) => Math.abs(p.c)) || 0));
+    const ye = d3.scaleLinear().domain([-ext, ext]).range([yE0 + expH, yE0]).nice();
+    svg.append('text').attr('x', m.l + 4).attr('y', yE0 - 6).text(L.expDiff);
+    svg.append('g').attr('class', 'grid').selectAll('line').data(ye.ticks(4)).join('line').attr('x1', x(0)).attr('x2', x(60)).attr('y1', (v) => ye(v)).attr('y2', (v) => ye(v));
+    svg.append('line').attr('x1', x(0)).attr('x2', x(60)).attr('y1', ye(0)).attr('y2', ye(0)).style('stroke', 'var(--cds-chart-reference)');
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(ye).ticks(4).tickFormat((v) => (v > 0 ? '+' : '') + v));
+    svg.append('line').attr('x1', x(30)).attr('x2', x(30)).attr('y1', yE0).attr('y2', yE0 + expH).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+    series.forEach(({g, pts}) => {
+      svg.append('path').datum(pts).attr('d', d3.line().x((p) => x(p.minute)).y((p) => ye(p.c))).style('fill', 'none').style('stroke', gkColor(g)).style('stroke-width', 2);
+      svg.append('g').selectAll('path').data(pts.filter((p) => !p.start)).join('path').attr('transform', (p) => `translate(${x(p.minute)},${ye(p.c)})`)
+        .attr('d', d3.symbol(gkSymbol(g), 26)()).style('fill', gkColor(g))
+        .on('pointerenter pointermove', (ev, p) => tip.show(ev, [`${g}  ${gkMMSS(p.minute)} ${L.atTime}`, L.expAt(p.c, p.k, p.e)]))
+        .on('pointerleave', () => tip.hide());
+    });
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${yE0 + expH})`).call(d3.axisBottom(x).tickValues([0, 10, 20, 30, 40, 50, 60]).tickFormat((v) => v + "'"));
+  }
   // below: one block per goalkeeper, one row per shot zone
   if (blocks.length) {
-    let yb = yLine0 + lineH + gap;
+    let yb = yLine0 + lineH + expOff + gap;
     const yTop = yb;
     svg.append('text').attr('x', 0).attr('y', yb - 12).style('font-size', '12px').style('font-weight', 600).style('fill', 'var(--color-fg)').text(L.byGkZone);
     blocks.forEach(({g, zs}) => {

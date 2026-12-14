@@ -52,6 +52,7 @@ def main():
     sh = S[cols].copy()
     sh["on_target"] = sh.on_target.astype(int)
     sh["live"] = sh.live.astype(int)
+    sh["p_exp"] = analyze.expected_save(S).loc[sh.index].round(4)
     sh["minute"] = sh.minute.round(2)
     sh.to_csv(C.DASH_DATA / "shots.csv", index=False)
 

@@ -163,3 +163,22 @@ def prior_table(S, M):
         rows.append(dict(comp=comp, p0=round(100 * sub.k.sum() / sub.n.sum(), 2), m=round(m_lo, 1),
                          m_mle=round(m_mle, 1), units=len(sub), shots=int(sub.n.sum())))
     return pd.DataFrame(rows)
+
+
+def expected_save(S, smooth=5):
+    """Expected save probability of each shot on target: the save rate for its shot zone in the same
+    competition, from finished matches other than the shot's own, pulled toward the competition mean
+    by `smooth` shots for zones with few shots. Returns a Series aligned with S (NaN off target)."""
+    OT = on_target(S)
+    fin = OT[~OT.live].assign(zone=lambda d: d.zone.fillna("unknown"))
+    tot = fin.groupby(["comp", "zone"]).saved.agg(["sum", "count"])
+    own = fin.groupby(["match_id", "comp", "zone"]).saved.agg(["sum", "count"])
+    comp = fin.groupby("comp").saved.agg(["sum", "count"])
+    out = pd.Series(np.nan, index=S.index)
+    for i, r in OT.assign(zone=lambda d: d.zone.fillna("unknown")).iterrows():
+        k, n = (tot.loc[(r.comp, r.zone)] if (r.comp, r.zone) in tot.index else (0, 0))
+        if (r.match_id, r.comp, r.zone) in own.index:
+            o = own.loc[(r.match_id, r.comp, r.zone)]; k, n = k - o["sum"], n - o["count"]
+        c = comp.loc[r.comp]
+        out[i] = (k + smooth * c["sum"] / c["count"]) / (n + smooth)
+    return out
