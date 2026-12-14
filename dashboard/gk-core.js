@@ -4,6 +4,8 @@ window.gkI18n = {
   ja: {
     byGkZone: '選手別・シュート位置別',
     live: '試合中',
+    aggGroup: '集計', matchGroup: '試合', aggAll: '全試合（集計）', aggASOBAL: 'ASOBAL（集計）', aggCL: 'CL（集計）', nMatchesShort: (n) => `${n}試合`,
+    aggTop: '5分ごとのセーブ（GK別）', aggLine: '5分ごとのセーブ率', aggZone: '選手別・シュート位置別（10分ごと）', aggAria: '時間帯別のセーブ率の集計',
     miss: '枠外', gkInGoal: 'その時のGK', legendMiss: '× 枠外（ポスト含む）',
     compAll: 'すべて', allMatches: '全試合', nMatches: (n) => `${n}試合を選択`, selectAll: '全選択', clearAll: '最新試合のみ',
     ALL: '全GK', all: '全シュート', save: 'セーブ', goal: '失点', inferred: '推定', recorded: '記録',
@@ -26,6 +28,8 @@ window.gkI18n = {
   en: {
     byGkZone: 'By goalkeeper and shot zone',
     live: 'LIVE',
+    aggGroup: 'Totals', matchGroup: 'Matches', aggAll: 'All matches (totals)', aggASOBAL: 'ASOBAL (totals)', aggCL: 'CL (totals)', nMatchesShort: (n) => `${n} matches`,
+    aggTop: 'Saves per 5 minutes by goalkeeper', aggLine: 'Save % per 5 minutes', aggZone: 'By goalkeeper and shot zone (per 10 minutes)', aggAria: 'Save percentage by time of match, totals',
     miss: 'off target', gkInGoal: 'in goal', legendMiss: '× off target (incl. post)',
     compAll: 'All', allMatches: 'All matches', nMatches: (n) => `${n} matches selected`, selectAll: 'Select all', clearAll: 'Latest only',
     ALL: 'All goalkeepers', all: 'all shots', save: 'save', goal: 'goal', inferred: 'inferred', recorded: 'recorded',
@@ -48,6 +52,8 @@ window.gkI18n = {
   es: {
     byGkZone: 'Por portero y zona',
     live: 'EN DIRECTO',
+    aggGroup: 'Totales', matchGroup: 'Partidos', aggAll: 'Todos los partidos (totales)', aggASOBAL: 'ASOBAL (totales)', aggCL: 'CL (totales)', nMatchesShort: (n) => `${n} partidos`,
+    aggTop: 'Paradas cada 5 minutos por portero', aggLine: '% de paradas cada 5 minutos', aggZone: 'Por portero y zona (cada 10 minutos)', aggAria: 'Porcentaje de paradas por minuto del partido, totales',
     miss: 'fuera', gkInGoal: 'en portería', legendMiss: '× fuera (incl. poste)',
     compAll: 'Todas', allMatches: 'Todos los partidos', nMatches: (n) => `${n} partidos seleccionados`, selectAll: 'Marcar todos', clearAll: 'Solo el último',
     ALL: 'Todos los porteros', all: 'todos los lanzamientos', save: 'parada', goal: 'gol', inferred: 'inferido', recorded: 'registrado',

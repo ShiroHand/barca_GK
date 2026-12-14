@@ -146,16 +146,141 @@ dash.draw('match-select', (sel) => {
   d.data.forEach((r) => { if (!seen.has(r.match_id)) seen.set(r.match_id, r); });
   const list = [...seen.values()].sort((a, b) => d3.descending(a.date, b.date));
   if (!list.length) { sel.replaceChildren(); return; }
-  if (!gkUI.match || !seen.has(gkUI.match)) gkUI.match = list[0].match_id;
-  sel.replaceChildren(...list.map((r) => new Option(gkMatchLabel(r), r.match_id)));
+  if (!gkUI.match || (!seen.has(gkUI.match) && !gkUI.match.startsWith('AGG_'))) gkUI.match = list[0].match_id;
+  const L = gkL();
+  const ga = document.createElement('optgroup'); ga.label = L.aggGroup;
+  ga.append(new Option(L.aggAll, 'AGG_ALL'), new Option(L.aggASOBAL, 'AGG_ASOBAL'), new Option(L.aggCL, 'AGG_CL'));
+  const gm = document.createElement('optgroup'); gm.label = L.matchGroup;
+  gm.append(...list.map((r) => new Option(gkMatchLabel(r), r.match_id)));
+  sel.replaceChildren(ga, gm);
   sel.value = gkUI.match;
-  sel.onchange = () => { gkUI.match = sel.value; dash.draw('timeline'); dash.draw('match-detail'); };
+  sel.onchange = () => { gkUI.match = sel.value; // Aggregate view of the timeline: all finished matches, or one competition, binned by minute.
+window.gkAggShots = (rows, comp) => rows.filter((r) => r.live !== '1' && (comp === 'ALL' || r.comp === comp));
+window.gkWilson = (k, n) => {
+  if (!n) return [0, 0];
+  const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [100 * Math.max(0, c - h), 100 * Math.min(1, c + h)];
+};
+window.gkDrawAgg = (el, comp) => {
+  const L = gkL();
+  const all = gkAggShots(dash.data('shots').data, comp).map((r) => ({...r, minute: Math.min(59.99, Math.max(0, +r.minute)), saved: +r.saved}));
+  const on = all.filter((r) => r.on_target === '1' && r.gk);
+  // off-target shots carry no goalkeeper: use the goalkeeper of the nearest earlier shot on target in the same match (or the next one)
+  const byMatch = d3.group(on, (r) => r.match_id);
+  const off = all.filter((r) => r.result === 'MISS').map((r) => {
+    const ms = (byMatch.get(r.match_id) || []).slice().sort((a, b) => a.minute - b.minute);
+    const prev = ms.filter((q) => q.minute <= r.minute).pop(), next = ms.find((q) => q.minute > r.minute);
+    return {...r, gk: (prev || next || {}).gk};
+  }).filter((r) => r.gk);
+  const nM = new Set(all.map((r) => r.match_id)).size;
+  const gks = ['Hernández', 'Hallgrímsson', 'Novaković'].filter((g) => on.some((r) => r.gk === g));
+  if (!on.length) { el.textContent = L.noshots; return; }
+  const bins5 = d3.range(12), bins10 = d3.range(6);
+  const color = d3.scaleSequential(d3.interpolateBlues).domain([0, 65]).clamp(true);
+  const ink = (p) => p > 42 ? '#fff' : 'var(--color-fg)';
+  const blocks = gks.map((g) => ({g, zs: [...[...gkZones, 'own_half', 'unknown'].filter((z) => on.some((r) => r.gk === g && (r.zone || 'unknown') === z)), ...(off.some((r) => r.gk === g) ? ['off'] : [])]}));
+  const W = el.clientWidth || 600, laneH = 30, lineH = 170, subH = 20, headH = 24, gap = 50;
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', L.aggAria);
+  const labels = svg.append('g');
+  [...gks, ...blocks.flatMap((b) => b.zs.map((z) => z === 'off' ? L.miss : gkLv(z)))].forEach((t) => labels.append('text').style('font-size', '12px').text(t));
+  let lw = 0; labels.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+  labels.remove();
+  const m = {l: Math.max(70, Math.ceil(lw) + 14), r: 64, t: 22, b: 30};
+  const blocksH = blocks.reduce((t, b) => t + headH + b.zs.length * subH, 0);
+  const yLine0 = m.t + gks.length * laneH + 34;
+  const H = yLine0 + lineH + gap + blocksH + 26 + m.b;
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+  const x = d3.scaleLinear().domain([0, 60]).range([m.l, W - m.r]);
+  const tip = gkTip(el);
+  const cellTip = (head, k, n, extra) => { const [lo, hi] = gkWilson(k, n); return [head, n ? `${k} / ${n} (${(100 * k / n).toFixed(1)}%)` : '—', n ? `95% CI ${lo.toFixed(0)}–${hi.toFixed(0)}%` : '', ...(extra || [])].filter(Boolean); };
+  const span = (b, w) => `${b * w}'–${(b + 1) * w}'`;
+  svg.append('text').attr('x', 0).attr('y', 12).style('font-size', '12px').style('font-weight', 600).style('fill', 'var(--color-fg)').text(`${L.aggTop} · ${L.nMatchesShort(nM)}`);
+  // top: one row per goalkeeper, a cell per 5 minutes coloured by save percentage
+  gks.forEach((g, i) => {
+    const y0 = m.t + i * laneH + 3, ch = laneH - 6;
+    svg.append('text').attr('x', m.l - 8).attr('y', y0 + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '12px').style('fill', gkColor(g)).style('font-weight', 600).text(g);
+    const gs = on.filter((r) => r.gk === g);
+    bins5.forEach((b) => {
+      const c = gs.filter((r) => Math.floor(r.minute / 5) === b), k = c.filter((r) => r.saved).length, n = c.length, p = n ? 100 * k / n : null;
+      const gx = svg.append('g');
+      gx.append('rect').attr('x', x(b * 5) + 1).attr('y', y0).attr('width', x(5) - x(0) - 2).attr('height', ch).attr('rx', 3)
+        .style('fill', n ? color(p) : 'var(--color-panel)').style('opacity', n && n < 10 ? 0.45 : 1);
+      if (n && x(5) - x(0) > 34) gx.append('text').attr('x', x(b * 5 + 2.5)).attr('y', y0 + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', '10px').style('fill', n < 10 ? 'var(--color-fg)' : ink(p)).text(`${k}/${n}`);
+      gx.on('pointerenter pointermove', (ev) => tip.show(ev, cellTip(`${g}  ${span(b, 5)}`, k, n))).on('pointerleave', () => tip.hide());
+    });
+    const k = gs.filter((r) => r.saved).length;
+    svg.append('text').attr('x', W - 2).attr('y', y0 + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').style('font-weight', 600).text(`${k}/${gs.length}`);
+  });
+  svg.append('line').attr('x1', x(30)).attr('x2', x(30)).attr('y1', m.t).attr('y2', yLine0 + lineH).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+  // middle: save percentage per 5 minutes, one line per goalkeeper
+  const y = d3.scaleLinear().domain([0, 100]).range([yLine0 + lineH, yLine0 + 6]);
+  svg.append('g').attr('class', 'grid').selectAll('line').data([0, 25, 50, 75, 100]).join('line').attr('x1', x(0)).attr('x2', x(60)).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, 25, 50, 75, 100]).tickFormat((v) => v + '%'));
+  svg.append('text').attr('x', m.l + 4).attr('y', yLine0 - 4).text(L.aggLine);
+  gks.forEach((g) => {
+    const gs = on.filter((r) => r.gk === g);
+    const pts = bins5.map((b) => { const c = gs.filter((r) => Math.floor(r.minute / 5) === b); const k = c.filter((r) => r.saved).length; return {b, k, n: c.length, p: c.length ? 100 * k / c.length : null}; }).filter((q) => q.n);
+    svg.append('path').datum(pts.filter((q) => q.n >= 10)).attr('d', d3.line().defined((q) => q.p != null).x((q) => x(q.b * 5 + 2.5)).y((q) => y(q.p)))
+      .style('fill', 'none').style('stroke', gkColor(g)).style('stroke-width', 2);
+    svg.append('g').selectAll('path').data(pts).join('path').attr('transform', (q) => `translate(${x(q.b * 5 + 2.5)},${y(q.p)})`)
+      .attr('d', d3.symbol(gkSymbol(g), 46)()).style('fill', gkColor(g)).style('opacity', (q) => q.n >= 10 ? 1 : 0.35)
+      .on('pointerenter pointermove', (ev, q) => tip.show(ev, cellTip(`${g}  ${span(q.b, 5)}`, q.k, q.n))).on('pointerleave', () => tip.hide());
+  });
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${yLine0 + lineH})`).call(d3.axisBottom(x).tickValues([0, 10, 20, 30, 40, 50, 60]).tickFormat((v) => v + "'"));
+  // bottom: goalkeeper × shot zone, a cell per 10 minutes; off-target shots counted in their own row
+  let yb = yLine0 + lineH + gap;
+  const yTop = yb;
+  svg.append('text').attr('x', 0).attr('y', yb - 12).style('font-size', '12px').style('font-weight', 600).style('fill', 'var(--color-fg)').text(L.aggZone);
+  blocks.forEach(({g, zs}) => {
+    const gs = on.filter((r) => r.gk === g), gm = off.filter((r) => r.gk === g);
+    svg.append('text').attr('x', 0).attr('y', yb + headH / 2).attr('dy', '0.35em').style('font-size', '12px').style('font-weight', 600).style('fill', gkColor(g)).text(g);
+    svg.append('text').attr('x', W - 2).attr('y', yb + headH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').style('font-weight', 600).text(`${gs.filter((r) => r.saved).length}/${gs.length} ×${gm.length}`);
+    yb += headH;
+    zs.forEach((z) => {
+      const y0 = yb + 1, ch = subH - 2;
+      svg.append('text').attr('x', m.l - 8).attr('y', y0 + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--color-fg)').text(z === 'off' ? L.miss : gkLv(z));
+      if (z === 'off') {
+        bins10.forEach((b) => {
+          const n = gm.filter((r) => Math.floor(r.minute / 10) === b).length;
+          const gx = svg.append('g');
+          gx.append('rect').attr('x', x(b * 10) + 1).attr('y', y0).attr('width', x(10) - x(0) - 2).attr('height', ch).attr('rx', 3).style('fill', 'var(--color-panel)');
+          if (n) gx.append('text').attr('x', x(b * 10 + 5)).attr('y', y0 + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', '10px').style('fill', gkColor(g)).text(`×${n}`);
+          gx.on('pointerenter pointermove', (ev) => tip.show(ev, [`${g}  ${L.miss}  ${span(b, 10)}`, `×${n}`])).on('pointerleave', () => tip.hide());
+        });
+        svg.append('text').attr('x', W - 2).attr('y', y0 + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').text(`×${gm.length}`);
+      } else {
+        const zz = gs.filter((r) => (r.zone || 'unknown') === z);
+        bins10.forEach((b) => {
+          const c = zz.filter((r) => Math.floor(r.minute / 10) === b), k = c.filter((r) => r.saved).length, n = c.length, p = n ? 100 * k / n : null;
+          const gx = svg.append('g');
+          gx.append('rect').attr('x', x(b * 10) + 1).attr('y', y0).attr('width', x(10) - x(0) - 2).attr('height', ch).attr('rx', 3)
+            .style('fill', n ? color(p) : 'var(--color-panel)').style('opacity', n && n < 10 ? 0.45 : 1);
+          if (n) gx.append('text').attr('x', x(b * 10 + 5)).attr('y', y0 + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', '10px').style('fill', n < 10 ? 'var(--color-fg)' : ink(p)).text(`${k}/${n}`);
+          gx.on('pointerenter pointermove', (ev) => tip.show(ev, cellTip(`${g}  ${gkLv(z)}  ${span(b, 10)}`, k, n))).on('pointerleave', () => tip.hide());
+        });
+        svg.append('text').attr('x', W - 2).attr('y', y0 + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-size', '10px').text(`${zz.filter((r) => r.saved).length}/${zz.length}`);
+      }
+      yb += subH;
+    });
+  });
+  svg.append('line').attr('x1', x(30)).attr('x2', x(30)).attr('y1', yTop).attr('y2', yb).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${yb})`).call(d3.axisBottom(x).tickValues([0, 10, 20, 30, 40, 50, 60]).tickFormat((v) => v + "'"));
+};
+
+dash.draw('timeline'); dash.draw('match-detail'); };
 });
 
 dash.draw('match-detail', (tb) => {
   const d = dash.data('gk_match');
   if (d.status !== 'ok') { tb.replaceChildren(); return; }
-  const rows = d.data.filter((r) => r.match_id === gkUI.match);
+  let rows = d.data.filter((r) => r.match_id === gkUI.match);
+  if (gkUI.match && gkUI.match.startsWith('AGG_')) {
+    const sub = gkAggShots(d.data, gkUI.match.slice(4));
+    rows = d3.groups(sub, (r) => r.gk).map(([gk, rs]) => {
+      const sh = d3.sum(rs, (r) => +r.shots), sv = d3.sum(rs, (r) => +r.saves);
+      return {key: gk, gk, shots: sh, saves: sv, sv_pct: sh ? (100 * sv / sh).toFixed(1) : '—', pen_saves: d3.sum(rs, (r) => +r.pen_saves), pen_shots: d3.sum(rs, (r) => +r.pen_shots), final_bar_opp: gkL().nMatchesShort(new Set(rs.map((r) => r.match_id)).size)};
+    }).sort((a, b) => ['Hernández', 'Hallgrímsson', 'Novaković'].indexOf(a.gk) - ['Hernández', 'Hallgrímsson', 'Novaković'].indexOf(b.gk));
+  }
   tb.replaceChildren(...rows.map((r) => {
     const tr = document.createElement('tr'); tr.dataset.key = r.key;
     [['gk', ''], ['shots', 'n'], ['saves', 'n'], ['sv_pct', 'n'], ['pen_saves', 'n'], ['pen_shots', 'n'], ['final_bar_opp', '']].forEach(([f, c]) => {
@@ -171,6 +296,7 @@ dash.draw('timeline', (el) => {
   el.replaceChildren();
   if (d.status === 'error') { el.textContent = L.loadfail; return; }
   if (d.status !== 'ok' || !gkUI.match) { el.textContent = '—'; return; }
+  if (gkUI.match.startsWith('AGG_')) { gkDrawAgg(el, gkUI.match.slice(4)); return; }
   const shots = d.data.filter((r) => r.match_id === gkUI.match && r.on_target === '1' && r.gk).map((r) => ({...r, minute: +r.minute, saved: +r.saved}));
   const gks = [...new Set(shots.map((r) => r.gk))];
   // off-target shots (post or wide): no goalkeeper is recorded, so use the goalkeeper of the nearest earlier shot on target (or the next one)
