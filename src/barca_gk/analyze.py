@@ -8,6 +8,10 @@ from scipy.special import betaln
 import statsmodels.formula.api as smf
 
 GKS = ["Hernández", "Hallgrímsson", "Novaković"]
+# Practical scale: results are also expressed per match of SHOTS_PER_MATCH shots on target, and the smallest
+# worthwhile change (SWC) is one goal per match, i.e. 100 / SHOTS_PER_MATCH percentage points of save rate.
+SHOTS_PER_MATCH = 50
+SWC_PTS = 100 / SHOTS_PER_MATCH
 
 FACTORS = ["zone", "zone_group", "shooter_pos", "time_band", "diff_band", "numbers", "stint_band",
            "shot_in_stint_band", "prev_band", "gap_band", "venue", "comp"]
@@ -278,13 +282,17 @@ def _band_rows(D, col, width, comp_list, extra, boot, rng):
                     continue
                 lo, hi = np.nanpercentile(bs[:, b], [2.5, 97.5])
                 hlo, hhi = np.nanpercentile(bh[:, b], [2.5, 97.5])
+                okb = ~np.isnan(bs[:, b])
+                p_up = float(np.mean(bs[okb, b] > SWC_PTS)) if okb.any() else np.nan     # chance the true difference is a worthwhile gain
+                p_down = float(np.mean(bs[okb, b] < -SWC_PTS)) if okb.any() else np.nan  # ... or a worthwhile loss
                 h = float(cohen_h(k[:, b].sum() / nn, e[:, b].sum() / nn))
                 rows.append(dict(key="_".join([comp, *[str(v) for v in extra.values()], gk, str(b)]), comp=comp, **extra, gk=gk,
                                  bin=b, start=b * width, n=int(nn), saves=int(k[:, b].sum()), expected=round(e[:, b].sum(), 2),
                                  sv_pct=round(100 * k[:, b].sum() / nn, 1), exp_pct=round(100 * e[:, b].sum() / nn, 1),
                                  sax_per100=round(100 * d[:, b].sum() / nn, 1), lo95=round(lo, 1), hi95=round(hi, 1),
                                  p_joint=round(p_joint, 3), h=round(h, 3), h_lo=round(hlo, 3), h_hi=round(hhi, 3),
-                                 w=round(w, 3)))
+                                 w=round(w, 3), goals_pm=round(d[:, b].sum() / nn * SHOTS_PER_MATCH, 2),
+                                 p_up=round(p_up, 3), p_down=round(p_down, 3)))
     return rows
 
 

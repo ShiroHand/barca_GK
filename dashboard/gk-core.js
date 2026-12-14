@@ -6,10 +6,14 @@ window.gkI18n = {
     live: '試合中',
     esz: (h) => { const a = Math.abs(h); return a < 0.2 ? 'ごく小' : a < 0.5 ? '小' : a < 0.8 ? '中' : '大'; },
     esV: (v) => v < 0.1 ? 'ごく小' : v < 0.3 ? '小' : v < 0.5 ? '中' : '大',
-    hLine: (h, lo, hi) => `効果量 h = ${h >= 0 ? '+' : ''}${h.toFixed(2)}（${gkL().esz(h)}${lo != null ? `、95%: ${lo.toFixed(2)}〜${hi.toFixed(2)}` : ''}）`,
-    hAll: (h) => `効果量 h（このGKの全体比）= ${h >= 0 ? '+' : ''}${h.toFixed(2)}（${gkL().esz(h)}）`,
-    wText: (w) => `効果量 w = ${(+w).toFixed(2)}（${gkL().esV(+w)}）`,
-    vText: (v, p) => `この条件の効果量 Cramér's V = ${(+v).toFixed(2)}（${gkL().esV(+v)}）・χ²検定 p = ${p}`,
+    hLine: (h, lo, hi) => `効果量 h = ${h >= 0 ? '+' : ''}${h.toFixed(2)}${lo != null && !isNaN(lo) ? `（95%: ${lo.toFixed(2)}〜${hi.toFixed(2)}）` : ''}`,
+    hAll: (h) => `効果量 h（このGKの全体比）= ${h >= 0 ? '+' : ''}${h.toFixed(2)}`,
+    wText: (w) => `効果量 w = ${(+w).toFixed(2)}`,
+    vText: (v, p) => `この条件の効果量 Cramér's V = ${(+v).toFixed(2)}・χ²検定 p = ${p}`,
+    pmLine: (g) => `枠内${gkPM}本換算で1試合あたり ${g >= 0 ? '+' : ''}${g.toFixed(1)}点分（＋は失点が減る側）`,
+    pmShort: (g) => `${g >= 0 ? '+' : ''}${g.toFixed(1)}点/試合`,
+    lik: (p) => p < 0.005 ? 'ほぼ確実にない' : p < 0.05 ? '非常に低い' : p < 0.25 ? '低い' : p < 0.75 ? 'ありうる' : p < 0.95 ? '高い' : p < 0.995 ? '非常に高い' : 'ほぼ確実',
+    swcLine: (up, dn) => `意味のある差（1試合1点）を超える確率：良い側 ${Math.round(100 * up)}%（${gkL().lik(up)}）・悪い側 ${Math.round(100 * dn)}%（${gkL().lik(dn)}）`,
     expShort: (e) => `期待 ${Math.round(+e)}%`, expLine: (e, sv) => `期待 ${e}%（差 ${(+sv - +e) >= 0 ? '+' : ''}${(+sv - +e).toFixed(1)}ポイント）`,
     elX: '出場してからの経過時間（分）',
     tbAll: '全GK', tbP: (p) => `時間帯の差の検定 p = ${p}`, tbTip: (g, a, b, r) => [`${g}  ${a}–${b}分`, `セーブ ${r.saves}/${r.n}（${r.sv_pct}%）・見込み ${r.exp_pct}%`, `期待との差 ${+r.sax_per100 > 0 ? '+' : ''}${r.sax_per100}／100本（95%: ${r.lo95}〜${r.hi95}）`], tbY: '期待との差（100本あたり）',
@@ -41,10 +45,14 @@ window.gkI18n = {
     live: 'LIVE',
     esz: (h) => { const a = Math.abs(h); return a < 0.2 ? 'negligible' : a < 0.5 ? 'small' : a < 0.8 ? 'medium' : 'large'; },
     esV: (v) => v < 0.1 ? 'negligible' : v < 0.3 ? 'small' : v < 0.5 ? 'medium' : 'large',
-    hLine: (h, lo, hi) => `effect size h = ${h >= 0 ? '+' : ''}${h.toFixed(2)} (${gkL().esz(h)}${lo != null ? `; 95%: ${lo.toFixed(2)} to ${hi.toFixed(2)}` : ''})`,
-    hAll: (h) => `effect size h (vs this goalkeeper overall) = ${h >= 0 ? '+' : ''}${h.toFixed(2)} (${gkL().esz(h)})`,
-    wText: (w) => `effect size w = ${(+w).toFixed(2)} (${gkL().esV(+w)})`,
-    vText: (v, p) => `effect size of this condition: Cramér's V = ${(+v).toFixed(2)} (${gkL().esV(+v)}) · chi-square p = ${p}`,
+    hLine: (h, lo, hi) => `effect size h = ${h >= 0 ? '+' : ''}${h.toFixed(2)}${lo != null && !isNaN(lo) ? ` (95%: ${lo.toFixed(2)} to ${hi.toFixed(2)})` : ''}`,
+    hAll: (h) => `effect size h (vs this goalkeeper overall) = ${h >= 0 ? '+' : ''}${h.toFixed(2)}`,
+    wText: (w) => `effect size w = ${(+w).toFixed(2)}`,
+    vText: (v, p) => `effect size of this condition: Cramér's V = ${(+v).toFixed(2)} · chi-square p = ${p}`,
+    pmLine: (g) => `per match of ${gkPM} shots on target: ${g >= 0 ? '+' : ''}${g.toFixed(1)} goals (+ = fewer conceded)`,
+    pmShort: (g) => `${g >= 0 ? '+' : ''}${g.toFixed(1)} goals/match`,
+    lik: (p) => p < 0.005 ? 'most unlikely' : p < 0.05 ? 'very unlikely' : p < 0.25 ? 'unlikely' : p < 0.75 ? 'possible' : p < 0.95 ? 'likely' : p < 0.995 ? 'very likely' : 'most likely',
+    swcLine: (up, dn) => `chance of a worthwhile difference (1 goal per match): better ${Math.round(100 * up)}% (${gkL().lik(up)}) · worse ${Math.round(100 * dn)}% (${gkL().lik(dn)})`,
     expShort: (e) => `exp. ${Math.round(+e)}%`, expLine: (e, sv) => `expected ${e}% (difference ${(+sv - +e) >= 0 ? '+' : ''}${(+sv - +e).toFixed(1)} points)`,
     elX: 'Minutes since coming on',
     tbAll: 'All goalkeepers', tbP: (p) => `test of time bands p = ${p}`, tbTip: (g, a, b, r) => [`${g}  ${a}–${b} min`, `saves ${r.saves}/${r.n} (${r.sv_pct}%) · expected ${r.exp_pct}%`, `above expected ${+r.sax_per100 > 0 ? '+' : ''}${r.sax_per100} per 100 (95%: ${r.lo95} to ${r.hi95})`], tbY: 'Saves above expected per 100 shots',
@@ -76,10 +84,14 @@ window.gkI18n = {
     live: 'EN DIRECTO',
     esz: (h) => { const a = Math.abs(h); return a < 0.2 ? 'despreciable' : a < 0.5 ? 'pequeño' : a < 0.8 ? 'mediano' : 'grande'; },
     esV: (v) => v < 0.1 ? 'despreciable' : v < 0.3 ? 'pequeño' : v < 0.5 ? 'mediano' : 'grande',
-    hLine: (h, lo, hi) => `tamaño del efecto h = ${h >= 0 ? '+' : ''}${h.toFixed(2)} (${gkL().esz(h)}${lo != null ? `; 95%: ${lo.toFixed(2)} a ${hi.toFixed(2)}` : ''})`,
-    hAll: (h) => `tamaño del efecto h (frente al total del portero) = ${h >= 0 ? '+' : ''}${h.toFixed(2)} (${gkL().esz(h)})`,
-    wText: (w) => `tamaño del efecto w = ${(+w).toFixed(2)} (${gkL().esV(+w)})`,
-    vText: (v, p) => `tamaño del efecto de esta condición: V de Cramér = ${(+v).toFixed(2)} (${gkL().esV(+v)}) · chi cuadrado p = ${p}`,
+    hLine: (h, lo, hi) => `tamaño del efecto h = ${h >= 0 ? '+' : ''}${h.toFixed(2)}${lo != null && !isNaN(lo) ? ` (95%: ${lo.toFixed(2)} a ${hi.toFixed(2)})` : ''}`,
+    hAll: (h) => `tamaño del efecto h (frente al total del portero) = ${h >= 0 ? '+' : ''}${h.toFixed(2)}`,
+    wText: (w) => `tamaño del efecto w = ${(+w).toFixed(2)}`,
+    vText: (v, p) => `tamaño del efecto de esta condición: V de Cramér = ${(+v).toFixed(2)} · chi cuadrado p = ${p}`,
+    pmLine: (g) => `por partido de ${gkPM} lanzamientos a puerta: ${g >= 0 ? '+' : ''}${g.toFixed(1)} goles (+ = menos goles encajados)`,
+    pmShort: (g) => `${g >= 0 ? '+' : ''}${g.toFixed(1)} goles/partido`,
+    lik: (p) => p < 0.005 ? 'casi seguro que no' : p < 0.05 ? 'muy improbable' : p < 0.25 ? 'improbable' : p < 0.75 ? 'posible' : p < 0.95 ? 'probable' : p < 0.995 ? 'muy probable' : 'casi seguro',
+    swcLine: (up, dn) => `probabilidad de una diferencia relevante (1 gol por partido): mejor ${Math.round(100 * up)}% (${gkL().lik(up)}) · peor ${Math.round(100 * dn)}% (${gkL().lik(dn)})`,
     expShort: (e) => `esp. ${Math.round(+e)}%`, expLine: (e, sv) => `esperado ${e}% (diferencia ${(+sv - +e) >= 0 ? '+' : ''}${(+sv - +e).toFixed(1)} puntos)`,
     elX: 'Minutos desde que entró',
     tbAll: 'Todos los porteros', tbP: (p) => `prueba de franjas p = ${p}`, tbTip: (g, a, b, r) => [`${g}  ${a}–${b} min`, `paradas ${r.saves}/${r.n} (${r.sv_pct}%) · esperado ${r.exp_pct}%`, `sobre lo esperado ${+r.sax_per100 > 0 ? '+' : ''}${r.sax_per100} por 100 (95%: ${r.lo95} a ${r.hi95})`], tbY: 'Paradas sobre lo esperado por 100 lanzamientos',
@@ -210,3 +222,9 @@ window.gkEst = (k, n, pr) => { const a = pr.a + k, b = pr.b + n - k; return {e: 
 
 // Cohen's h between two percentages (0–100)
 window.gkH = (a, b) => 2 * Math.asin(Math.sqrt(+a / 100)) - 2 * Math.asin(Math.sqrt(+b / 100));
+// Practical scale: results per match of gkPM shots on target; smallest worthwhile change = 1 goal per match.
+window.gkPM = 50;
+window.gkSWC = 100 / gkPM;   // in percentage points of save rate
+window.gkPhi = (z) => { const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2); return z >= 0 ? (1 + y) / 2 : (1 - y) / 2; };
+// chances that the true difference (in points) is above +SWC or below -SWC, normal approximation
+window.gkSwcNormal = (diff, n, pct) => { const p = Math.min(0.98, Math.max(0.02, +pct / 100)), se = 100 * Math.sqrt(p * (1 - p) / n); return {up: 1 - gkPhi((gkSWC - diff) / se), down: gkPhi((-gkSWC - diff) / se)}; };

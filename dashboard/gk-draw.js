@@ -204,7 +204,7 @@ window.gkBandPanels = (el, source, filter, xlab) => {
     gg.append('circle').attr('cx', (r) => x(r.s + 2.5)).attr('cy', (r) => y(r.v)).attr('r', 3.6)
       .style('fill', (r) => r.n < 20 ? 'var(--color-bg)' : col).style('stroke', col).style('stroke-width', 1.4);
     gg.append('rect').attr('x', (r) => x(r.s)).attr('width', (r) => x(r.s + 5) - x(r.s)).attr('y', cy).attr('height', ph).style('fill', 'transparent')
-      .on('pointerenter pointermove', (ev, r) => tip.show(ev, [...L.tbTip(g === 'ALL' ? L.tbAll : g, r.s, r.s + 5, r), ...(r.h !== undefined && r.h !== '' ? [L.hLine(+r.h, +r.h_lo, +r.h_hi)] : [])])).on('pointerleave', () => tip.hide());
+      .on('pointerenter pointermove', (ev, r) => tip.show(ev, [...L.tbTip(g === 'ALL' ? L.tbAll : g, r.s, r.s + 5, r), ...(r.h !== undefined && r.h !== '' ? [L.hLine(+r.h, +r.h_lo, +r.h_hi)] : []), ...(r.goals_pm !== undefined && r.goals_pm !== '' ? [L.pmLine(+r.goals_pm), L.swcLine(+r.p_up, +r.p_down)] : [])])).on('pointerleave', () => tip.hide());
   });
   svg.append('text').attr('transform', `translate(10,${top + (H - top - mb) / 2}) rotate(-90)`).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--cds-text-secondary)').text(L.tbY);
   if (xlab) svg.append('text').attr('x', ml + (W - ml) / 2).attr('y', H - 2).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--cds-text-secondary)').text(xlab);
@@ -545,7 +545,7 @@ dash.draw('court', (el) => {
       zg.append('path').attr('d', line(gkZonePoly(z)) + 'Z')
         .style('fill', p == null ? 'var(--color-panel)' : color(p)).style('fill-opacity', n >= 10 ? 1 : 0.4)
         .style('stroke', 'var(--color-bg)').style('stroke-width', 1.5)
-        .on('pointerenter pointermove', (ev) => tip.show(ev, [`${g === 'ALL' ? L.ALL : g}: ${gkLv(z)}`, r ? `${r.saves} / ${r.shots} (${r.sv_pct}%)` : '—', r ? `${L.ci} ${r.ci_lo}–${r.ci_hi}%` : '', ...(r && r.exp_pct !== '' ? [L.expLine(r.exp_pct, r.sv_pct), L.hLine(gkH(r.sv_pct, r.exp_pct))] : [])]))
+        .on('pointerenter pointermove', (ev) => tip.show(ev, [`${g === 'ALL' ? L.ALL : g}: ${gkLv(z)}`, r ? `${r.saves} / ${r.shots} (${r.sv_pct}%)` : '—', r ? `${L.ci} ${r.ci_lo}–${r.ci_hi}%` : '', ...(r && r.exp_pct !== '' ? [L.expLine(r.exp_pct, r.sv_pct), L.hLine(gkH(r.sv_pct, r.exp_pct)), L.pmLine((+r.sv_pct - +r.exp_pct) * gkPM / 100), (({up, down}) => L.swcLine(up, down))(gkSwcNormal(+r.sv_pct - +r.exp_pct, +r.shots, r.sv_pct))] : [])]))
         .on('pointerleave', () => tip.hide());
     });
     // court lines
@@ -578,7 +578,7 @@ dash.draw('court', (el) => {
     const r7 = val('7m');
     if (r7) {
       svg.append('text').attr('x', X(0)).attr('y', Y(14.9)).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--color-fg)').text(`7m: ${r7.sv_pct}% (${r7.saves}/${r7.shots})${r7.exp_pct !== '' ? ' · ' + L.expShort(r7.exp_pct) : ''}`)
-        .on('pointerenter pointermove', (ev) => tip.show(ev, [`${g === 'ALL' ? L.ALL : g}: 7m`, `${r7.saves} / ${r7.shots} (${r7.sv_pct}%)`, `${L.ci} ${r7.ci_lo}–${r7.ci_hi}%`, ...(r7.exp_pct !== '' ? [L.expLine(r7.exp_pct, r7.sv_pct), L.hLine(gkH(r7.sv_pct, r7.exp_pct))] : [])]))
+        .on('pointerenter pointermove', (ev) => tip.show(ev, [`${g === 'ALL' ? L.ALL : g}: 7m`, `${r7.saves} / ${r7.shots} (${r7.sv_pct}%)`, `${L.ci} ${r7.ci_lo}–${r7.ci_hi}%`, ...(r7.exp_pct !== '' ? [L.expLine(r7.exp_pct, r7.sv_pct), L.hLine(gkH(r7.sv_pct, r7.exp_pct)), L.pmLine((+r7.sv_pct - +r7.exp_pct) * gkPM / 100), (({up, down}) => L.swcLine(up, down))(gkSwcNormal(+r7.sv_pct - +r7.exp_pct, +r7.shots, r7.sv_pct))] : [])]))
         .on('pointerleave', () => tip.hide());
     }
   });
@@ -643,6 +643,7 @@ dash.draw('cond', (el) => {
   const rows = d.data.filter((r) => r.gk === gkUI.gk && r.factor === gkUI.factor)
     .map((r) => ({...r, sv: +r.sv_pct, lo: +r.ci_lo, hi: +r.ci_hi, n: +r.shots, ord: +r.order}))
     .sort((a, b) => a.ord - b.ord);
+  const allSv = 100 * d3.sum(rows, (r) => +r.saves) / Math.max(1, d3.sum(rows, (r) => +r.shots));
   const W = el.clientWidth || 600, bh = 26, hasES = rows.length && rows[0].cramer_v !== undefined && rows[0].cramer_v !== '', m = {l: 10, r: hasES ? 150 : 80, t: hasES ? 24 : 6, b: 28};
   const H = m.t + Math.max(rows.length, 1) * bh + m.b;
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', gkUI.lang === 'ja' ? '条件別のセーブ率と95%信頼区間' : 'Save percentage by condition with 95% intervals');
@@ -658,9 +659,9 @@ dash.draw('cond', (el) => {
   const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${m.t + i * bh})`);
   g.append('rect').attr('x', x(0)).attr('y', 5).attr('height', bh - 10).attr('width', (r) => Math.max(1, x(r.sv) - x(0))).style('fill', col).style('opacity', 0.85);
   g.append('line').attr('x1', (r) => x(r.lo)).attr('x2', (r) => x(r.hi)).attr('y1', bh / 2).attr('y2', bh / 2).style('stroke', 'var(--color-fg)').style('stroke-width', 1.2);
-  g.append('text').attr('x', (r) => x(Math.max(r.hi, r.sv)) + 6).attr('y', bh / 2).attr('dy', '0.35em').text((r) => `${r.sv_pct}%  n=${r.n}${hasES ? `  h ${+r.h_vs_all >= 0 ? '+' : ''}${(+r.h_vs_all).toFixed(2)}` : ''}`);
+  g.append('text').attr('x', (r) => x(Math.max(r.hi, r.sv)) + 6).attr('y', bh / 2).attr('dy', '0.35em').text((r) => `${r.sv_pct}%  n=${r.n}${hasES ? `  ${L.pmShort((r.sv - allSv) * gkPM / 100)}` : ''}`);
   g.append('rect').attr('x', 0).attr('width', W).attr('height', bh).style('fill', 'transparent')
-    .on('pointerenter pointermove', (ev, r) => tip.show(ev, [`${L.factors[r.factor]}: ${gkLv(r.level)}`, `${r.saves} / ${r.shots} (${r.sv_pct}%)`, `${L.ci} ${r.ci_lo}–${r.ci_hi}%`, ...(hasES ? [L.hAll(+r.h_vs_all)] : [])]))
+    .on('pointerenter pointermove', (ev, r) => tip.show(ev, [`${L.factors[r.factor]}: ${gkLv(r.level)}`, `${r.saves} / ${r.shots} (${r.sv_pct}%)`, `${L.ci} ${r.ci_lo}–${r.ci_hi}%`, ...(hasES ? [L.hAll(+r.h_vs_all), L.pmLine((r.sv - allSv) * gkPM / 100), (({up, down}) => L.swcLine(up, down))(gkSwcNormal(r.sv - allSv, r.n, r.sv))] : [])]))
     .on('pointerleave', () => tip.hide());
   if (hasES) svg.append('text').attr('x', 0).attr('y', 12).style('font-size', '11px').style('fill', 'var(--cds-text-secondary)').text(L.vText(rows[0].cramer_v, rows[0].p_chi2));
   if (!rows.length) svg.append('text').attr('x', 10).attr('y', 20).text(L.none);
