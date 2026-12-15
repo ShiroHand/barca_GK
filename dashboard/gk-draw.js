@@ -128,7 +128,10 @@ dash.draw('legend-tl', (el) => {
   el.replaceChildren(...gkList().map((g) => {
     const s = document.createElement('span'); const sw = document.createElement('i');
     sw.className = 'gk-swatch'; sw.style.background = gkColor(g); s.append(sw, g); return s;
-  }), (() => { const s = document.createElement('span'); s.textContent = gkL().legendSG; return s; })(), (() => { const s = document.createElement('span'); s.textContent = gkL().legendMiss; return s; })(), (() => { const s = document.createElement('span'); s.textContent = gkL().legendEst; return s; })());
+  }), (() => { const s = document.createElement('span'); s.textContent = gkL().legendSG; return s; })(), (() => { const s = document.createElement('span'); s.textContent = gkL().legendMiss; return s; })(), (() => { const s = document.createElement('span'); s.textContent = gkL().legendEst; return s; })(), (() => {
+    const s = document.createElement('span'); s.append(gkL().legendDiff + ' ');
+    ['easy', 'medium', 'hard'].forEach((b) => { const i = document.createElement('i'); i.style.cssText = `display:inline-block;width:10px;height:5px;margin:0 2px 1px 4px;background:${gkDiffColor[b]}`; s.append(i, gkLv(b)); });
+    return s; })());
 });
 
 dash.draw('legend-trend', (el) => {
@@ -394,7 +397,7 @@ dash.draw('timeline', (el) => {
   const laneKey = (s) => byZone ? (s.zone || 'unknown') : s.gk;
   const lanes = byZone ? [...gkZones, 'own_half', 'unknown'].filter((z) => shots.some((s) => laneKey(s) === z)) : gks;
   const laneLabel = (k) => byZone ? gkLv(k) : k;
-  const W = el.clientWidth || 600, laneH = byZone ? 24 : 30, lineH = 170;
+  const W = el.clientWidth || 600, laneH = byZone ? 28 : 36, lineH = 170;
   const svg = d3.select(el).append('svg').attr('role', 'img')
     .attr('aria-label', ({ja: 'GK別の枠内シュートの結果と累積セーブ率', en: 'Shots on target and running save percentage', es: 'Lanzamientos a puerta y % de paradas acumulado'})[gkUI.lang]);
   const labels = svg.append('g');
@@ -416,7 +419,8 @@ dash.draw('timeline', (el) => {
   const showShot = (ev, s) => tip.show(ev, [
     s.miss ? `${gkMMSS(s.minute)}  ${L.miss} (${L.gkInGoal}: ${s.gk})` : `${gkMMSS(s.minute)}  ${s.saved ? L.save : L.goal} (${s.gk}${s.gk_src === 'inferred' ? ' · ' + L.inferred : ''})`,
     `${s.shooter || '?'}${s.shooter_pos ? ' (' + gkLv(s.shooter_pos) + ')' : ''}  ${s.zone ? gkLv(s.zone) : L.zoneUnknown}`,
-    `${L.before}: Barça ${s.bar_score} - ${s.opp_before}  ${gkLv(s.numbers)}`]);
+    `${L.before}: Barça ${s.bar_score} - ${s.opp_before}  ${gkLv(s.numbers)}`,
+    ...(s.miss || !s.shot_diff ? [] : [gkL().diffLine(gkLv(s.shot_diff), Math.round(100 * +s.p_exp))])]);
   lanes.forEach((k, i) => {
     const yy = m.t + i * laneH + laneH / 2;
     const inLane = shots.filter((s) => laneKey(s) === k);
@@ -432,6 +436,10 @@ dash.draw('timeline', (el) => {
       .style('fill', (s) => s.saved ? gkColor(s.gk) : 'var(--color-bg)').style('stroke', (s) => gkColor(s.gk)).style('stroke-width', 1.6)
       .on('pointerenter pointermove', showShot)
       .on('pointerleave', () => tip.hide());
+    // shot difficulty: a small bar under each shot on target, darker = harder (hard / medium / easy)
+    svg.append('g').selectAll('rect').data(inLane.filter((s) => s.shot_diff)).join('rect')
+      .attr('x', (s) => x(s.minute) - 4).attr('y', yy + 8).attr('width', 8).attr('height', 4)
+      .style('fill', (s) => gkDiffColor[s.shot_diff]).style('pointer-events', 'none');
     if (!byZone) {
       svg.append('g').selectAll('path').data(misses.filter((s) => s.gk === k)).join('path')
         .attr('transform', (s) => `translate(${x(s.minute)},${yy})`).attr('d', xPath(4.5))
@@ -824,3 +832,6 @@ dash.draw('diff-chart', (el) => {
     leg.append('text').attr('x', 9).attr('y', i * 16).attr('dy', '0.35em').style('font-size', '11px').style('fill', 'var(--color-fg)').text(g);
   });
 });
+
+// shot difficulty colours for the timeline bars (darker = harder)
+window.gkDiffColor = {easy: '#D1D1D1', medium: '#8F8F8F', hard: '#4A4A4A'};

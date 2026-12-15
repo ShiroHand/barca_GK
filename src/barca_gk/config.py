@@ -61,3 +61,9 @@ def set_season(season):
     ASOBAL_IDS = PAST_SEASONS[season]["asobal_ids"]
     base = ROOT / "data" / season
     RAW, PROCESSED, DASH_DATA = base / "raw", base / "processed", base / "tables"
+
+# Shooter adjustment, current season only: borrowed from the all-teams dashboard (ShiroHand/26-27_gk_escl), which
+# rates each shooter's finishing against every team except Barça. Read from a local copy if LEAGUE_DATA_DIR is
+# set, else from GitHub. Seasons without all-teams data keep the zone-only expectation.
+LEAGUE_DATA_URL = "https://raw.githubusercontent.com/ShiroHand/26-27_gk_escl/main/dashboard/data/"
+SHOOTER_ADJUST_SEASONS = ["2026-27"]

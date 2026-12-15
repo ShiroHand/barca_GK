@@ -11,6 +11,7 @@
     "n_shots": 896,
     "n_matches": 23
   },
+  "expected": "position + finishing (99% of shooters matched)",
   "validation_mismatches": [
     {
       "comp": "ASOBAL",

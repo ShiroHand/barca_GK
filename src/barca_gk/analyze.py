@@ -360,3 +360,36 @@ def difficulty_cuts(p_exp):
 def shot_difficulty(p_exp, cuts):
     """hard (expected save probability up to the lower cut), easy (above the upper cut), else medium."""
     return pd.Series(np.select([p_exp <= cuts[0], p_exp > cuts[1]], ["hard", "easy"], "medium"), index=p_exp.index).where(p_exp.notna())
+
+
+def shooter_adjust(S, log=print):
+    """Adjust each shot's zone expectation (S.p_exp, Barça baseline) for who took it, with the all-teams dashboard's
+    shooter figures: its position effects (centred, so an unrecorded position adds nothing) and the shooter's
+    finishing against every team except Barça (goals − expected goals per shot, shrunk), scaled by the all-teams
+    regression coefficient. Only the size of each adjustment is borrowed; the baseline stays Barça's. Returns the
+    adjusted probability (Series aligned with S) and a note; on any failure, the zone expectation unchanged."""
+    import io
+    import json
+    import os
+    import requests
+    from . import config as C
+    try:
+        local = os.environ.get("LEAGUE_DATA_DIR")
+        if local:
+            coef = json.loads(open(os.path.join(local, "shooter_coef.json")).read())
+            fin = pd.read_csv(os.path.join(local, "shooter_vs_BAR.csv"))
+        else:
+            coef = requests.get(C.LEAGUE_DATA_URL + "shooter_coef.json", timeout=60).json()
+            fin = pd.read_csv(io.StringIO(requests.get(C.LEAGUE_DATA_URL + "shooter_vs_BAR.csv", timeout=60).text))
+    except Exception as e:
+        log(f"shooter adjustment: all-teams figures not available ({e}); zone expectation kept")
+        return S.p_exp, "zone only"
+    key = {(c, o, s_): f for c, o, s_, f in zip(fin.comp, fin.opp_name, fin.shooter, fin.fin)}
+    f = pd.Series([key.get((c, o, s_), 0.0) for c, o, s_ in zip(S.comp, S.opponent, S.shooter)], index=S.index)
+    pos = S.shooter_pos.map(coef["pos"]).fillna(0.0)
+    lo = np.log(S.p_exp / (1 - S.p_exp))
+    p = 1 / (1 + np.exp(-(lo + pos + coef["sq"] * f)))
+    ot = S.on_target & S.p_exp.notna()
+    matched = float(((f != 0) & ot).sum() / max(ot.sum(), 1))
+    log(f"shooter adjustment: {matched:.1%} of shots on target matched a shooter in the all-teams figures")
+    return p.where(S.p_exp.notna()), f"position + finishing ({matched:.0%} of shooters matched)"

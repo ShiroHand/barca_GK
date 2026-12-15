@@ -18,6 +18,7 @@
     "n_shots": 1840,
     "n_matches": 47
   },
+  "expected": "zone only",
   "validation_mismatches": [
     {
       "comp": "ASOBAL",

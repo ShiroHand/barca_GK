@@ -66,6 +66,10 @@ def main():
     ref = pd.concat(pool, ignore_index=True)
     print("expected saves: pool of", ", ".join(sorted({C.SEASON, *[s for s in C.EXPECTED_POOL if C.processed_dir(s).joinpath('shots_against_barca.csv').exists()]})))
     S["p_exp"] = analyze.expected_save(S, ref)
+    S["p_zone"] = S["p_exp"]
+    adj_note = "zone only"
+    if C.SEASON in C.SHOOTER_ADJUST_SEASONS:
+        S["p_exp"], adj_note = analyze.shooter_adjust(S)
     # shot difficulty: thirds of the baseline pool's shots on target by expected save probability (same cut points every season)
     ref_ot = analyze.on_target(ref)
     ref_ot = ref_ot[~ref_ot.live.astype(bool)]
@@ -88,6 +92,7 @@ def main():
     sh["on_target"] = sh.on_target.astype(int)
     sh["live"] = sh.live.astype(int)
     sh["p_exp"] = S.loc[sh.index, "p_exp"].round(4)
+    sh["p_zone"] = S.loc[sh.index, "p_zone"].round(4)
     sh["minute"] = sh.minute.round(2)
     sh.to_csv(C.DASH_DATA / "shots.csv", index=False)
 
@@ -98,6 +103,7 @@ def main():
         live_matches=M.loc[M.live, ["match_id", "comp", "date", "opponent"]].astype(str).to_dict("records"),
         on_target_shots=int(SF.on_target.sum()),
         model=meta,
+        expected=adj_note,
         validation_mismatches=V.loc[~V.ok].to_dict("records"),
     )
     (C.DASH_DATA / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
