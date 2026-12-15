@@ -7,6 +7,10 @@ document.querySelectorAll('[data-setlang]').forEach((b) => b.addEventListener('c
   gkDraws.forEach((n) => dash.draw(n));
 }));
 // court filters
+document.querySelectorAll('[data-cband]').forEach((b) => b.addEventListener('click', () => {
+  dash.setParams({court_band: b.dataset.cband});
+  gkSyncCourt();
+}));
 document.querySelectorAll('[data-ccomp]').forEach((b) => b.addEventListener('click', () => {
   dash.setParams({court_comp: b.dataset.ccomp, court_matches: []});
   gkSyncCourt();
@@ -28,7 +32,7 @@ document.querySelectorAll('[data-cpreset]').forEach((b) => b.addEventListener('c
   gkSyncCourt();
 }));
 document.querySelectorAll('[data-creset]').forEach((b) => b.addEventListener('click', () => {
-  dash.setParams({court_comp: 'ALL', court_matches: [], court_from: 0, court_to: 60});
+  dash.setParams({court_comp: 'ALL', court_band: 'ALL', court_matches: [], court_from: 0, court_to: 60});
   gkSyncCourt();
 }));
 gkSyncCourt();
@@ -39,7 +43,7 @@ dash.calc('court_stats', {
   description: 'Shots on target with a known goalkeeper, kept if they match the court filters (competition, chosen matches, minute range), then counted by goalkeeper and zone, with Wilson 95% intervals.',
   fn: (shots) => {
     const p = gkCourtP();
-    const keep = shots.filter((r) => r.on_target === '1' && r.gk && (p.comp === 'ALL' || r.comp === p.comp) &&
+    const keep = shots.filter((r) => r.on_target === '1' && r.gk && (p.comp === 'ALL' || r.comp === p.comp) && (p.band === 'ALL' || r.shot_diff === p.band) &&
       (p.matches.length ? p.matches.includes(String(r.match_id)) : r.live !== '1') && +r.minute >= p.from && (p.to >= 60 || +r.minute < p.to));
     const wilson = (k, n) => {
       const z = 1.96, ph = k / n, d = 1 + z * z / n, c = (ph + z * z / (2 * n)) / d, h = z * Math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / d;
