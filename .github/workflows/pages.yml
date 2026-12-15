@@ -9,6 +9,7 @@ on:
       - "dashboard/**"
       - "site/**"
       - "build_site.py"
+      - "data/*/tables/**"
       - ".github/workflows/pages.yml"
   workflow_run:
     workflows: ["Update data"]

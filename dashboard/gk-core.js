@@ -4,6 +4,10 @@ window.gkI18n = {
   ja: {
     byGkZone: '選手別・シュート位置別',
     live: '試合中',
+    season: '2026-27',
+    tkSv: (parts) => `枠内シュートに対するセーブ率は ${parts.join('、')}。`,
+    tkZone: (z) => `位置別では 9m ${z['9m']}%、ウイング ${z.wing}%、6m ${z['6m']}%、7m ${z['7m']}%（全GK）。`,
+    cardAll: '全大会',
     esz: (h) => { const a = Math.abs(h); return a < 0.2 ? 'ごく小' : a < 0.5 ? '小' : a < 0.8 ? '中' : '大'; },
     esV: (v) => v < 0.1 ? 'ごく小' : v < 0.3 ? '小' : v < 0.5 ? '中' : '大',
     hLine: (h, lo, hi) => `効果量 h = ${h >= 0 ? '+' : ''}${h.toFixed(2)}${lo != null && !isNaN(lo) ? `（95%: ${lo.toFixed(2)}〜${hi.toFixed(2)}）` : ''}`,
@@ -43,6 +47,10 @@ window.gkI18n = {
   en: {
     byGkZone: 'By goalkeeper and shot zone',
     live: 'LIVE',
+    season: '2026-27',
+    tkSv: (parts) => `Save percentage on shots on target: ${parts.join(', ')}.`,
+    tkZone: (z) => ` By shot zone (all goalkeepers): 9 m ${z['9m']}%, wings ${z.wing}%, 6 m ${z['6m']}%, 7 m ${z['7m']}%.`,
+    cardAll: 'All',
     esz: (h) => { const a = Math.abs(h); return a < 0.2 ? 'negligible' : a < 0.5 ? 'small' : a < 0.8 ? 'medium' : 'large'; },
     esV: (v) => v < 0.1 ? 'negligible' : v < 0.3 ? 'small' : v < 0.5 ? 'medium' : 'large',
     hLine: (h, lo, hi) => `effect size h = ${h >= 0 ? '+' : ''}${h.toFixed(2)}${lo != null && !isNaN(lo) ? ` (95%: ${lo.toFixed(2)} to ${hi.toFixed(2)})` : ''}`,
@@ -82,6 +90,10 @@ window.gkI18n = {
   es: {
     byGkZone: 'Por portero y zona',
     live: 'EN DIRECTO',
+    season: '2026-27',
+    tkSv: (parts) => `Porcentaje de paradas sobre lanzamientos a puerta: ${parts.join(', ')}.`,
+    tkZone: (z) => ` Por zona (todos los porteros): 9 m ${z['9m']}%, extremos ${z.wing}%, 6 m ${z['6m']}%, 7 m ${z['7m']}%.`,
+    cardAll: 'Total',
     esz: (h) => { const a = Math.abs(h); return a < 0.2 ? 'despreciable' : a < 0.5 ? 'pequeño' : a < 0.8 ? 'mediano' : 'grande'; },
     esV: (v) => v < 0.1 ? 'despreciable' : v < 0.3 ? 'pequeño' : v < 0.5 ? 'mediano' : 'grande',
     hLine: (h, lo, hi) => `tamaño del efecto h = ${h >= 0 ? '+' : ''}${h.toFixed(2)}${lo != null && !isNaN(lo) ? ` (95%: ${lo.toFixed(2)} a ${hi.toFixed(2)})` : ''}`,
@@ -122,13 +134,30 @@ window.gkI18n = {
 window.gkL = () => gkI18n[gkUI.lang] || gkI18n.ja;
 window.gkLv = (v) => gkL().levels[v] ?? v;
 window.gkZones = ['wing_L', '6m_L', '6m_C', '6m_R', 'wing_R', '9m_L', '9m_C', '9m_R', '7m'];
+// Every goalkeeper keeps one colour and one symbol across seasons.
+window.gkFixed = {'Hernández': 0, 'Hallgrímsson': 1, 'Novaković': 2, 'Nielsen': 3, 'Saric': 4};
+window.gkFullName = {'Hernández': 'Sergey Hernández', 'Hallgrímsson': 'Viktor Hallgrímsson', 'Novaković': 'Sergej Novaković', 'Nielsen': 'Emil Nielsen', 'Saric': 'Filip Saric'};
 window.gkColor = function (gk) {
-  const m = {'Hernández': 0, 'Hallgrímsson': 1, 'Novaković': 2};
-  return dash.colors[m[gk] ?? 3];
+  const i = gkFixed[gk] ?? (5 + Math.max(0, gkList().indexOf(gk)));
+  return dash.colors[i % dash.colors.length];
 };
 window.gkSymbol = function (gk) {
-  const m = {'Hernández': d3.symbolCircle, 'Hallgrímsson': d3.symbolSquare, 'Novaković': d3.symbolTriangle};
-  return m[gk] || d3.symbolDiamond;
+  const s = [d3.symbolCircle, d3.symbolSquare, d3.symbolTriangle, d3.symbolDiamond, d3.symbolStar, d3.symbolWye];
+  return s[(gkFixed[gk] ?? 5) % s.length];
+};
+// The season's goalkeepers, most shots on target faced first (from the season table, else from the shots).
+window.gkList = function () {
+  const d = dash.data('gk_season');
+  if (d && d.status === 'ok') {
+    const rows = d.data.filter((r) => /^ALL_.+_all$/.test(r.key) && r.key !== 'ALL_ALL_all');
+    if (rows.length) return rows.sort((a, b) => +b.shots - +a.shots).map((r) => r.key.slice(4, -4));
+  }
+  const s = dash.data('shots');
+  if (s && s.status === 'ok') {
+    const n = d3.rollup(s.data.filter((r) => r.on_target === '1' && r.gk), (v) => v.length, (r) => r.gk);
+    return [...n].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+  }
+  return [];
 };
 window.gkTip = function (el) {
   let tip = el.querySelector(':scope > .gk-tip');
@@ -148,7 +177,7 @@ window.gkTip = function (el) {
   };
 };
 window.gkMMSS = function (m) { const s = Math.round(m * 60); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-window.gkDraws = ['v', 'legend-tl', 'legend-trend', 'match-select', 'match-detail', 'timeline', 'timeband', 'elapsed', 'trend', 'court', 'court-pick-label', 'court-matches', 'court-time-label', 'cond-gk-select', 'cond-f-select', 'cond', 'model', 'match-table'];
+window.gkDraws = ['season-name', 'takeaway', 'kpi-cards', 'v', 'legend-tl', 'legend-trend', 'match-select', 'match-detail', 'timeline', 'timeband', 'elapsed', 'trend', 'court', 'court-pick-label', 'court-matches', 'court-time-label', 'cond-gk-select', 'cond-f-select', 'cond', 'model', 'match-table'];
 window.gkApplyLang = function () {
   document.querySelectorAll('.gk-t[lang]').forEach((el) => { el.hidden = el.getAttribute('lang') !== gkUI.lang; });
   document.querySelectorAll('[data-setlang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setlang === gkUI.lang)));

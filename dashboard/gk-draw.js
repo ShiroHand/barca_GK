@@ -54,7 +54,7 @@ dash.calc('court_stats', {
         exp_pct: exp == null ? '' : exp.toFixed(1), matches: new Set(sub.map((r) => r.match_id)).size};
     };
     const out = [];
-    ['ALL', 'Hernández', 'Hallgrímsson', 'Novaković'].forEach((gk) => {
+    ['ALL', ...gkList()].forEach((gk) => {
       const g = gk === 'ALL' ? keep : keep.filter((r) => r.gk === gk);
       gkZones.forEach((z) => { const sub = g.filter((r) => r.zone === z); if (sub.length) out.push(row(gk, z, sub)); });
       if (g.length) out.push(row(gk, '_total', g));
@@ -125,14 +125,14 @@ dash.draw('v', (el) => {
 });
 
 dash.draw('legend-tl', (el) => {
-  el.replaceChildren(...['Hernández', 'Hallgrímsson', 'Novaković'].map((g) => {
+  el.replaceChildren(...gkList().map((g) => {
     const s = document.createElement('span'); const sw = document.createElement('i');
     sw.className = 'gk-swatch'; sw.style.background = gkColor(g); s.append(sw, g); return s;
   }), (() => { const s = document.createElement('span'); s.textContent = gkL().legendSG; return s; })(), (() => { const s = document.createElement('span'); s.textContent = gkL().legendMiss; return s; })(), (() => { const s = document.createElement('span'); s.textContent = gkL().legendEst; return s; })());
 });
 
 dash.draw('legend-trend', (el) => {
-  el.replaceChildren(...['Hernández', 'Hallgrímsson', 'Novaković'].map((g) => {
+  el.replaceChildren(...gkList().map((g) => {
     const s = document.createElement('span');
     const svg = d3.create('svg').attr('width', 12).attr('height', 12);
     svg.append('path').attr('transform', 'translate(6,6)').attr('d', d3.symbol(gkSymbol(g), 60)()).style('fill', gkColor(g));
@@ -175,7 +175,7 @@ window.gkBandPanels = (el, source, filter, xlab) => {
   if (d.status !== 'ok') { el.textContent = '—'; return; }
   const rows = d.data.filter(filter);
   if (!rows.length) { el.textContent = L.noshots; return; }
-  const panels = ['ALL', 'Hernández', 'Hallgrímsson', 'Novaković'].filter((g) => rows.some((r) => r.gk === g));
+  const panels = ['ALL', ...gkList()].filter((g) => rows.some((r) => r.gk === g));
   const W = el.clientWidth || 600, cols = W < 640 ? 2 : panels.length, rowsN = Math.ceil(panels.length / cols);
   const ph = 190, top = 44, gapX = 14, gapY = 46, ml = 44, mb = xlab ? 44 : 28;
   const pw = (W - ml - gapX * (cols - 1)) / cols;
@@ -241,7 +241,7 @@ window.gkDrawAgg = (el, comp) => {
     return {...r, gk: (prev || next || {}).gk};
   }).filter((r) => r.gk);
   const nM = new Set(all.map((r) => r.match_id)).size;
-  const gks = ['Hernández', 'Hallgrímsson', 'Novaković'].filter((g) => on.some((r) => r.gk === g));
+  const gks = gkList().filter((g) => on.some((r) => r.gk === g));
   if (!on.length) { el.textContent = L.noshots; return; }
   const bins5 = d3.range(12), bins10 = d3.range(6);
   const color = d3.scaleSequential(d3.interpolateBlues).domain([0, 65]).clamp(true);
@@ -362,7 +362,7 @@ dash.draw('match-detail', (tb) => {
     rows = d3.groups(sub, (r) => r.gk).map(([gk, rs]) => {
       const sh = d3.sum(rs, (r) => +r.shots), sv = d3.sum(rs, (r) => +r.saves);
       return {key: gk, gk, shots: sh, saves: sv, sv_pct: sh ? (100 * sv / sh).toFixed(1) : '—', pen_saves: d3.sum(rs, (r) => +r.pen_saves), pen_shots: d3.sum(rs, (r) => +r.pen_shots), final_bar_opp: gkL().nMatchesShort(new Set(rs.map((r) => r.match_id)).size)};
-    }).sort((a, b) => ['Hernández', 'Hallgrímsson', 'Novaković'].indexOf(a.gk) - ['Hernández', 'Hallgrímsson', 'Novaković'].indexOf(b.gk));
+    }).sort((a, b) => gkList().indexOf(a.gk) - gkList().indexOf(b.gk));
   }
   tb.replaceChildren(...rows.map((r) => {
     const tr = document.createElement('tr'); tr.dataset.key = r.key;
@@ -534,7 +534,7 @@ dash.draw('court', (el) => {
   const color = d3.scaleSequential(d3.interpolateBlues).domain([0, 65]).clamp(true);
   const grid = document.createElement('div'); grid.className = 'gk-courts'; el.appendChild(grid);
   const tip = gkTip(el);
-  const who = ['ALL', 'Hernández', 'Hallgrímsson', 'Novaković'];
+  const who = ['ALL', ...gkList()];
   const cards = who.map((g) => { const c = document.createElement('div'); c.className = 'gk-court'; grid.appendChild(c); return c; });
   cards.forEach((card, i) => {
     const g = who[i];
@@ -631,7 +631,7 @@ dash.draw('trend', (el) => {
 
 dash.draw('cond-gk-select', (sel) => {
   const L = gkL();
-  sel.replaceChildren(...['ALL', 'Hernández', 'Hallgrímsson', 'Novaković'].map((g) => new Option(g === 'ALL' ? L.ALL : g, g)));
+  sel.replaceChildren(...['ALL', ...gkList()].map((g) => new Option(g === 'ALL' ? L.ALL : g, g)));
   sel.value = gkUI.gk;
   sel.onchange = () => { gkUI.gk = sel.value; dash.draw('cond'); };
 });
@@ -722,4 +722,38 @@ dash.draw('match-table', (tb) => {
     F.forEach(([f, c]) => { const td = document.createElement('td'); td.textContent = f === 'venue' ? gkLv(r[f]) : f === 'final_bar_opp' && r.live === '1' ? `${r[f]} (${gkL().live})` : r[f]; if (c) td.className = c; tr.appendChild(td); });
     return tr;
   }));
+});
+
+// Season name in the title (the public page sets window.gkSeasonId; otherwise the current season).
+dash.draw('season-name', (el) => { el.textContent = window.gkSeasonId || gkL().season; });
+// Opening summary: each goalkeeper's save % and the save % by zone group, from the season's data.
+dash.draw('takeaway', (el) => {
+  const L = gkL(), se = dash.data('gk_season'), co = dash.data('conditions');
+  if (se.status !== 'ok' || co.status !== 'ok') { el.textContent = '—'; return; }
+  const sv = (g) => (se.data.find((r) => r.key === `ALL_${g}_all`) || {}).sv_pct ?? '—';
+  const zv = (z) => (co.data.find((r) => r.key === `ALL_zone_group_${z}`) || {}).sv_pct ?? '—';
+  el.replaceChildren();
+  const b = (txt) => { const x = document.createElement('b'); x.textContent = txt; return x; };
+  // build the sentence with the numbers in bold
+  const parts = gkList().map((g) => `${g} \u0000${sv(g)}\u0000%`);
+  const zone = {'9m': `\u0000${zv('9m')}\u0000`, wing: `\u0000${zv('wing')}\u0000`, '6m': `\u0000${zv('6m')}\u0000`, '7m': `\u0000${zv('7m')}\u0000`};
+  (L.tkSv(parts) + L.tkZone(zone)).split('\u0000').forEach((t, i) => el.append(i % 2 ? b(t) : t));
+});
+// One card per goalkeeper of the season.
+dash.draw('kpi-cards', (el) => {
+  const L = gkL(), se = dash.data('gk_season');
+  el.replaceChildren();
+  if (se.status !== 'ok') { el.textContent = '—'; return; }
+  const get = (k) => se.data.find((r) => r.key === k) || {};
+  gkList().forEach((g) => {
+    const a = get(`ALL_${g}_all`), as = get(`ASOBAL_${g}_all`), cl = get(`CL_${g}_all`), p7 = get(`ALL_${g}_7m`);
+    const card = document.createElement('div'); card.className = 'gk-card';
+    const h = document.createElement('h3'); const sw = document.createElement('span'); sw.className = 'gk-swatch'; sw.style.background = gkColor(g);
+    h.append(sw, gkFullName[g] || g);
+    const big = document.createElement('div'); big.className = 'gk-big'; big.textContent = `${a.sv_pct ?? '—'}%`;
+    const s1 = document.createElement('div'); s1.className = 'gk-sub'; s1.textContent = `${L.cardAll} ${a.saves ?? '—'} / ${a.shots ?? '—'}`;
+    const s2 = document.createElement('div'); s2.className = 'gk-sub'; s2.textContent = `ASOBAL ${as.sv_pct ?? '—'}% · CL ${cl.sv_pct ?? '—'}%`;
+    const s3 = document.createElement('div'); s3.className = 'gk-sub'; s3.textContent = `7m ${p7.saves ?? 0} / ${p7.shots ?? 0}`;
+    card.append(h, big, s1, s2, s3); el.appendChild(card);
+  });
 });

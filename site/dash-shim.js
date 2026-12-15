@@ -6,8 +6,11 @@
   const store = {};            // name -> {status, data}
   const calcs = {};            // name -> {inputs, fn}
   const drawers = {};          // name -> fn(el)
+  // seasons: chosen with ?season=, data from that season's folder (see data/seasons.json)
+  const wanted = new URLSearchParams(location.search).get('season');
+  let base = 'data/';
   let params = {};
-  try { params = JSON.parse(localStorage.getItem('gk-params') || '{}') || {}; } catch (e) { params = {}; }
+  const pkey = () => 'gk-params-' + (window.gkSeasonId || 'current');
   let ready = false;
 
   function data(name) {
@@ -40,24 +43,49 @@
     params() { return params; },
     setParams(p) {
       params = Object.assign({}, params, p);
-      try { localStorage.setItem('gk-params', JSON.stringify(params)); } catch (e) {}
+      try { localStorage.setItem(pkey(), JSON.stringify(params)); } catch (e) {}
       if (window.gkSyncCourt) gkSyncCourt();
       drawAll();
     }
   };
 
+  async function chooseSeason() {
+    let seasons = [{id: null, path: 'data/'}];
+    try { seasons = await (await fetch('data/seasons.json', {cache: 'no-cache'})).json(); } catch (e) {}
+    const cur = seasons[0], pick = seasons.find((x) => x.id === wanted) || cur;
+    base = pick.path; window.gkSeasonId = pick.id; window.gkSeasonIsCurrent = pick === cur;
+    try { params = JSON.parse(localStorage.getItem(pkey()) || '{}') || {}; } catch (e) { params = {}; }
+    const box = document.getElementById('site-season');
+    if (box && seasons.length > 1) {
+      seasons.forEach((x) => {
+        const b = document.createElement('a'); b.className = 'site-sbtn'; b.textContent = x.id;
+        b.href = x === cur ? location.pathname : `?season=${encodeURIComponent(x.id)}`;
+        b.setAttribute('aria-pressed', String(x === pick)); box.appendChild(b);
+      });
+    }
+    document.querySelectorAll('[data-current-only]').forEach((e) => { e.hidden = !window.gkSeasonIsCurrent; });
+    document.querySelectorAll('[data-past-only]').forEach((e) => { e.hidden = !!window.gkSeasonIsCurrent; });
+  }
+
   async function load() {
+    await chooseSeason();
     await Promise.all(datasets.map(async (n) => {
       try {
-        const r = await fetch(`data/${n}.csv`, {cache: 'no-cache'});
+        const r = await fetch(`${base}${n}.csv`, {cache: 'no-cache'});
         if (!r.ok) throw new Error(r.status);
         store[n] = {status: 'ok', data: d3.csvParse(await r.text())};
       } catch (e) { console.error(n, e); store[n] = {status: 'error'}; }
     }));
     try {
-      const s = await (await fetch('data/summary.json', {cache: 'no-cache'})).json();
+      const s = await (await fetch(`${base}summary.json`, {cache: 'no-cache'})).json();
       const el = document.getElementById('site-updated');
       if (el && s && s.last_match) el.textContent = s.last_match;
+      // matches left out of the season (no goalkeeper figures in the official record)
+      const lo = document.getElementById('site-leftout');
+      if (lo && s && s.left_out && s.left_out.length) {
+        lo.hidden = false;
+        lo.querySelectorAll('[data-leftout]').forEach((x) => { x.textContent = s.left_out.map((m) => `${m.comp} ${m.date} ${m.opponent}`).join(', '); });
+      }
     } catch (e) {}
     ready = true;
     if (window.gkApplyLang) gkApplyLang();

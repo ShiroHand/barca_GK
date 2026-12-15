@@ -199,12 +199,14 @@ def prior_table(S, M):
     return pd.DataFrame(rows)
 
 
-def expected_save(S, smooth=5):
+def expected_save(S, ref=None, smooth=5):
     """Expected save probability of each shot on target: the save rate for its shot zone in the same
-    competition, from finished matches other than the shot's own, pulled toward the competition mean
+    competition, from finished matches other than the shot's own (in `ref`, the shots that set the rates;
+    by default S itself), pulled toward the competition mean
     by `smooth` shots for zones with few shots. Returns a Series aligned with S (NaN off target)."""
     OT = on_target(S)
-    fin = OT[~OT.live].assign(zone=lambda d: d.zone.fillna("unknown"))
+    R = on_target(S if ref is None else ref)   # the pool that sets the rates (e.g. several seasons)
+    fin = R[~R.live.astype(bool)].assign(zone=lambda d: d.zone.fillna("unknown"))
     tot = fin.groupby(["comp", "zone"]).saved.agg(["sum", "count"])
     own = fin.groupby(["match_id", "comp", "zone"]).saved.agg(["sum", "count"])
     comp = fin.groupby("comp").saved.agg(["sum", "count"])

@@ -25,3 +25,9 @@ body{margin:0;font-family:var(--font-anthropic-sans);font-size:var(--cds-font-si
 .site-run{font-variant-numeric:tabular-nums;color:var(--color-fg)}
 .site-run .ok{color:#2a9d6b}.site-run .bad{color:#c0504d}
 .site-hint{flex:1 1 260px}
+.site-season{display:inline-flex;gap:4px}
+.site-sbtn{padding:3px 9px;border:1px solid var(--cds-border);border-radius:var(--cds-radius);color:var(--color-fg);text-decoration:none;font-variant-numeric:tabular-nums}
+.site-sbtn[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.site-season-lab{font-weight:600;color:var(--color-fg)}
+.site-past,.site-leftout{flex-basis:100%}
+[hidden]{display:none !important}

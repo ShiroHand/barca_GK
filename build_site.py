@@ -3,8 +3,10 @@
 The dashboard files (dashboard/*.html, *.css, *.js) are the same ones the Claude viewer shows;
 site/ adds an HTML shell, theme variables and a small stand-in for the viewer's data layer.
 """
+import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +28,18 @@ def main():
         shutil.copy(ROOT / "site" / name, OUT / name)
     for f in (ROOT / "dashboard" / "data").iterdir():
         shutil.copy(f, OUT / "data" / f.name)
+    # past seasons: data/<season>/tables -> _site/data/<season>/; the list of seasons, current first
+    sys.path.insert(0, str(ROOT / "src"))
+    from barca_gk import config as C
+    seasons = [{"id": C.SEASON, "path": "data/"}]
+    for season in sorted(C.PAST_SEASONS, reverse=True):
+        src = ROOT / "data" / season / "tables"
+        if src.is_dir():
+            (OUT / "data" / season).mkdir(parents=True)
+            for f in src.iterdir():
+                shutil.copy(f, OUT / "data" / season / f.name)
+            seasons.append({"id": season, "path": f"data/{season}/"})
+    (OUT / "data" / "seasons.json").write_text(json.dumps(seasons))
     (OUT / ".nojekyll").write_text("")
     print("built", OUT)
 

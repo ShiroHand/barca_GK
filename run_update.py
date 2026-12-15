@@ -6,6 +6,8 @@
     python run_update.py --season 2025-26  # a past season, into data/2025-26/ (dashboard data untouched)
 """
 import argparse
+
+import pandas as pd
 import json
 import sys
 from pathlib import Path
@@ -53,7 +55,17 @@ def main():
     co = analyze.condition_table(SF)
     mo, meta = analyze.model_table(SF)
     pr = analyze.prior_table(SF, MF)
-    S["p_exp"] = analyze.expected_save(S)
+    # expected saves from the shots of every season in the common pool (this season's as built now)
+    pool = [S]
+    for season in C.EXPECTED_POOL:
+        f = C.processed_dir(season) / "shots_against_barca.csv"
+        if season != C.SEASON and f.exists():
+            pool.append(pd.read_csv(f, dtype={"match_id": str}, low_memory=False))
+        elif season != C.SEASON:
+            print(f"expected saves: {season} not built yet, left out of the pool")
+    ref = pd.concat(pool, ignore_index=True)
+    print("expected saves: pool of", ", ".join(sorted({C.SEASON, *[s for s in C.EXPECTED_POOL if C.processed_dir(s).joinpath('shots_against_barca.csv').exists()]})))
+    S["p_exp"] = analyze.expected_save(S, ref)
     tt = analyze.time_table(S)
     et = analyze.elapsed_table(S)
     mo["n_shots"], mo["n_matches"] = meta["n_shots"], meta["n_matches"]

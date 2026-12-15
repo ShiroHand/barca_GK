@@ -37,6 +37,17 @@ PAST_SEASONS = {
 }
 
 
+# Seasons whose shots together set the expected save rates (zone x competition), so that
+# "saves above expected" means the same in every season. Each shot's own match is left out.
+EXPECTED_POOL = ["2026-27", "2025-26"]
+CURRENT_SEASON = SEASON
+
+
+def processed_dir(season):
+    """Folder with a season's analysis tables (the current season's is data/processed)."""
+    return ROOT / "data" / "processed" if season == CURRENT_SEASON else ROOT / "data" / season / "processed"
+
+
 def set_season(season):
     """Point downloads and outputs at another season. Past seasons get their own folders under data/<season>/,
     so the current season's files and the dashboard data are never touched."""
