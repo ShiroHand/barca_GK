@@ -317,3 +317,33 @@ def elapsed_table(S, width=5, boot=2000, seed=2):
     for who, D in [("all", OT), ("start", OT[OT.started == 1]), ("sub", OT[OT.started == 0])]:
         rows += _band_rows(D, "min_since_entry", width, ["ALL", "ASOBAL", "CL"], {"who": who}, boot, rng)
     return pd.DataFrame(rows)
+
+
+def difficulty_table(S):
+    """How hard the shots on target that each goalkeeper faced were, and saves above expected per 100 shots, which
+    already allows for that difficulty. Difficulty = the mean expected save probability (save rate for the shot's
+    zone and competition among Barça's goalkeepers over the baseline seasons, leaving out the shot's own match),
+    with the mix of zones. 95% interval from the binomial spread of the expected probabilities. Rows per
+    competition (ALL / ASOBAL / CL) for each goalkeeper and all of them (level=season), and per goalkeeper and
+    match (level=match) for the chart. Needs S.p_exp."""
+    OT = on_target(S)
+    OT = OT[~OT.live.astype(bool) & OT.p_exp.notna()].copy()
+    OT["v"] = OT.p_exp * (1 - OT.p_exp)
+
+    def row(g, **k):
+        n = len(g); sv = g.saved.sum(); e = g.p_exp.sum(); se = np.sqrt(g.v.sum())
+        mix = g.zone_group.value_counts(normalize=True)
+        return dict(**k, shots=n, saves=int(sv), sv_pct=round(100 * sv / n, 1), exp_pct=round(100 * e / n, 1),
+                    sax100=round(100 * (sv - e) / n, 2), lo95=round(100 * (sv - e - 1.96 * se) / n, 2),
+                    hi95=round(100 * (sv - e + 1.96 * se) / n, 2), goals_pm=round((sv - e) / n * SHOTS_PER_MATCH, 2),
+                    **{f"mix_{z}": round(100 * mix.get(z, 0), 1) for z in ["6m", "9m", "wing", "7m"]})
+    rows = []
+    for comp in ["ALL", "ASOBAL", "CL"]:
+        C_ = OT if comp == "ALL" else OT[OT.comp == comp]
+        for gk, g in [("ALL", C_)] + list(C_.groupby("gk")):
+            if len(g):
+                rows.append(row(g, key=f"season_{comp}_{gk}", level="season", comp=comp, gk=gk, match_id="", date="", opponent=""))
+    for (mid, gk), g in OT.groupby(["match_id", "gk"]):
+        rows.append(row(g, key=f"match_{mid}_{gk}", level="match", comp=g.comp.iloc[0], gk=gk, match_id=mid,
+                        date=g.date.iloc[0], opponent=g.opponent.iloc[0]))
+    return pd.DataFrame(rows)

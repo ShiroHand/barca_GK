@@ -757,3 +757,65 @@ dash.draw('kpi-cards', (el) => {
     card.append(h, big, s1, s2, s3); el.appendChild(card);
   });
 });
+
+// ---------------------------------------------------------------- shot difficulty and the difficulty-adjusted rating
+gkUI.dcomp = 'ALL';
+document.querySelectorAll('[data-dcomp]').forEach((b) => b.addEventListener('click', () => {
+  gkUI.dcomp = b.dataset.dcomp;
+  document.querySelectorAll('[data-dcomp]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.dcomp === gkUI.dcomp)));
+  dash.draw('diff-table'); dash.draw('diff-chart');
+}));
+const gkDiffT = {
+  ja: {all: '全GK', x: 'その試合の難易度：見込みセーブ率（%、左ほど難しい）', y: '期待との差（100本あたり）', none: 'この条件のシュートはありません',
+    tip: (r) => [`${r.gk}  ${r.date} ${r.comp} ${r.opponent}`, `難易度（見込み）${r.exp_pct}%・実際 ${r.sv_pct}%（${r.saves}/${r.shots}）`, `期待との差 ${+r.sax100 >= 0 ? '+' : ''}${(+r.sax100).toFixed(1)}／100本`, `位置：6m ${r.mix_6m}%・9m ${r.mix_9m}%・ウイング ${r.mix_wing}%・7m ${r.mix_7m}%`]},
+  en: {all: 'All goalkeepers', x: 'Difficulty of the match: expected save % (harder to the left)', y: 'Saves above expected per 100 shots', none: 'No shots under these settings',
+    tip: (r) => [`${r.gk}  ${r.date} ${r.comp} ${r.opponent}`, `difficulty (expected) ${r.exp_pct}% · actual ${r.sv_pct}% (${r.saves}/${r.shots})`, `above expected ${+r.sax100 >= 0 ? '+' : ''}${(+r.sax100).toFixed(1)} per 100`, `zones: 6m ${r.mix_6m}% · 9m ${r.mix_9m}% · wing ${r.mix_wing}% · 7m ${r.mix_7m}%`]},
+  es: {all: 'Todos los porteros', x: 'Dificultad del partido: % esperado de paradas (más difícil a la izquierda)', y: 'Paradas sobre lo esperado por 100', none: 'No hay lanzamientos con estos filtros',
+    tip: (r) => [`${r.gk}  ${r.date} ${r.comp} ${r.opponent}`, `dificultad (esperado) ${r.exp_pct}% · real ${r.sv_pct}% (${r.saves}/${r.shots})`, `sobre lo esperado ${+r.sax100 >= 0 ? '+' : ''}${(+r.sax100).toFixed(1)} por 100`, `zonas: 6m ${r.mix_6m}% · 9m ${r.mix_9m}% · extremo ${r.mix_wing}% · 7m ${r.mix_7m}%`]}
+};
+const gkDT = () => gkDiffT[gkUI.lang] || gkDiffT.ja;
+dash.draw('diff-table', (tb) => {
+  const d = dash.data('difficulty');
+  if (d.status !== 'ok') { tb.replaceChildren(); return; }
+  const T = gkDT(), order = gkList();
+  const rows = d.data.filter((r) => r.level === 'season' && r.comp === gkUI.dcomp)
+    .sort((a, b) => (a.gk === 'ALL') - (b.gk === 'ALL') || order.indexOf(a.gk) - order.indexOf(b.gk));
+  if (!rows.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 10; td.textContent = T.none; tr.append(td); tb.replaceChildren(tr); return; }
+  const sg = (v) => `${+v >= 0 ? '+' : ''}${(+v).toFixed(1)}`;
+  tb.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    const cells = [r.gk === 'ALL' ? T.all : r.gk, r.shots, r.exp_pct + '%', r.mix_6m + '%', r.mix_9m + '%', r.mix_wing + '%', r.mix_7m + '%', r.sv_pct + '%',
+      `${sg(r.sax100)} (${(+r.lo95).toFixed(1)}〜${(+r.hi95).toFixed(1)})`, sg(r.goals_pm)];
+    cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i) td.className = 'n'; if (i === 0 && r.gk !== 'ALL') { const sw = document.createElement('i'); sw.className = 'gk-swatch'; sw.style.background = gkColor(r.gk); td.prepend(sw); } tr.append(td); });
+    if (r.gk === 'ALL') tr.style.fontWeight = 600;
+    return tr;
+  }));
+});
+dash.draw('diff-chart', (el) => {
+  const d = dash.data('difficulty'), T = gkDT(), L = gkL();
+  el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const rows = d.data.filter((r) => r.level === 'match' && (gkUI.dcomp === 'ALL' || r.comp === gkUI.dcomp) && +r.shots >= 5);
+  if (!rows.length) { el.textContent = T.none; return; }
+  const W = el.clientWidth || 700, H = 360, m = {l: 52, r: 16, t: 12, b: 44};
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', T.y);
+  const x = d3.scaleLinear().domain(d3.extent(rows, (r) => +r.exp_pct)).nice().range([m.l, W - m.r]);
+  const ylim = Math.min(60, d3.max(rows, (r) => Math.abs(+r.sax100)) || 10);
+  const y = d3.scaleLinear().domain([-ylim, ylim]).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(6)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => v + '%'));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat((v) => (v > 0 ? '+' : '') + v));
+  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').style('fill', 'var(--color-fg-muted)').style('font-size', '11px').text(T.x);
+  svg.append('text').attr('transform', `translate(12,${(m.t + H - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').style('fill', 'var(--color-fg-muted)').style('font-size', '11px').text(T.y);
+  const tip = gkTip(el);
+  const r0 = d3.scaleSqrt().domain([0, d3.max(rows, (r) => +r.shots)]).range([2, 8]);
+  svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(+r.exp_pct)).attr('cy', (r) => y(+r.sax100)).attr('r', (r) => r0(+r.shots))
+    .style('fill', (r) => gkColor(r.gk)).style('opacity', 0.75).style('stroke', 'var(--color-bg)')
+    .on('pointerenter pointermove', (ev, r) => tip.show(ev, [...T.tip(r), L.pmLine(+r.goals_pm)])).on('pointerleave', () => tip.hide());
+  const leg = svg.append('g').attr('transform', `translate(${m.l + 8},${m.t + 6})`);
+  gkList().filter((g) => rows.some((r) => r.gk === g)).forEach((g, i) => {
+    leg.append('circle').attr('cx', 0).attr('cy', i * 16).attr('r', 5).style('fill', gkColor(g));
+    leg.append('text').attr('x', 9).attr('y', i * 16).attr('dy', '0.35em').style('font-size', '11px').style('fill', 'var(--color-fg)').text(g);
+  });
+});

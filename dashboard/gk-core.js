@@ -177,7 +177,7 @@ window.gkTip = function (el) {
   };
 };
 window.gkMMSS = function (m) { const s = Math.round(m * 60); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-window.gkDraws = ['season-name', 'takeaway', 'kpi-cards', 'v', 'legend-tl', 'legend-trend', 'match-select', 'match-detail', 'timeline', 'timeband', 'elapsed', 'trend', 'court', 'court-pick-label', 'court-matches', 'court-time-label', 'cond-gk-select', 'cond-f-select', 'cond', 'model', 'match-table'];
+window.gkDraws = ['diff-table', 'diff-chart', 'season-name', 'takeaway', 'kpi-cards', 'v', 'legend-tl', 'legend-trend', 'match-select', 'match-detail', 'timeline', 'timeband', 'elapsed', 'trend', 'court', 'court-pick-label', 'court-matches', 'court-time-label', 'cond-gk-select', 'cond-f-select', 'cond', 'model', 'match-table'];
 window.gkApplyLang = function () {
   document.querySelectorAll('.gk-t[lang]').forEach((el) => { el.hidden = el.getAttribute('lang') !== gkUI.lang; });
   document.querySelectorAll('[data-setlang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setlang === gkUI.lang)));

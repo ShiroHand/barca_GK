@@ -69,7 +69,8 @@ def main():
     tt = analyze.time_table(S)
     et = analyze.elapsed_table(S)
     mo["n_shots"], mo["n_matches"] = meta["n_shots"], meta["n_matches"]
-    for name, df in [("gk_match", mt), ("gk_season", se), ("conditions", co), ("model", mo), ("prior", pr), ("time_sax", tt), ("elapsed_sax", et)]:
+    dt = analyze.difficulty_table(S)
+    for name, df in [("gk_match", mt), ("gk_season", se), ("conditions", co), ("model", mo), ("prior", pr), ("time_sax", tt), ("elapsed_sax", et), ("difficulty", dt)]:
         df.to_csv(C.PROCESSED / f"{name}.csv", index=False)
         df.to_csv(C.DASH_DATA / f"{name}.csv", index=False)
 
