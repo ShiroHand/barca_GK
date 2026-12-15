@@ -1,53 +1,87 @@
-key,level,comp,gk,match_id,date,opponent,shots,saves,sv_pct,exp_pct,sax100,lo95,hi95,goals_pm,mix_6m,mix_9m,mix_wing,mix_7m
-season_ALL_ALL,season,ALL,ALL,,,,955,320,33.5,35.1,-1.63,-4.6,1.34,-0.81,48.8,32.7,12.4,6.0
-season_ALL_Hallgrímsson,season,ALL,Hallgrímsson,,,,397,123,31.0,35.7,-4.74,-9.38,-0.11,-2.37,51.4,30.2,12.6,5.5
-season_ALL_Hernández,season,ALL,Hernández,,,,469,162,34.5,34.2,0.31,-3.9,4.52,0.15,47.5,33.7,11.9,6.6
-season_ALL_Novaković,season,ALL,Novaković,,,,89,35,39.3,37.3,2.06,-7.84,11.96,1.03,43.8,38.2,13.5,4.5
-season_ASOBAL_ALL,season,ASOBAL,ALL,,,,539,185,34.3,36.8,-2.52,-6.52,1.49,-1.26,47.5,34.5,12.2,5.6
-season_ASOBAL_Hallgrímsson,season,ASOBAL,Hallgrímsson,,,,300,94,31.3,37.0,-5.64,-11.01,-0.27,-2.82,49.7,33.3,12.0,4.7
-season_ASOBAL_Hernández,season,ASOBAL,Hernández,,,,151,56,37.1,36.2,0.87,-6.66,8.4,0.43,45.0,34.4,11.9,8.6
-season_ASOBAL_Novaković,season,ASOBAL,Novaković,,,,88,35,39.8,37.5,2.31,-7.66,12.28,1.15,44.3,38.6,13.6,3.4
-season_CL_ALL,season,CL,ALL,,,,416,135,32.5,32.9,-0.48,-4.91,3.95,-0.24,50.5,30.3,12.5,6.5
-season_CL_Hallgrímsson,season,CL,Hallgrímsson,,,,97,29,29.9,31.9,-1.97,-11.11,7.16,-0.99,56.7,20.6,14.4,8.2
-season_CL_Hernández,season,CL,Hernández,,,,318,106,33.3,33.3,0.04,-5.04,5.12,0.02,48.7,33.3,11.9,5.7
-season_CL_Novaković,season,CL,Novaković,,,,1,0,0.0,20.1,-20.05,-98.53,58.42,-10.03,0.0,0.0,0.0,100.0
-match_202711020101049_Hallgrímsson,match,CL,Hallgrímsson,202711020101049,2026-10-22,Montpellier Handball,30,13,43.3,33.4,9.92,-6.73,26.57,4.96,60.0,26.7,10.0,3.3
-match_202711020101049_Hernández,match,CL,Hernández,202711020101049,2026-10-22,Montpellier Handball,22,5,22.7,33.5,-10.8,-30.14,8.54,-5.4,63.6,31.8,0.0,4.5
-match_202711020101050_Hernández,match,CL,Hernández,202711020101050,2026-09-17,Montpellier Handball,42,16,38.1,33.3,4.77,-9.14,18.68,2.38,33.3,38.1,11.9,14.3
-match_202711020101051_Hernández,match,CL,Hernández,202711020101051,2026-10-08,Dinamo Bucuresti,45,19,42.2,34.2,8.04,-5.53,21.61,4.02,42.2,42.2,6.7,8.9
-match_202711020101051_Novaković,match,CL,Novaković,202711020101051,2026-10-08,Dinamo Bucuresti,1,0,0.0,20.1,-20.05,-98.53,58.42,-10.03,0.0,0.0,0.0,100.0
-match_202711020101052_Hernández,match,CL,Hernández,202711020101052,2026-10-15,Dinamo Bucuresti,38,16,42.1,37.6,4.48,-10.66,19.62,2.24,31.6,57.9,5.3,5.3
-match_202711020101053_Hallgrímsson,match,CL,Hallgrímsson,202711020101053,2026-09-09,SAH - Aarhus,5,1,20.0,31.1,-11.09,-50.43,28.25,-5.54,40.0,20.0,40.0,0.0
-match_202711020101053_Hernández,match,CL,Hernández,202711020101053,2026-09-09,SAH - Aarhus,45,21,46.7,31.4,15.3,2.03,28.57,7.65,51.1,22.2,24.4,2.2
-match_202711020101054_Hallgrímsson,match,CL,Hallgrímsson,202711020101054,2026-10-29,SAH - Aarhus,9,1,11.1,32.2,-21.12,-51.18,8.94,-10.56,55.6,22.2,11.1,11.1
-match_202711020101054_Hernández,match,CL,Hernández,202711020101054,2026-10-29,SAH - Aarhus,28,9,32.1,34.6,-2.45,-19.77,14.87,-1.23,39.3,35.7,21.4,3.6
-match_202711020103027_Hallgrímsson,match,CL,Hallgrímsson,202711020103027,2026-11-19,Industria Kielce,2,0,0.0,25.2,-25.18,-84.95,34.59,-12.59,50.0,0.0,0.0,50.0
-match_202711020103027_Hernández,match,CL,Hernández,202711020103027,2026-11-19,Industria Kielce,30,8,26.7,28.7,-2.06,-18.1,13.97,-1.03,70.0,10.0,20.0,0.0
-match_202711020103030_Hallgrímsson,match,CL,Hallgrímsson,202711020103030,2026-11-26,GOG,26,9,34.6,30.8,3.85,-13.67,21.38,1.93,61.5,15.4,19.2,3.8
-match_202711020103030_Hernández,match,CL,Hernández,202711020103030,2026-11-26,GOG,12,1,8.3,32.9,-24.53,-50.51,1.45,-12.27,58.3,33.3,0.0,8.3
-match_202711020103033_Hallgrímsson,match,CL,Hallgrímsson,202711020103033,2026-12-03,Sporting Clube de Portugal,6,1,16.7,29.2,-12.52,-48.24,23.19,-6.26,50.0,16.7,0.0,33.3
-match_202711020103033_Hernández,match,CL,Hernández,202711020103033,2026-12-03,Sporting Clube de Portugal,35,8,22.9,34.1,-11.26,-26.69,4.16,-5.63,57.1,34.3,5.7,2.9
-match_202711020103035_Hallgrímsson,match,CL,Hallgrímsson,202711020103035,2026-12-09,SC Magdeburg,19,4,21.1,32.5,-11.48,-32.25,9.3,-5.74,52.6,21.1,15.8,10.5
-match_202711020103035_Hernández,match,CL,Hernández,202711020103035,2026-12-09,SC Magdeburg,21,3,14.3,31.0,-16.73,-36.28,2.81,-8.37,66.7,14.3,14.3,4.8
-match_35405604_Hallgrímsson,match,ASOBAL,Hallgrímsson,35405604,2026-09-11,Dicorpebal Logroño La Rioja,19,5,26.3,36.5,-10.14,-31.4,11.12,-5.07,52.6,26.3,15.8,5.3
-match_35405604_Hernández,match,ASOBAL,Hernández,35405604,2026-09-11,Dicorpebal Logroño La Rioja,23,7,30.4,33.6,-3.16,-22.14,15.83,-1.58,65.2,26.1,4.3,4.3
-match_35405617_Hallgrímsson,match,ASOBAL,Hallgrímsson,35405617,2026-09-20,Cajasol Ángel Ximénez P. Genil,41,14,34.1,38.1,-3.94,-18.54,10.65,-1.97,43.9,43.9,7.3,4.9
-match_35405620_Hernández,match,ASOBAL,Hernández,35405620,2026-11-10,BM Caserío Ciudad Real,16,8,50.0,33.7,16.26,-6.33,38.85,8.13,31.2,25.0,12.5,31.2
-match_35405620_Novaković,match,ASOBAL,Novaković,35405620,2026-11-10,BM Caserío Ciudad Real,22,12,54.5,38.3,16.28,-3.75,36.31,8.14,45.5,36.4,18.2,0.0
-match_35405632_Hernández,match,ASOBAL,Hernández,35405632,2026-10-03,HORNEO BM. Alicante,28,9,32.1,37.8,-5.65,-23.29,11.98,-2.83,46.4,39.3,7.1,7.1
-match_35405632_Novaković,match,ASOBAL,Novaković,35405632,2026-10-03,HORNEO BM. Alicante,15,3,20.0,39.0,-19.05,-43.5,5.41,-9.52,40.0,53.3,6.7,0.0
-match_35405636_Hallgrímsson,match,ASOBAL,Hallgrímsson,35405636,2026-10-11,Tubos Aranda Villa de Aranda,52,19,36.5,35.9,0.62,-12.21,13.45,0.31,55.8,28.8,9.6,5.8
-match_35405648_Hallgrímsson,match,ASOBAL,Hallgrímsson,35405648,2026-10-18,Frigoríficos del Morrazo,41,13,31.7,38.1,-6.36,-21.01,8.29,-3.18,46.3,36.6,12.2,4.9
-match_35405652_Hallgrímsson,match,ASOBAL,Hallgrímsson,35405652,2026-10-23,REBI Balonmano Cuenca,28,6,21.4,37.7,-16.29,-33.99,1.41,-8.14,42.9,28.6,21.4,7.1
-match_35405652_Novaković,match,ASOBAL,Novaković,35405652,2026-10-23,REBI Balonmano Cuenca,10,5,50.0,34.0,16.04,-13.05,45.14,8.02,60.0,20.0,10.0,10.0
-match_35405660_Hallgrímsson,match,ASOBAL,Hallgrímsson,35405660,2026-11-01,Fraikin BM. Granollers,19,5,26.3,36.0,-9.67,-30.8,11.47,-4.83,57.9,31.6,10.5,0.0
-match_35405660_Hernández,match,ASOBAL,Hernández,35405660,2026-11-01,Fraikin BM. Granollers,18,7,38.9,33.4,5.48,-15.91,26.87,2.74,50.0,16.7,11.1,22.2
-match_35405668_Hallgrímsson,match,ASOBAL,Hallgrímsson,35405668,2026-11-13,Cajasol Sevilla Bm. Proin,33,11,33.3,34.3,-0.99,-17.0,15.02,-0.5,60.6,21.2,12.1,6.1
-match_35405668_Novaković,match,ASOBAL,Novaković,35405668,2026-11-13,Cajasol Sevilla Bm. Proin,10,4,40.0,34.8,5.16,-24.01,34.34,2.58,60.0,20.0,10.0,10.0
-match_35405678_Hallgrímsson,match,ASOBAL,Hallgrímsson,35405678,2026-11-21,IRUDEK Bidasoa Irun,40,15,37.5,38.0,-0.51,-15.31,14.28,-0.26,40.0,40.0,15.0,2.5
-match_35405684_Hernández,match,ASOBAL,Hernández,35405684,2026-11-28,Viveros Herol BM. Nava,40,13,32.5,38.0,-5.5,-20.34,9.33,-2.75,37.5,45.0,15.0,2.5
-match_35405684_Novaković,match,ASOBAL,Novaković,35405684,2026-11-28,Viveros Herol BM. Nava,11,5,45.5,38.9,6.5,-21.88,34.89,3.25,36.4,54.5,9.1,0.0
-match_35405692_Hallgrímsson,match,ASOBAL,Hallgrímsson,35405692,2026-12-05,Recoletas Salud At. Valladolid,12,1,8.3,38.2,-29.84,-56.81,-2.87,-14.92,58.3,41.7,0.0,0.0
-match_35405692_Hernández,match,ASOBAL,Hernández,35405692,2026-12-05,Recoletas Salud At. Valladolid,26,12,46.2,37.6,8.6,-9.77,26.96,4.3,42.3,38.5,19.2,0.0
-match_35405707_Hallgrímsson,match,ASOBAL,Hallgrímsson,35405707,2026-12-12,Fertiberia Puerto Sagunto,15,5,33.3,37.2,-3.9,-27.92,20.12,-1.95,46.7,33.3,13.3,6.7
-match_35405707_Novaković,match,ASOBAL,Novaković,35405707,2026-12-12,Fertiberia Puerto Sagunto,20,6,30.0,37.6,-7.64,-28.49,13.21,-3.82,35.0,40.0,20.0,5.0
+key,level,comp,dband,gk,match_id,date,opponent,shots,saves,sv_pct,exp_pct,sax100,lo95,hi95,goals_pm,mix_6m,mix_9m,mix_wing,mix_7m
+season_ALL_ALL_ALL,season,ALL,ALL,ALL,,,,955,320,33.5,35.1,-1.63,-4.6,1.34,-0.81,48.8,32.7,12.4,6.0
+season_ALL_ALL_Hallgrímsson,season,ALL,ALL,Hallgrímsson,,,,397,123,31.0,35.7,-4.74,-9.38,-0.11,-2.37,51.4,30.2,12.6,5.5
+season_ALL_ALL_Hernández,season,ALL,ALL,Hernández,,,,469,162,34.5,34.2,0.31,-3.9,4.52,0.15,47.5,33.7,11.9,6.6
+season_ALL_ALL_Novaković,season,ALL,ALL,Novaković,,,,89,35,39.3,37.3,2.06,-7.84,11.96,1.03,43.8,38.2,13.5,4.5
+season_ALL_hard_ALL,season,ALL,hard,ALL,,,,328,84,25.6,25.6,-0.0,-4.72,4.71,-0.0,70.7,0.0,11.6,17.4
+season_ALL_hard_Hallgrímsson,season,ALL,hard,Hallgrímsson,,,,113,25,22.1,25.9,-3.81,-11.88,4.26,-1.9,76.1,0.0,4.4,19.5
+season_ALL_hard_Hernández,season,ALL,hard,Hernández,,,,192,50,26.0,25.3,0.72,-5.43,6.86,0.36,66.1,0.0,17.2,16.1
+season_ALL_hard_Novaković,season,ALL,hard,Novaković,,,,23,9,39.1,26.4,12.7,-5.31,30.71,6.35,82.6,0.0,0.0,17.4
+season_ALL_medium_ALL,season,ALL,medium,ALL,,,,330,110,33.3,34.0,-0.65,-5.74,4.45,-0.32,70.9,13.3,15.5,0.0
+season_ALL_medium_Hallgrímsson,season,ALL,medium,Hallgrímsson,,,,169,58,34.3,34.0,0.29,-6.84,7.41,0.14,69.8,12.4,17.2,0.0
+season_ALL_medium_Hernández,season,ALL,medium,Hernández,,,,126,39,31.0,33.3,-2.33,-10.54,5.88,-1.17,76.2,11.1,12.7,0.0
+season_ALL_medium_Novaković,season,ALL,medium,Novaković,,,,35,13,37.1,36.2,0.92,-14.97,16.81,0.46,57.1,25.7,17.1,0.0
+season_ALL_easy_ALL,season,ALL,easy,ALL,,,,297,126,42.4,46.9,-4.52,-10.19,1.15,-2.26,0.0,90.2,9.8,0.0
+season_ALL_easy_Hallgrímsson,season,ALL,easy,Hallgrímsson,,,,115,40,34.8,47.8,-13.06,-22.18,-3.94,-6.53,0.0,86.1,13.9,0.0
+season_ALL_easy_Hernández,season,ALL,easy,Hernández,,,,151,73,48.3,46.4,1.99,-5.96,9.94,0.99,0.0,95.4,4.6,0.0
+season_ALL_easy_Novaković,season,ALL,easy,Novaković,,,,31,13,41.9,46.5,-4.55,-22.08,12.98,-2.28,0.0,80.6,19.4,0.0
+season_ASOBAL_ALL_ALL,season,ASOBAL,ALL,ALL,,,,539,185,34.3,36.8,-2.52,-6.52,1.49,-1.26,47.5,34.5,12.2,5.6
+season_ASOBAL_ALL_Hallgrímsson,season,ASOBAL,ALL,Hallgrímsson,,,,300,94,31.3,37.0,-5.64,-11.01,-0.27,-2.82,49.7,33.3,12.0,4.7
+season_ASOBAL_ALL_Hernández,season,ASOBAL,ALL,Hernández,,,,151,56,37.1,36.2,0.87,-6.66,8.4,0.43,45.0,34.4,11.9,8.6
+season_ASOBAL_ALL_Novaković,season,ASOBAL,ALL,Novaković,,,,88,35,39.8,37.5,2.31,-7.66,12.28,1.15,44.3,38.6,13.6,3.4
+season_ASOBAL_hard_ALL,season,ASOBAL,hard,ALL,,,,155,38,24.5,26.5,-2.0,-8.95,4.94,-1.0,80.6,0.0,0.0,19.4
+season_ASOBAL_hard_Hallgrímsson,season,ASOBAL,hard,Hallgrímsson,,,,82,16,19.5,26.7,-7.14,-16.71,2.43,-3.57,82.9,0.0,0.0,17.1
+season_ASOBAL_hard_Hernández,season,ASOBAL,hard,Hernández,,,,51,13,25.5,26.2,-0.72,-12.79,11.34,-0.36,74.5,0.0,0.0,25.5
+season_ASOBAL_hard_Novaković,season,ASOBAL,hard,Novaković,,,,22,9,40.9,26.7,14.19,-4.3,32.67,7.09,86.4,0.0,0.0,13.6
+season_ASOBAL_medium_ALL,season,ASOBAL,medium,ALL,,,,213,81,38.0,35.5,2.49,-3.93,8.9,1.24,61.5,20.7,17.4,0.0
+season_ASOBAL_medium_Hallgrímsson,season,ASOBAL,medium,Hallgrímsson,,,,123,48,39.0,35.2,3.85,-4.57,12.28,1.93,65.9,17.1,16.3,0.0
+season_ASOBAL_medium_Hernández,season,ASOBAL,medium,Hernández,,,,55,20,36.4,35.9,0.42,-12.23,13.07,0.21,54.5,25.5,20.0,0.0
+season_ASOBAL_medium_Novaković,season,ASOBAL,medium,Novaković,,,,35,13,37.1,36.2,0.92,-14.97,16.81,0.46,57.1,25.7,17.1,0.0
+season_ASOBAL_easy_ALL,season,ASOBAL,easy,ALL,,,,171,66,38.6,47.8,-9.22,-16.7,-1.74,-4.61,0.0,83.0,17.0,0.0
+season_ASOBAL_easy_Hallgrímsson,season,ASOBAL,easy,Hallgrímsson,,,,95,30,31.6,48.2,-16.64,-26.68,-6.6,-8.32,0.0,83.2,16.8,0.0
+season_ASOBAL_easy_Hernández,season,ASOBAL,easy,Hernández,,,,45,23,51.1,47.9,3.22,-11.36,17.81,1.61,0.0,84.4,15.6,0.0
+season_ASOBAL_easy_Novaković,season,ASOBAL,easy,Novaković,,,,31,13,41.9,46.5,-4.55,-22.08,12.98,-2.28,0.0,80.6,19.4,0.0
+season_CL_ALL_ALL,season,CL,ALL,ALL,,,,416,135,32.5,32.9,-0.48,-4.91,3.95,-0.24,50.5,30.3,12.5,6.5
+season_CL_ALL_Hallgrímsson,season,CL,ALL,Hallgrímsson,,,,97,29,29.9,31.9,-1.97,-11.11,7.16,-0.99,56.7,20.6,14.4,8.2
+season_CL_ALL_Hernández,season,CL,ALL,Hernández,,,,318,106,33.3,33.3,0.04,-5.04,5.12,0.02,48.7,33.3,11.9,5.7
+season_CL_ALL_Novaković,season,CL,ALL,Novaković,,,,1,0,0.0,20.1,-20.05,-98.53,58.42,-10.03,0.0,0.0,0.0,100.0
+season_CL_hard_ALL,season,CL,hard,ALL,,,,173,46,26.6,24.8,1.79,-4.63,8.21,0.89,61.8,0.0,22.0,15.6
+season_CL_hard_Hallgrímsson,season,CL,hard,Hallgrímsson,,,,31,9,29.0,24.0,5.01,-10.0,20.02,2.5,58.1,0.0,16.1,25.8
+season_CL_hard_Hernández,season,CL,hard,Hernández,,,,141,37,26.2,25.0,1.24,-5.9,8.37,0.62,63.1,0.0,23.4,12.8
+season_CL_hard_Novaković,season,CL,hard,Novaković,,,,1,0,0.0,20.1,-20.05,-98.53,58.42,-10.03,0.0,0.0,0.0,100.0
+season_CL_medium_ALL,season,CL,medium,ALL,,,,117,29,24.8,31.1,-6.35,-14.74,2.04,-3.17,88.0,0.0,12.0,0.0
+season_CL_medium_Hallgrímsson,season,CL,medium,Hallgrímsson,,,,46,10,21.7,31.0,-9.26,-22.62,4.11,-4.63,80.4,0.0,19.6,0.0
+season_CL_medium_Hernández,season,CL,medium,Hernández,,,,71,19,26.8,31.2,-4.47,-15.24,6.31,-2.23,93.0,0.0,7.0,0.0
+season_CL_easy_ALL,season,CL,easy,ALL,,,,126,60,47.6,45.8,1.86,-6.83,10.56,0.93,0.0,100.0,0.0,0.0
+season_CL_easy_Hallgrímsson,season,CL,easy,Hallgrímsson,,,,20,10,50.0,46.0,3.96,-17.87,25.79,1.98,0.0,100.0,0.0,0.0
+season_CL_easy_Hernández,season,CL,easy,Hernández,,,,106,50,47.2,45.7,1.47,-8.01,10.94,0.73,0.0,100.0,0.0,0.0
+match_202711020101049_Hallgrímsson,match,CL,ALL,Hallgrímsson,202711020101049,2026-10-22,Montpellier Handball,30,13,43.3,33.4,9.92,-6.73,26.57,4.96,60.0,26.7,10.0,3.3
+match_202711020101049_Hernández,match,CL,ALL,Hernández,202711020101049,2026-10-22,Montpellier Handball,22,5,22.7,33.5,-10.8,-30.14,8.54,-5.4,63.6,31.8,0.0,4.5
+match_202711020101050_Hernández,match,CL,ALL,Hernández,202711020101050,2026-09-17,Montpellier Handball,42,16,38.1,33.3,4.77,-9.14,18.68,2.38,33.3,38.1,11.9,14.3
+match_202711020101051_Hernández,match,CL,ALL,Hernández,202711020101051,2026-10-08,Dinamo Bucuresti,45,19,42.2,34.2,8.04,-5.53,21.61,4.02,42.2,42.2,6.7,8.9
+match_202711020101051_Novaković,match,CL,ALL,Novaković,202711020101051,2026-10-08,Dinamo Bucuresti,1,0,0.0,20.1,-20.05,-98.53,58.42,-10.03,0.0,0.0,0.0,100.0
+match_202711020101052_Hernández,match,CL,ALL,Hernández,202711020101052,2026-10-15,Dinamo Bucuresti,38,16,42.1,37.6,4.48,-10.66,19.62,2.24,31.6,57.9,5.3,5.3
+match_202711020101053_Hallgrímsson,match,CL,ALL,Hallgrímsson,202711020101053,2026-09-09,SAH - Aarhus,5,1,20.0,31.1,-11.09,-50.43,28.25,-5.54,40.0,20.0,40.0,0.0
+match_202711020101053_Hernández,match,CL,ALL,Hernández,202711020101053,2026-09-09,SAH - Aarhus,45,21,46.7,31.4,15.3,2.03,28.57,7.65,51.1,22.2,24.4,2.2
+match_202711020101054_Hallgrímsson,match,CL,ALL,Hallgrímsson,202711020101054,2026-10-29,SAH - Aarhus,9,1,11.1,32.2,-21.12,-51.18,8.94,-10.56,55.6,22.2,11.1,11.1
+match_202711020101054_Hernández,match,CL,ALL,Hernández,202711020101054,2026-10-29,SAH - Aarhus,28,9,32.1,34.6,-2.45,-19.77,14.87,-1.23,39.3,35.7,21.4,3.6
+match_202711020103027_Hallgrímsson,match,CL,ALL,Hallgrímsson,202711020103027,2026-11-19,Industria Kielce,2,0,0.0,25.2,-25.18,-84.95,34.59,-12.59,50.0,0.0,0.0,50.0
+match_202711020103027_Hernández,match,CL,ALL,Hernández,202711020103027,2026-11-19,Industria Kielce,30,8,26.7,28.7,-2.06,-18.1,13.97,-1.03,70.0,10.0,20.0,0.0
+match_202711020103030_Hallgrímsson,match,CL,ALL,Hallgrímsson,202711020103030,2026-11-26,GOG,26,9,34.6,30.8,3.85,-13.67,21.38,1.93,61.5,15.4,19.2,3.8
+match_202711020103030_Hernández,match,CL,ALL,Hernández,202711020103030,2026-11-26,GOG,12,1,8.3,32.9,-24.53,-50.51,1.45,-12.27,58.3,33.3,0.0,8.3
+match_202711020103033_Hallgrímsson,match,CL,ALL,Hallgrímsson,202711020103033,2026-12-03,Sporting Clube de Portugal,6,1,16.7,29.2,-12.52,-48.24,23.19,-6.26,50.0,16.7,0.0,33.3
+match_202711020103033_Hernández,match,CL,ALL,Hernández,202711020103033,2026-12-03,Sporting Clube de Portugal,35,8,22.9,34.1,-11.26,-26.69,4.16,-5.63,57.1,34.3,5.7,2.9
+match_202711020103035_Hallgrímsson,match,CL,ALL,Hallgrímsson,202711020103035,2026-12-09,SC Magdeburg,19,4,21.1,32.5,-11.48,-32.25,9.3,-5.74,52.6,21.1,15.8,10.5
+match_202711020103035_Hernández,match,CL,ALL,Hernández,202711020103035,2026-12-09,SC Magdeburg,21,3,14.3,31.0,-16.73,-36.28,2.81,-8.37,66.7,14.3,14.3,4.8
+match_35405604_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405604,2026-09-11,Dicorpebal Logroño La Rioja,19,5,26.3,36.5,-10.14,-31.4,11.12,-5.07,52.6,26.3,15.8,5.3
+match_35405604_Hernández,match,ASOBAL,ALL,Hernández,35405604,2026-09-11,Dicorpebal Logroño La Rioja,23,7,30.4,33.6,-3.16,-22.14,15.83,-1.58,65.2,26.1,4.3,4.3
+match_35405617_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405617,2026-09-20,Cajasol Ángel Ximénez P. Genil,41,14,34.1,38.1,-3.94,-18.54,10.65,-1.97,43.9,43.9,7.3,4.9
+match_35405620_Hernández,match,ASOBAL,ALL,Hernández,35405620,2026-11-10,BM Caserío Ciudad Real,16,8,50.0,33.7,16.26,-6.33,38.85,8.13,31.2,25.0,12.5,31.2
+match_35405620_Novaković,match,ASOBAL,ALL,Novaković,35405620,2026-11-10,BM Caserío Ciudad Real,22,12,54.5,38.3,16.28,-3.75,36.31,8.14,45.5,36.4,18.2,0.0
+match_35405632_Hernández,match,ASOBAL,ALL,Hernández,35405632,2026-10-03,HORNEO BM. Alicante,28,9,32.1,37.8,-5.65,-23.29,11.98,-2.83,46.4,39.3,7.1,7.1
+match_35405632_Novaković,match,ASOBAL,ALL,Novaković,35405632,2026-10-03,HORNEO BM. Alicante,15,3,20.0,39.0,-19.05,-43.5,5.41,-9.52,40.0,53.3,6.7,0.0
+match_35405636_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405636,2026-10-11,Tubos Aranda Villa de Aranda,52,19,36.5,35.9,0.62,-12.21,13.45,0.31,55.8,28.8,9.6,5.8
+match_35405648_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405648,2026-10-18,Frigoríficos del Morrazo,41,13,31.7,38.1,-6.36,-21.01,8.29,-3.18,46.3,36.6,12.2,4.9
+match_35405652_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405652,2026-10-23,REBI Balonmano Cuenca,28,6,21.4,37.7,-16.29,-33.99,1.41,-8.14,42.9,28.6,21.4,7.1
+match_35405652_Novaković,match,ASOBAL,ALL,Novaković,35405652,2026-10-23,REBI Balonmano Cuenca,10,5,50.0,34.0,16.04,-13.05,45.14,8.02,60.0,20.0,10.0,10.0
+match_35405660_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405660,2026-11-01,Fraikin BM. Granollers,19,5,26.3,36.0,-9.67,-30.8,11.47,-4.83,57.9,31.6,10.5,0.0
+match_35405660_Hernández,match,ASOBAL,ALL,Hernández,35405660,2026-11-01,Fraikin BM. Granollers,18,7,38.9,33.4,5.48,-15.91,26.87,2.74,50.0,16.7,11.1,22.2
+match_35405668_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405668,2026-11-13,Cajasol Sevilla Bm. Proin,33,11,33.3,34.3,-0.99,-17.0,15.02,-0.5,60.6,21.2,12.1,6.1
+match_35405668_Novaković,match,ASOBAL,ALL,Novaković,35405668,2026-11-13,Cajasol Sevilla Bm. Proin,10,4,40.0,34.8,5.16,-24.01,34.34,2.58,60.0,20.0,10.0,10.0
+match_35405678_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405678,2026-11-21,IRUDEK Bidasoa Irun,40,15,37.5,38.0,-0.51,-15.31,14.28,-0.26,40.0,40.0,15.0,2.5
+match_35405684_Hernández,match,ASOBAL,ALL,Hernández,35405684,2026-11-28,Viveros Herol BM. Nava,40,13,32.5,38.0,-5.5,-20.34,9.33,-2.75,37.5,45.0,15.0,2.5
+match_35405684_Novaković,match,ASOBAL,ALL,Novaković,35405684,2026-11-28,Viveros Herol BM. Nava,11,5,45.5,38.9,6.5,-21.88,34.89,3.25,36.4,54.5,9.1,0.0
+match_35405692_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405692,2026-12-05,Recoletas Salud At. Valladolid,12,1,8.3,38.2,-29.84,-56.81,-2.87,-14.92,58.3,41.7,0.0,0.0
+match_35405692_Hernández,match,ASOBAL,ALL,Hernández,35405692,2026-12-05,Recoletas Salud At. Valladolid,26,12,46.2,37.6,8.6,-9.77,26.96,4.3,42.3,38.5,19.2,0.0
+match_35405707_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405707,2026-12-12,Fertiberia Puerto Sagunto,15,5,33.3,37.2,-3.9,-27.92,20.12,-1.95,46.7,33.3,13.3,6.7
+match_35405707_Novaković,match,ASOBAL,ALL,Novaković,35405707,2026-12-12,Fertiberia Puerto Sagunto,20,6,30.0,37.6,-7.64,-28.49,13.21,-3.82,35.0,40.0,20.0,5.0

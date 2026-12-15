@@ -52,7 +52,7 @@ def main():
 
     mt = analyze.match_table(S, M)
     se = analyze.season_table(SF)
-    co = analyze.condition_table(SF)
+    # condition table: built below, once shot difficulty is known
     mo, meta = analyze.model_table(SF)
     pr = analyze.prior_table(SF, MF)
     # expected saves from the shots of every season in the common pool (this season's as built now)
@@ -66,6 +66,13 @@ def main():
     ref = pd.concat(pool, ignore_index=True)
     print("expected saves: pool of", ", ".join(sorted({C.SEASON, *[s for s in C.EXPECTED_POOL if C.processed_dir(s).joinpath('shots_against_barca.csv').exists()]})))
     S["p_exp"] = analyze.expected_save(S, ref)
+    # shot difficulty: thirds of the baseline pool's shots on target by expected save probability (same cut points every season)
+    ref_ot = analyze.on_target(ref)
+    ref_ot = ref_ot[~ref_ot.live.astype(bool)]
+    cuts = analyze.difficulty_cuts(analyze.expected_save(ref_ot, ref).dropna())
+    S["shot_diff"] = analyze.shot_difficulty(S.p_exp, cuts)
+    print("shot difficulty cut points (expected save %):", [round(100 * c, 1) for c in cuts])
+    co = analyze.condition_table(S[~S.live].copy())   # after shot_diff, which is one of its conditions
     tt = analyze.time_table(S)
     et = analyze.elapsed_table(S)
     mo["n_shots"], mo["n_matches"] = meta["n_shots"], meta["n_matches"]
@@ -76,7 +83,7 @@ def main():
 
     # compact shot file for the dashboard's timeline
     cols = ["match_id", "comp", "date", "opponent", "venue", "minute", "bar_score", "opp_before", "numbers",
-            "shooter", "shooter_pos", "zone", "zone_group", "result", "on_target", "saved", "gk", "gk_src", "live"]
+            "shooter", "shooter_pos", "zone", "zone_group", "shot_diff", "result", "on_target", "saved", "gk", "gk_src", "live"]
     sh = S[cols].copy()
     sh["on_target"] = sh.on_target.astype(int)
     sh["live"] = sh.live.astype(int)

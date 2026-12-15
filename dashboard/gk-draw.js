@@ -638,7 +638,7 @@ dash.draw('cond-gk-select', (sel) => {
 
 dash.draw('cond-f-select', (sel) => {
   const L = gkL();
-  const keys = ['zone', 'zone_group', 'shooter_pos', 'time_band', 'diff_band', 'numbers', 'stint_band', 'shot_in_stint_band', 'prev_band', 'gap_band', 'venue', 'comp'];
+  const keys = ['zone', 'zone_group', 'shot_diff', 'shooter_pos', 'time_band', 'diff_band', 'numbers', 'stint_band', 'shot_in_stint_band', 'prev_band', 'gap_band', 'venue', 'comp'];
   sel.replaceChildren(...keys.map((k) => new Option(L.factors[k], k)));
   sel.value = gkUI.factor;
   sel.onchange = () => { gkUI.factor = sel.value; dash.draw('cond'); };
@@ -759,7 +759,12 @@ dash.draw('kpi-cards', (el) => {
 });
 
 // ---------------------------------------------------------------- shot difficulty and the difficulty-adjusted rating
-gkUI.dcomp = 'ALL';
+gkUI.dcomp = 'ALL'; gkUI.dband = 'ALL';
+document.querySelectorAll('[data-dband]').forEach((b) => b.addEventListener('click', () => {
+  gkUI.dband = b.dataset.dband;
+  document.querySelectorAll('[data-dband]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.dband === gkUI.dband)));
+  dash.draw('diff-table');
+}));
 document.querySelectorAll('[data-dcomp]').forEach((b) => b.addEventListener('click', () => {
   gkUI.dcomp = b.dataset.dcomp;
   document.querySelectorAll('[data-dcomp]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.dcomp === gkUI.dcomp)));
@@ -778,7 +783,7 @@ dash.draw('diff-table', (tb) => {
   const d = dash.data('difficulty');
   if (d.status !== 'ok') { tb.replaceChildren(); return; }
   const T = gkDT(), order = gkList();
-  const rows = d.data.filter((r) => r.level === 'season' && r.comp === gkUI.dcomp)
+  const rows = d.data.filter((r) => r.level === 'season' && r.comp === gkUI.dcomp && (r.dband || 'ALL') === gkUI.dband)
     .sort((a, b) => (a.gk === 'ALL') - (b.gk === 'ALL') || order.indexOf(a.gk) - order.indexOf(b.gk));
   if (!rows.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 10; td.textContent = T.none; tr.append(td); tb.replaceChildren(tr); return; }
   const sg = (v) => `${+v >= 0 ? '+' : ''}${(+v).toFixed(1)}`;

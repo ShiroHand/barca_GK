@@ -14,11 +14,12 @@ GKS = ["Hernández", "Hallgrímsson", "Novaković"]
 SHOTS_PER_MATCH = 50
 SWC_PTS = 100 / SHOTS_PER_MATCH
 
-FACTORS = ["zone", "zone_group", "shooter_pos", "time_band", "diff_band", "numbers", "stint_band",
+FACTORS = ["zone", "zone_group", "shot_diff", "shooter_pos", "time_band", "diff_band", "numbers", "stint_band",
            "shot_in_stint_band", "prev_band", "gap_band", "venue", "comp"]
 LEVEL_ORDER = {
     "zone": ["6m_L", "6m_C", "6m_R", "9m_L", "9m_C", "9m_R", "wing_L", "wing_R", "7m", "own_half"],
     "zone_group": ["6m", "9m", "wing", "7m", "own", "unknown"],
+    "shot_diff": ["hard", "medium", "easy"],
     "shooter_pos": ["LW", "LB", "CB", "RB", "RW", "PV", "GK"],
     "time_band": ["0-10", "10-20", "20-30", "30-40", "40-50", "50-60"],
     "diff_band": ["trailing", "0_to_2", "3_to_5", "6_plus"],
@@ -339,11 +340,23 @@ def difficulty_table(S):
                     **{f"mix_{z}": round(100 * mix.get(z, 0), 1) for z in ["6m", "9m", "wing", "7m"]})
     rows = []
     for comp in ["ALL", "ASOBAL", "CL"]:
-        C_ = OT if comp == "ALL" else OT[OT.comp == comp]
-        for gk, g in [("ALL", C_)] + list(C_.groupby("gk")):
-            if len(g):
-                rows.append(row(g, key=f"season_{comp}_{gk}", level="season", comp=comp, gk=gk, match_id="", date="", opponent=""))
+        for dband in ["ALL", "hard", "medium", "easy"]:
+            C_ = OT if comp == "ALL" else OT[OT.comp == comp]
+            C_ = C_ if dband == "ALL" else C_[C_.shot_diff == dband]
+            for gk, g in [("ALL", C_)] + list(C_.groupby("gk")):
+                if len(g):
+                    rows.append(row(g, key=f"season_{comp}_{dband}_{gk}", level="season", comp=comp, dband=dband, gk=gk, match_id="", date="", opponent=""))
     for (mid, gk), g in OT.groupby(["match_id", "gk"]):
-        rows.append(row(g, key=f"match_{mid}_{gk}", level="match", comp=g.comp.iloc[0], gk=gk, match_id=mid,
+        rows.append(row(g, key=f"match_{mid}_{gk}", level="match", comp=g.comp.iloc[0], dband="ALL", gk=gk, match_id=mid,
                         date=g.date.iloc[0], opponent=g.opponent.iloc[0]))
     return pd.DataFrame(rows)
+
+
+def difficulty_cuts(p_exp):
+    """Cut points that split shots on target in thirds by expected save probability (hard / medium / easy)."""
+    return tuple(float(x) for x in np.quantile(pd.Series(p_exp).dropna(), [1 / 3, 2 / 3]))
+
+
+def shot_difficulty(p_exp, cuts):
+    """hard (expected save probability up to the lower cut), easy (above the upper cut), else medium."""
+    return pd.Series(np.select([p_exp <= cuts[0], p_exp > cuts[1]], ["hard", "easy"], "medium"), index=p_exp.index).where(p_exp.notna())
