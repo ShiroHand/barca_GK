@@ -1,0 +1,48 @@
+comp,match_id,round,date,opponent,bar_home,final_bar,final_opp,attribution,live
+CL,202611020101060,GP,2025-10-15,HC Eurofarm Pelister,False,34,30,,False
+CL,202611020101067,GP,2025-09-25,HC Zagreb,False,32,25,,False
+CL,202611020101071,GP,2025-10-09,OTP Bank - PICK Szeged,True,31,28,,False
+CL,202611020101074,GP,2025-11-27,GOG,False,41,28,,False
+CL,202611020101078,GP,2025-12-03,Paris Saint-Germain,True,38,33,,False
+CL,202611020101081,GP,2025-10-23,Orlen Wisla Plock,False,34,24,,False
+CL,202611020101085,GP,2025-11-13,Orlen Wisla Plock,True,30,24,,False
+CL,202611020101090,GP,2025-11-19,Paris Saint-Germain,False,30,27,,False
+CL,202611020101094,GP,2025-09-11,GOG,True,37,32,,False
+CL,202611020101099,GP,2026-02-18,OTP Bank - PICK Szeged,False,35,27,,False
+CL,202611020101103,GP,2026-02-26,HC Zagreb,True,46,26,,False
+CL,202611020101107,GP,2026-03-05,SC Magdeburg,False,36,29,,False
+CL,202611020101112,GP,2026-03-11,HC Eurofarm Pelister,True,47,27,,False
+CL,202611020105003,KO,2026-04-30,HBC Nantes,False,32,30,,False
+CL,202611020105004,KO,2026-05-06,HBC Nantes,True,31,21,,False
+CL,202611020107001,KO,2026-06-13,Aalborg Håndbold,False,37,32,,False
+CL,202611020107004,KO,2026-06-14,Füchse Berlin,True,37,34,,False
+ASOBAL,35405369,J1,2025-09-13,HORNEO BM. Alicante,False,37,24,45 optimal assignment(s),False
+ASOBAL,35405377,J2,2025-09-20,Recoletas Salud At. Valladolid,True,34,25,1 optimal assignment(s),False
+ASOBAL,35405384,J3,2025-12-10,Tubos Aranda Villa de Aranda,False,34,28,1 optimal assignment(s),False
+ASOBAL,35405392,J4,2025-10-04,Frigoríficos del Morrazo,True,41,31,1 optimal assignment(s),False
+ASOBAL,35405399,J5,2025-10-12,Fraikin BM. Granollers,False,34,28,1 optimal assignment(s),False
+ASOBAL,35405407,J6,2025-10-17,IRUDEK Bidasoa Irun,True,33,31,1 optimal assignment(s),False
+ASOBAL,35405414,J7,2025-10-26,BM Caserío Ciudad Real,False,36,27,1 optimal assignment(s),False
+ASOBAL,35405422,J8,2025-11-08,Cajasol Ángel Ximénez P. Genil,True,40,29,1 optimal assignment(s),False
+ASOBAL,35405429,J9,2025-11-16,ABANCA Ademar León,False,38,28,1 optimal assignment(s),False
+ASOBAL,35405437,J10,2025-11-21,Viveros Herol BM. Nava,True,45,25,1 optimal assignment(s),False
+ASOBAL,35405444,J11,2025-11-30,Bada Huesca,False,40,29,1 optimal assignment(s),False
+ASOBAL,35405452,J12,2025-12-06,REBI Balonmano Cuenca,True,41,22,1 optimal assignment(s),False
+ASOBAL,35405460,J13,2025-12-13,SANICENTRO BM. Guadalajara,True,40,20,1 optimal assignment(s),False
+ASOBAL,35405469,J14,2025-12-16,Bathco BM. Torrelavega,False,35,27,1 optimal assignment(s),False
+ASOBAL,35405477,J15,2025-12-20,Dicorpebal Logroño La Rioja,True,42,30,1 optimal assignment(s),False
+ASOBAL,35405489,J16,2026-02-10,HORNEO BM. Alicante,True,50,32,1 optimal assignment(s),False
+ASOBAL,35405497,J17,2026-02-14,Recoletas Salud At. Valladolid,False,35,28,1 optimal assignment(s),False
+ASOBAL,35405504,J18,2026-02-20,Tubos Aranda Villa de Aranda,True,41,27,1 optimal assignment(s),False
+ASOBAL,35405512,J19,2026-03-01,Frigoríficos del Morrazo,False,35,22,1 optimal assignment(s),False
+ASOBAL,35405519,J20,2026-03-08,Fraikin BM. Granollers,True,41,31,1 optimal assignment(s),False
+ASOBAL,35405527,J21,2026-03-14,IRUDEK Bidasoa Irun,False,39,27,1 optimal assignment(s),False
+ASOBAL,35405534,J22,2026-03-28,BM Caserío Ciudad Real,True,43,26,10 optimal assignment(s),False
+ASOBAL,35405542,J23,2026-04-04,Cajasol Ángel Ximénez P. Genil,False,38,23,1 optimal assignment(s),False
+ASOBAL,35405549,J24,2026-04-10,ABANCA Ademar León,True,48,31,1 optimal assignment(s),False
+ASOBAL,35405557,J25,2026-04-17,Viveros Herol BM. Nava,False,40,24,1 optimal assignment(s),False
+ASOBAL,35405564,J26,2026-04-25,Bada Huesca,True,41,25,1 optimal assignment(s),False
+ASOBAL,35405572,J27,2026-04-15,REBI Balonmano Cuenca,False,51,23,1 optimal assignment(s),False
+ASOBAL,35405580,J28,2026-05-09,SANICENTRO BM. Guadalajara,False,38,24,1 optimal assignment(s),False
+ASOBAL,35405589,J29,2026-05-22,Bathco BM. Torrelavega,True,35,24,1 optimal assignment(s),False
+ASOBAL,35405597,J30,2026-05-31,Dicorpebal Logroño La Rioja,False,40,28,1 optimal assignment(s),False

@@ -27,7 +27,11 @@ def live_ids():
 
 
 def _get(url, **kw):
-    r = requests.get(url, headers=C.HEADERS, timeout=60, **kw)
+    """GET with the polite pause after every request (also after a failed one)."""
+    try:
+        r = requests.get(url, headers=C.HEADERS, timeout=60, **kw)
+    finally:
+        time.sleep(C.POLITE_DELAY)
     r.raise_for_status()
     return r
 
@@ -58,6 +62,7 @@ def fetch_ehf(force=False, log=print):
         r = requests.post(C.EHF_TICKER, data={"matchID": mid, "shortKeys": "false"},
                           headers={**C.HEADERS, "X-Requested-With": "XMLHttpRequest",
                                    "Referer": f"https://ticker.ehfcl.com/{mid}"}, timeout=60)
+        time.sleep(C.POLITE_DELAY)
         r.raise_for_status()
         d = r.json()
         acts = _ehf_actions(d)
@@ -76,7 +81,6 @@ def fetch_ehf(force=False, log=print):
         else:
             live.add(mid)
             log(f"EHF {mid}: in progress, saved as live")
-        time.sleep(0.5)
     _save_live(out, live)
     return new
 
@@ -92,7 +96,10 @@ def _asobal_vars(html):
 
 
 def asobal_match_ids(log=print):
-    """Match ids of every round, read from the official results pages; Barça's are picked later."""
+    """Match ids of every round, read from the official results pages; Barça's are picked later.
+    For a past season, the ids are a known range (the results pages show only the current season)."""
+    if C.ASOBAL_IDS is not None:
+        return {str(pid): None for pid in C.ASOBAL_IDS}
     ids = {}
     for j in range(1, C.ASOBAL_ROUNDS + 1):
         try:
@@ -101,7 +108,6 @@ def asobal_match_ids(log=print):
             continue
         for pid in sorted(set(re.findall(r"\b(354\d{5})\b", html))):
             ids[pid] = j
-        time.sleep(0.3)
     return ids
 
 
@@ -139,7 +145,6 @@ def fetch_asobal(force=False, log=print):
         else:
             live.add(pid)
             log(f"ASOBAL {pid} (J{v['jor']}): in progress, saved as live")
-        time.sleep(0.5)
     known_other.write_text(json.dumps(sorted(skip)))
     _save_live(out, live)
     return new

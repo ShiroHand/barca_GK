@@ -3,6 +3,7 @@
     python run_update.py            # fetch new matches (a match in progress too), then rebuild
     python run_update.py --no-fetch # rebuild from the cached files only
     python run_update.py --refetch  # download every match again
+    python run_update.py --season 2025-26  # a past season, into data/2025-26/ (dashboard data untouched)
 """
 import argparse
 import json
@@ -18,16 +19,27 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-fetch", action="store_true")
     ap.add_argument("--refetch", action="store_true")
+    ap.add_argument("--season", default=C.SEASON)
     a = ap.parse_args()
+    C.set_season(a.season)
 
     if not a.no_fetch:
         new = fetch.fetch_ehf(force=a.refetch) + fetch.fetch_asobal(force=a.refetch)
         print(f"new matches downloaded: {len(new)}")
 
     S, M = parse.build()
+    # A match whose official box score has no goalkeeper figures was not logged in full (EHF left out the saves
+    # and misses of one 2025-26 match); it cannot be checked or used for goalkeeping, so leave it out.
+    no_box = M[M.official.apply(lambda o: not isinstance(o, dict) or not o)]
+    for _, r in no_box.iterrows():
+        print(f"left out {r.comp} {r.match_id} {r.date} {r.opponent}: no goalkeeper figures in the official box score")
+    S, M = S[~S.match_id.isin(no_box.match_id)].copy(), M[~M.match_id.isin(no_box.match_id)].copy()
     # A match still in progress shows in the per-match views; season tables, conditions and the model
     # use finished matches only.
     SF, MF = S[~S.live].copy(), M[~M.live].copy()
+    # the season's goalkeepers, most shots faced first (the first is the model's reference)
+    analyze.GKS = list(analyze.on_target(SF).gk.value_counts().index)
+    print("goalkeepers:", analyze.GKS)
     C.PROCESSED.mkdir(parents=True, exist_ok=True)
     C.DASH_DATA.mkdir(parents=True, exist_ok=True)
 
@@ -62,6 +74,7 @@ def main():
     summary = dict(
         matches={c: int((MF.comp == c).sum()) for c in ["ASOBAL", "CL"]},
         last_match=str(MF.date.max()),
+        left_out=no_box[["match_id", "comp", "date", "opponent"]].astype(str).to_dict("records"),
         live_matches=M.loc[M.live, ["match_id", "comp", "date", "opponent"]].astype(str).to_dict("records"),
         on_target_shots=int(SF.on_target.sum()),
         model=meta,

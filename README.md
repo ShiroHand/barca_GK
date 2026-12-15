@@ -69,3 +69,9 @@ Update `EHF_SEASON` and the URLs in `config.py`, empty `data/raw/`, and run `pyt
 ## データの出どころ / Sources
 
 asobal.es（試合アクション・スタッツ）、ticker.ehfcl.com（play-by-play）、ehfcl.eurohandball.com（試合情報）。各サイトの利用規約に従って個人の研究目的で使用してください。 / Use within each site's terms, for research.
+
+## 過去のシーズン / Past seasons
+
+`python run_update.py --season 2025-26` で前のシーズンを取得・集計できます。結果は `data/2025-26/`（raw・processed・tables）に入り、今季のデータとダッシュボードには影響しません。ASOBAL の公式サイトには過去シーズンの結果一覧がないため、試合ページの番号の範囲（`config.PAST_SEASONS`）から取得します。公式サイトへの各リクエストのあとに1.5秒待ちます（`config.POLITE_DELAY`）。2025-26 の CL 9/18 Magdeburg 戦は、EHF の記録にGKの数字がなくセーブ・枠外が記録されていないため除いています。
+
+`python run_update.py --season 2025-26` downloads and analyses the previous season into `data/2025-26/` (raw, processed, tables), leaving the current season and the dashboard untouched. ASOBAL's site has no results pages for past seasons, so its matches are found from a known range of match-page ids (`config.PAST_SEASONS`). Every request to the official sites is followed by a 1.5-second pause (`config.POLITE_DELAY`). The 2025-26 CL match against Magdeburg on 18 September is left out: EHF's record has no goalkeeper figures, and saves and misses were not logged.

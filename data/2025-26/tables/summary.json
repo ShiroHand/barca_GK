@@ -1,0 +1,43 @@
+{
+  "matches": {
+    "ASOBAL": 30,
+    "CL": 17
+  },
+  "last_match": "2026-06-14",
+  "left_out": [
+    {
+      "match_id": "202611020101063",
+      "comp": "CL",
+      "date": "2025-09-18",
+      "opponent": "SC Magdeburg"
+    }
+  ],
+  "live_matches": [],
+  "on_target_shots": 2005,
+  "model": {
+    "n_shots": 1840,
+    "n_matches": 47
+  },
+  "validation_mismatches": [
+    {
+      "comp": "ASOBAL",
+      "match_id": "35405369",
+      "gk": "Hallgrímsson",
+      "official_saves": 9,
+      "official_faced": 17,
+      "pbp_saves": 9,
+      "pbp_faced": 19,
+      "ok": false
+    },
+    {
+      "comp": "ASOBAL",
+      "match_id": "35405534",
+      "gk": "Nielsen",
+      "official_saves": 12,
+      "official_faced": 21,
+      "pbp_saves": 12,
+      "pbp_faced": 22,
+      "ok": false
+    }
+  ]
+}

@@ -7,6 +7,7 @@ from scipy.optimize import minimize_scalar
 from scipy.special import betaln
 import statsmodels.formula.api as smf
 
+# Goalkeepers of the season, most shots faced first; run_update sets this from the data.
 GKS = ["Hernández", "Hallgrímsson", "Novaković"]
 # Practical scale: results are also expressed per match of SHOTS_PER_MATCH shots on target, and the smallest
 # worthwhile change (SWC) is one goal per match, i.e. 100 / SHOTS_PER_MATCH percentage points of save rate.
@@ -111,7 +112,7 @@ def condition_table(S):
     return pd.DataFrame(rows).sort_values(["gk", "factor", "order", "level"])
 
 
-MODEL_FORMULA = ("saved ~ C(gk, Treatment('Hernández')) + C(comp, Treatment('ASOBAL')) + C(zone, Treatment('9m_C'))"
+MODEL_FORMULA = ("saved ~ C(gk, Treatment('{ref_gk}')) + C(comp, Treatment('ASOBAL')) + C(zone, Treatment('9m_C'))"
                  " + C(time_band, Treatment('0-10')) + C(diff_band, Treatment('0_to_2')) + C(numbers, Treatment('even'))"
                  " + stint10 + prev_s + gap_long + C(venue, Treatment('away'))")
 
@@ -127,7 +128,13 @@ def model_table(S):
     M["stint10"] = M.min_in_stint / 10
     M["gap_long"] = (M.gap_prev_s > 180).astype(int)
     M["prev_s"] = M.prev_saved.fillna(0.5)  # first shot after entering: neutral
-    fit = smf.glm(MODEL_FORMULA, data=M, family=sm.families.Binomial()).fit(
+    # rows the formula cannot use are dropped here, so that the match clusters line up with the fitted rows
+    need = ["saved", "gk", "comp", "zone", "time_band", "diff_band", "numbers", "stint10", "prev_s", "gap_long", "venue"]
+    dropped = int(M[need].isna().any(axis=1).sum())
+    if dropped:
+        print(f"model: {dropped} shots left out for missing values")
+    M = M.dropna(subset=need)
+    fit = smf.glm(MODEL_FORMULA.format(ref_gk=GKS[0]), data=M, family=sm.families.Binomial()).fit(
         cov_type="cluster", cov_kwds={"groups": pd.factorize(M.match_id)[0]})
     ci = fit.conf_int()
     out = pd.DataFrame({"term_raw": fit.params.index, "OR": np.exp(fit.params.values),
