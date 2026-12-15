@@ -47,89 +47,336 @@ season_CL_easy_ALL,season,CL,easy,ALL,,,,225,103,45.8,46.0,-0.27,-6.78,6.24,-0.1
 season_CL_easy_Hallgrímsson,season,CL,easy,Hallgrímsson,,,,60,29,48.3,45.6,2.73,-9.87,15.33,1.36,0.0,100.0,0.0,0.0
 season_CL_easy_Nielsen,season,CL,easy,Nielsen,,,,162,74,45.7,46.1,-0.46,-8.13,7.21,-0.23,0.0,100.0,0.0,0.0
 season_CL_easy_Saric,season,CL,easy,Saric,,,,3,0,0.0,49.8,-49.8,-106.29,6.69,-24.9,0.0,100.0,0.0,0.0
-match_202611020101060_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101060,2025-10-15,HC Eurofarm Pelister,16,3,18.8,37.0,-18.21,-41.34,4.91,-9.11,37.5,50.0,6.2,6.2
-match_202611020101060_Nielsen,match,CL,ALL,Nielsen,202611020101060,2025-10-15,HC Eurofarm Pelister,21,4,19.0,33.9,-14.89,-34.71,4.93,-7.45,57.1,33.3,0.0,9.5
-match_202611020101067_Nielsen,match,CL,ALL,Nielsen,202611020101067,2025-09-25,HC Zagreb,40,15,37.5,35.5,2.01,-12.54,16.56,1.01,32.5,42.5,15.0,5.0
-match_202611020101071_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101071,2025-10-09,OTP Bank - PICK Szeged,16,3,18.8,31.2,-12.46,-34.77,9.84,-6.23,43.8,18.8,18.8,18.8
-match_202611020101071_Nielsen,match,CL,ALL,Nielsen,202611020101071,2025-10-09,OTP Bank - PICK Szeged,22,7,31.8,30.6,1.18,-17.74,20.11,0.59,72.7,18.2,4.5,4.5
-match_202611020101074_Nielsen,match,CL,ALL,Nielsen,202611020101074,2025-11-27,GOG,41,16,39.0,38.0,1.03,-13.41,15.48,0.52,26.8,51.2,14.6,7.3
-match_202611020101074_Saric,match,CL,ALL,Saric,202611020101074,2025-11-27,GOG,5,2,40.0,41.3,-1.27,-43.4,40.85,-0.64,0.0,60.0,40.0,0.0
-match_202611020101078_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101078,2025-12-03,Paris Saint-Germain,13,2,15.4,38.8,-23.42,-49.24,2.4,-11.71,7.7,69.2,0.0,23.1
-match_202611020101078_Nielsen,match,CL,ALL,Nielsen,202611020101078,2025-12-03,Paris Saint-Germain,29,7,24.1,34.2,-10.05,-26.94,6.83,-5.03,48.3,34.5,6.9,10.3
-match_202611020101081_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101081,2025-10-23,Orlen Wisla Plock,1,1,100.0,18.6,81.42,5.19,157.65,40.71,0.0,0.0,0.0,100.0
-match_202611020101081_Nielsen,match,CL,ALL,Nielsen,202611020101081,2025-10-23,Orlen Wisla Plock,37,13,35.1,34.2,0.93,-14.04,15.9,0.47,48.6,40.5,5.4,5.4
-match_202611020101085_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101085,2025-11-13,Orlen Wisla Plock,4,2,50.0,19.0,31.02,-7.41,69.45,15.51,0.0,0.0,0.0,100.0
-match_202611020101085_Nielsen,match,CL,ALL,Nielsen,202611020101085,2025-11-13,Orlen Wisla Plock,38,16,42.1,36.0,6.1,-8.92,21.12,3.05,50.0,42.1,5.3,2.6
-match_202611020101090_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101090,2025-11-19,Paris Saint-Germain,3,0,0.0,32.2,-32.16,-83.64,19.31,-16.08,33.3,33.3,0.0,33.3
-match_202611020101090_Nielsen,match,CL,ALL,Nielsen,202611020101090,2025-11-19,Paris Saint-Germain,42,18,42.9,25.4,17.44,4.48,30.41,8.72,78.6,9.5,0.0,11.9
-match_202611020101094_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101094,2025-09-11,GOG,26,8,30.8,32.3,-1.48,-19.15,16.18,-0.74,57.7,26.9,7.7,7.7
-match_202611020101094_Nielsen,match,CL,ALL,Nielsen,202611020101094,2025-09-11,GOG,23,9,39.1,31.3,7.85,-10.81,26.51,3.92,65.2,21.7,4.3,8.7
-match_202611020101099_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101099,2026-02-18,OTP Bank - PICK Szeged,1,0,0.0,20.3,-20.26,-99.03,58.52,-10.13,0.0,0.0,0.0,100.0
-match_202611020101099_Nielsen,match,CL,ALL,Nielsen,202611020101099,2026-02-18,OTP Bank - PICK Szeged,37,11,29.7,34.6,-4.84,-19.9,10.22,-2.42,59.5,35.1,5.4,0.0
-match_202611020101103_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101103,2026-02-26,HC Zagreb,43,17,39.5,33.6,5.95,-7.87,19.77,2.98,39.5,37.2,11.6,11.6
-match_202611020101107_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101107,2026-03-05,SC Magdeburg,11,2,18.2,28.0,-9.8,-36.24,16.63,-4.9,63.6,0.0,27.3,9.1
-match_202611020101107_Nielsen,match,CL,ALL,Nielsen,202611020101107,2026-03-05,SC Magdeburg,24,4,16.7,25.9,-9.24,-26.61,8.13,-4.62,58.3,4.2,4.2,29.2
-match_202611020101112_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020101112,2026-03-11,HC Eurofarm Pelister,24,12,50.0,33.3,16.71,-1.92,35.33,8.35,70.8,29.2,0.0,0.0
-match_202611020101112_Nielsen,match,CL,ALL,Nielsen,202611020101112,2026-03-11,HC Eurofarm Pelister,21,6,28.6,34.1,-5.53,-25.45,14.39,-2.77,52.4,38.1,4.8,4.8
-match_202611020105003_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020105003,2026-04-30,HBC Nantes,22,6,27.3,33.5,-6.19,-25.61,13.22,-3.1,68.2,27.3,0.0,4.5
-match_202611020105003_Nielsen,match,CL,ALL,Nielsen,202611020105003,2026-04-30,HBC Nantes,18,4,22.2,28.7,-6.44,-26.98,14.1,-3.22,72.2,16.7,0.0,11.1
-match_202611020105004_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020105004,2026-05-06,HBC Nantes,2,1,50.0,24.9,25.05,-34.63,84.73,12.53,50.0,0.0,0.0,50.0
-match_202611020105004_Nielsen,match,CL,ALL,Nielsen,202611020105004,2026-05-06,HBC Nantes,36,16,44.4,35.8,8.62,-6.76,24.01,4.31,41.7,44.4,8.3,5.6
-match_202611020107001_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020107001,2026-06-13,Aalborg Håndbold,5,2,40.0,34.0,5.98,-34.7,46.66,2.99,20.0,40.0,20.0,20.0
-match_202611020107001_Nielsen,match,CL,ALL,Nielsen,202611020107001,2026-06-13,Aalborg Håndbold,45,16,35.6,34.8,0.75,-12.89,14.4,0.38,35.6,40.0,15.6,6.7
-match_202611020107004_Hallgrímsson,match,CL,ALL,Hallgrímsson,202611020107004,2026-06-14,Füchse Berlin,8,1,12.5,30.4,-17.9,-49.42,13.61,-8.95,75.0,12.5,0.0,12.5
-match_202611020107004_Nielsen,match,CL,ALL,Nielsen,202611020107004,2026-06-14,Füchse Berlin,41,14,34.1,29.1,5.05,-8.71,18.81,2.52,48.8,9.8,31.7,9.8
-match_35405369_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405369,2025-09-13,HORNEO BM. Alicante,19,9,47.4,39.1,8.3,-13.33,29.92,4.15,10.5,42.1,31.6,15.8
-match_35405369_Nielsen,match,ASOBAL,ALL,Nielsen,35405369,2025-09-13,HORNEO BM. Alicante,20,6,30.0,34.3,-4.32,-24.86,16.21,-2.16,70.0,15.0,10.0,5.0
-match_35405377_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405377,2025-09-20,Recoletas Salud At. Valladolid,35,10,28.6,35.2,-6.64,-22.25,8.97,-3.32,57.1,25.7,8.6,8.6
-match_35405384_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405384,2025-12-10,Tubos Aranda Villa de Aranda,30,7,23.3,37.2,-13.91,-30.98,3.17,-6.95,56.7,30.0,13.3,0.0
-match_35405384_Saric,match,ASOBAL,ALL,Saric,35405384,2025-12-10,Tubos Aranda Villa de Aranda,11,6,54.5,38.9,15.67,-12.92,44.25,7.83,45.5,36.4,18.2,0.0
-match_35405392_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405392,2025-10-04,Frigoríficos del Morrazo,47,16,34.0,37.2,-3.17,-16.79,10.46,-1.58,42.6,29.8,19.1,8.5
-match_35405399_Nielsen,match,ASOBAL,ALL,Nielsen,35405399,2025-10-12,Fraikin BM. Granollers,40,12,30.0,36.2,-6.25,-20.92,8.42,-3.12,52.5,35.0,7.5,5.0
-match_35405407_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405407,2025-10-17,IRUDEK Bidasoa Irun,4,0,0.0,41.7,-41.68,-88.88,5.52,-20.84,0.0,50.0,25.0,25.0
-match_35405407_Nielsen,match,ASOBAL,ALL,Nielsen,35405407,2025-10-17,IRUDEK Bidasoa Irun,35,8,22.9,37.0,-14.15,-29.91,1.61,-7.07,51.4,28.6,11.4,8.6
-match_35405414_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405414,2025-10-26,BM Caserío Ciudad Real,12,2,16.7,38.6,-21.98,-49.15,5.19,-10.99,50.0,25.0,25.0,0.0
-match_35405414_Saric,match,ASOBAL,ALL,Saric,35405414,2025-10-26,BM Caserío Ciudad Real,27,10,37.0,32.3,4.77,-12.59,22.13,2.39,40.7,22.2,11.1,25.9
-match_35405422_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405422,2025-11-08,Cajasol Ángel Ximénez P. Genil,24,8,33.3,38.2,-4.91,-24.06,14.24,-2.45,45.8,45.8,8.3,0.0
-match_35405422_Nielsen,match,ASOBAL,ALL,Nielsen,35405422,2025-11-08,Cajasol Ángel Ximénez P. Genil,17,4,23.5,36.8,-13.29,-35.79,9.21,-6.64,52.9,29.4,11.8,5.9
-match_35405429_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405429,2025-11-16,ABANCA Ademar León,18,2,11.1,40.9,-29.77,-52.04,-7.49,-14.88,33.3,50.0,11.1,5.6
-match_35405429_Nielsen,match,ASOBAL,ALL,Nielsen,35405429,2025-11-16,ABANCA Ademar León,20,9,45.0,38.1,6.9,-13.94,27.73,3.45,25.0,50.0,10.0,15.0
-match_35405437_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405437,2025-11-21,Viveros Herol BM. Nava,31,16,51.6,37.5,14.07,-2.73,30.86,7.03,45.2,41.9,6.5,6.5
-match_35405437_Saric,match,ASOBAL,ALL,Saric,35405437,2025-11-21,Viveros Herol BM. Nava,15,6,40.0,39.7,0.34,-24.06,24.74,0.17,26.7,53.3,13.3,6.7
-match_35405444_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405444,2025-11-30,Bada Huesca,51,22,43.1,37.5,5.62,-7.48,18.71,2.81,45.1,41.2,7.8,3.9
-match_35405452_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405452,2025-12-06,REBI Balonmano Cuenca,17,3,17.6,35.1,-17.46,-39.85,4.93,-8.73,47.1,17.6,23.5,11.8
-match_35405452_Nielsen,match,ASOBAL,ALL,Nielsen,35405452,2025-12-06,REBI Balonmano Cuenca,16,8,50.0,41.6,8.45,-15.42,32.32,4.22,12.5,56.2,25.0,6.2
-match_35405460_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405460,2025-12-13,SANICENTRO BM. Guadalajara,29,16,55.2,36.1,19.02,1.84,36.21,9.51,51.7,37.9,6.9,3.4
-match_35405460_Saric,match,ASOBAL,ALL,Saric,35405460,2025-12-13,SANICENTRO BM. Guadalajara,13,6,46.2,39.4,6.73,-19.61,33.07,3.36,38.5,38.5,23.1,0.0
-match_35405469_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405469,2025-12-16,Bathco BM. Torrelavega,42,15,35.7,40.5,-4.75,-19.36,9.87,-2.37,31.0,50.0,14.3,4.8
-match_35405477_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405477,2025-12-20,Dicorpebal Logroño La Rioja,23,7,30.4,40.6,-10.16,-30.02,9.7,-5.08,26.1,56.5,13.0,4.3
-match_35405477_Nielsen,match,ASOBAL,ALL,Nielsen,35405477,2025-12-20,Dicorpebal Logroño La Rioja,19,6,31.6,38.7,-7.07,-28.7,14.55,-3.54,42.1,36.8,21.1,0.0
-match_35405489_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405489,2026-02-10,HORNEO BM. Alicante,23,9,39.1,36.8,2.36,-17.01,21.72,1.18,56.5,30.4,8.7,4.3
-match_35405489_Saric,match,ASOBAL,ALL,Saric,35405489,2026-02-10,HORNEO BM. Alicante,28,10,35.7,39.6,-3.87,-21.8,14.05,-1.94,25.0,35.7,35.7,0.0
-match_35405497_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405497,2026-02-14,Recoletas Salud At. Valladolid,22,5,22.7,34.2,-11.5,-30.93,7.93,-5.75,50.0,18.2,18.2,13.6
-match_35405497_Nielsen,match,ASOBAL,ALL,Nielsen,35405497,2026-02-14,Recoletas Salud At. Valladolid,19,8,42.1,39.5,2.65,-19.03,24.33,1.32,26.3,42.1,26.3,5.3
-match_35405504_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405504,2026-02-20,Tubos Aranda Villa de Aranda,23,11,47.8,35.9,11.97,-7.29,31.23,5.99,65.2,26.1,4.3,0.0
-match_35405504_Saric,match,ASOBAL,ALL,Saric,35405504,2026-02-20,Tubos Aranda Villa de Aranda,25,10,40.0,37.9,2.08,-16.6,20.77,1.04,28.0,52.0,12.0,8.0
-match_35405512_Nielsen,match,ASOBAL,ALL,Nielsen,35405512,2026-03-01,Frigoríficos del Morrazo,19,11,57.9,39.3,18.64,-3.07,40.34,9.32,36.8,47.4,15.8,0.0
-match_35405512_Saric,match,ASOBAL,ALL,Saric,35405512,2026-03-01,Frigoríficos del Morrazo,24,10,41.7,33.4,8.28,-10.38,26.94,4.14,62.5,16.7,8.3,12.5
-match_35405519_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405519,2026-03-08,Fraikin BM. Granollers,19,4,21.1,37.7,-16.65,-38.09,4.78,-8.33,47.4,42.1,10.5,0.0
-match_35405519_Nielsen,match,ASOBAL,ALL,Nielsen,35405519,2026-03-08,Fraikin BM. Granollers,32,16,50.0,35.9,14.09,-2.23,30.41,7.05,43.8,37.5,9.4,9.4
-match_35405527_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405527,2026-03-14,IRUDEK Bidasoa Irun,21,7,33.3,39.0,-5.64,-26.08,14.8,-2.82,14.3,52.4,19.0,14.3
-match_35405527_Nielsen,match,ASOBAL,ALL,Nielsen,35405527,2026-03-14,IRUDEK Bidasoa Irun,21,8,38.1,34.0,4.07,-15.86,23.99,2.03,61.9,19.0,4.8,14.3
-match_35405534_Nielsen,match,ASOBAL,ALL,Nielsen,35405534,2026-03-28,BM Caserío Ciudad Real,22,12,54.5,31.0,23.5,4.39,42.61,11.75,68.2,9.1,4.5,18.2
-match_35405534_Saric,match,ASOBAL,ALL,Saric,35405534,2026-03-28,BM Caserío Ciudad Real,23,7,30.4,34.1,-3.7,-22.74,15.35,-1.85,52.2,30.4,4.3,13.0
-match_35405542_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405542,2026-04-04,Cajasol Ángel Ximénez P. Genil,15,6,40.0,35.9,4.07,-19.72,27.85,2.03,26.7,40.0,13.3,20.0
-match_35405542_Saric,match,ASOBAL,ALL,Saric,35405542,2026-04-04,Cajasol Ángel Ximénez P. Genil,23,9,39.1,40.1,-0.93,-20.75,18.89,-0.46,26.1,56.5,17.4,0.0
-match_35405549_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405549,2026-04-10,ABANCA Ademar León,23,7,30.4,37.9,-7.51,-27.04,12.01,-3.76,30.4,39.1,21.7,8.7
-match_35405549_Nielsen,match,ASOBAL,ALL,Nielsen,35405549,2026-04-10,ABANCA Ademar León,25,10,40.0,35.3,4.75,-13.7,23.19,2.37,60.0,20.0,12.0,8.0
-match_35405557_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405557,2026-04-17,Viveros Herol BM. Nava,23,12,52.2,37.6,14.52,-4.97,34.02,7.26,30.4,34.8,30.4,4.3
-match_35405557_Nielsen,match,ASOBAL,ALL,Nielsen,35405557,2026-04-17,Viveros Herol BM. Nava,23,10,43.5,36.7,6.82,-12.56,26.2,3.41,43.5,39.1,8.7,8.7
-match_35405564_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405564,2026-04-25,Bada Huesca,22,8,36.4,37.7,-1.35,-21.32,18.63,-0.67,40.9,45.5,9.1,4.5
-match_35405564_Nielsen,match,ASOBAL,ALL,Nielsen,35405564,2026-04-25,Bada Huesca,19,8,42.1,37.4,4.72,-16.71,26.15,2.36,36.8,31.6,21.1,10.5
-match_35405572_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405572,2026-04-15,REBI Balonmano Cuenca,26,14,53.8,42.2,11.61,-7.12,30.34,5.81,26.9,57.7,15.4,0.0
-match_35405572_Nielsen,match,ASOBAL,ALL,Nielsen,35405572,2026-04-15,REBI Balonmano Cuenca,21,10,47.6,42.5,5.15,-15.65,25.96,2.58,19.0,71.4,4.8,4.8
-match_35405580_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405580,2026-05-09,SANICENTRO BM. Guadalajara,43,19,44.2,37.2,7.0,-7.21,21.21,3.5,41.9,30.2,25.6,2.3
-match_35405589_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405589,2026-05-22,Bathco BM. Torrelavega,13,5,38.5,37.5,0.91,-24.91,26.74,0.46,38.5,53.8,7.7,0.0
-match_35405589_Nielsen,match,ASOBAL,ALL,Nielsen,35405589,2026-05-22,Bathco BM. Torrelavega,35,19,54.3,36.1,18.19,2.57,33.81,9.1,48.6,40.0,5.7,5.7
-match_35405597_Hallgrímsson,match,ASOBAL,ALL,Hallgrímsson,35405597,2026-05-31,Dicorpebal Logroño La Rioja,26,7,26.9,32.8,-5.83,-23.72,12.05,-2.92,80.8,7.7,7.7,3.8
-match_35405597_Nielsen,match,ASOBAL,ALL,Nielsen,35405597,2026-05-31,Dicorpebal Logroño La Rioja,17,8,47.1,31.9,15.12,-6.85,37.09,7.56,76.5,17.6,0.0,5.9
+match_202611020101060_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101060,2025-10-15,HC Eurofarm Pelister,16,3,18.8,37.0,-18.21,-41.34,4.91,-9.11,37.5,50.0,6.2,6.2
+match_202611020101060_Hallgrímsson_easy,match,CL,easy,Hallgrímsson,202611020101060,2025-10-15,HC Eurofarm Pelister,8,3,37.5,46.7,-9.19,-43.76,25.39,-4.59,0.0,100.0,0.0,0.0
+match_202611020101060_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101060,2025-10-15,HC Eurofarm Pelister,4,0,0.0,23.5,-23.52,-65.05,18.01,-11.76,75.0,0.0,0.0,25.0
+match_202611020101060_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020101060,2025-10-15,HC Eurofarm Pelister,4,0,0.0,31.0,-30.97,-76.27,14.33,-15.48,75.0,0.0,25.0,0.0
+match_202611020101060_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101060,2025-10-15,HC Eurofarm Pelister,21,4,19.0,33.9,-14.89,-34.71,4.93,-7.45,57.1,33.3,0.0,9.5
+match_202611020101060_Nielsen_easy,match,CL,easy,Nielsen,202611020101060,2025-10-15,HC Eurofarm Pelister,7,1,14.3,46.7,-32.46,-69.41,4.49,-16.23,0.0,100.0,0.0,0.0
+match_202611020101060_Nielsen_hard,match,CL,hard,Nielsen,202611020101060,2025-10-15,HC Eurofarm Pelister,7,2,28.6,23.4,5.19,-26.14,36.52,2.59,71.4,0.0,0.0,28.6
+match_202611020101060_Nielsen_medium,match,CL,medium,Nielsen,202611020101060,2025-10-15,HC Eurofarm Pelister,7,1,14.3,31.7,-17.4,-51.86,17.05,-8.7,100.0,0.0,0.0,0.0
+match_202611020101067_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101067,2025-09-25,HC Zagreb,40,15,37.5,35.5,2.01,-12.54,16.56,1.01,32.5,42.5,15.0,5.0
+match_202611020101067_Nielsen_easy,match,CL,easy,Nielsen,202611020101067,2025-09-25,HC Zagreb,17,8,47.1,45.7,1.31,-22.36,24.99,0.66,0.0,100.0,0.0,0.0
+match_202611020101067_Nielsen_hard,match,CL,hard,Nielsen,202611020101067,2025-09-25,HC Zagreb,16,6,37.5,26.1,11.37,-10.12,32.86,5.69,62.5,0.0,25.0,12.5
+match_202611020101067_Nielsen_medium,match,CL,medium,Nielsen,202611020101067,2025-09-25,HC Zagreb,7,1,14.3,32.0,-17.69,-52.23,16.86,-8.84,42.9,0.0,28.6,0.0
+match_202611020101071_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101071,2025-10-09,OTP Bank - PICK Szeged,16,3,18.8,31.2,-12.46,-34.77,9.84,-6.23,43.8,18.8,18.8,18.8
+match_202611020101071_Hallgrímsson_easy,match,CL,easy,Hallgrímsson,202611020101071,2025-10-09,OTP Bank - PICK Szeged,3,1,33.3,47.0,-13.62,-70.07,42.83,-6.81,0.0,100.0,0.0,0.0
+match_202611020101071_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101071,2025-10-09,OTP Bank - PICK Szeged,5,0,0.0,22.5,-22.53,-59.01,13.95,-11.26,20.0,0.0,20.0,60.0
+match_202611020101071_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020101071,2025-10-09,OTP Bank - PICK Szeged,8,2,25.0,30.7,-5.74,-37.71,26.23,-2.87,75.0,0.0,25.0,0.0
+match_202611020101071_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101071,2025-10-09,OTP Bank - PICK Szeged,22,7,31.8,30.6,1.18,-17.74,20.11,0.59,72.7,18.2,4.5,4.5
+match_202611020101071_Nielsen_easy,match,CL,easy,Nielsen,202611020101071,2025-10-09,OTP Bank - PICK Szeged,4,1,25.0,47.5,-22.48,-71.39,26.43,-11.24,0.0,100.0,0.0,0.0
+match_202611020101071_Nielsen_hard,match,CL,hard,Nielsen,202611020101071,2025-10-09,OTP Bank - PICK Szeged,11,4,36.4,24.3,12.09,-13.23,37.4,6.04,81.8,0.0,9.1,9.1
+match_202611020101071_Nielsen_medium,match,CL,medium,Nielsen,202611020101071,2025-10-09,OTP Bank - PICK Szeged,7,2,28.6,31.0,-2.42,-36.68,31.83,-1.21,100.0,0.0,0.0,0.0
+match_202611020101074_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101074,2025-11-27,GOG,41,16,39.0,38.0,1.03,-13.41,15.48,0.52,26.8,51.2,14.6,7.3
+match_202611020101074_Nielsen_easy,match,CL,easy,Nielsen,202611020101074,2025-11-27,GOG,21,8,38.1,48.6,-10.47,-31.82,10.88,-5.24,0.0,100.0,0.0,0.0
+match_202611020101074_Nielsen_hard,match,CL,hard,Nielsen,202611020101074,2025-11-27,GOG,11,4,36.4,24.0,12.33,-12.86,37.52,6.16,36.4,0.0,36.4,27.3
+match_202611020101074_Nielsen_medium,match,CL,medium,Nielsen,202611020101074,2025-11-27,GOG,9,4,44.4,30.4,14.07,-15.97,44.11,7.04,77.8,0.0,22.2,0.0
+match_202611020101074_Saric_ALL,match,CL,ALL,Saric,202611020101074,2025-11-27,GOG,5,2,40.0,41.3,-1.27,-43.4,40.85,-0.64,0.0,60.0,40.0,0.0
+match_202611020101074_Saric_easy,match,CL,easy,Saric,202611020101074,2025-11-27,GOG,3,0,0.0,49.8,-49.8,-106.29,6.69,-24.9,0.0,100.0,0.0,0.0
+match_202611020101074_Saric_hard,match,CL,hard,Saric,202611020101074,2025-11-27,GOG,1,1,100.0,27.3,72.71,-14.6,160.02,36.35,0.0,0.0,100.0,0.0
+match_202611020101074_Saric_medium,match,CL,medium,Saric,202611020101074,2025-11-27,GOG,1,1,100.0,29.7,70.33,-19.21,159.86,35.16,0.0,0.0,100.0,0.0
+match_202611020101078_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101078,2025-12-03,Paris Saint-Germain,13,2,15.4,38.8,-23.42,-49.24,2.4,-11.71,7.7,69.2,0.0,23.1
+match_202611020101078_Hallgrímsson_easy,match,CL,easy,Hallgrímsson,202611020101078,2025-12-03,Paris Saint-Germain,9,2,22.2,45.9,-23.65,-56.21,8.9,-11.83,0.0,100.0,0.0,0.0
+match_202611020101078_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101078,2025-12-03,Paris Saint-Germain,3,0,0.0,20.3,-20.27,-65.76,25.22,-10.14,0.0,0.0,0.0,100.0
+match_202611020101078_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020101078,2025-12-03,Paris Saint-Germain,1,0,0.0,30.8,-30.79,-121.27,59.69,-15.4,100.0,0.0,0.0,0.0
+match_202611020101078_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101078,2025-12-03,Paris Saint-Germain,29,7,24.1,34.2,-10.05,-26.94,6.83,-5.03,48.3,34.5,6.9,10.3
+match_202611020101078_Nielsen_easy,match,CL,easy,Nielsen,202611020101078,2025-12-03,Paris Saint-Germain,10,5,50.0,46.8,3.22,-27.68,34.13,1.61,0.0,100.0,0.0,0.0
+match_202611020101078_Nielsen_hard,match,CL,hard,Nielsen,202611020101078,2025-12-03,Paris Saint-Germain,10,2,20.0,23.7,-3.73,-30.05,22.59,-1.86,60.0,0.0,10.0,30.0
+match_202611020101078_Nielsen_medium,match,CL,medium,Nielsen,202611020101078,2025-12-03,Paris Saint-Germain,9,0,0.0,31.8,-31.84,-62.26,-1.41,-15.92,88.9,0.0,11.1,0.0
+match_202611020101081_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101081,2025-10-23,Orlen Wisla Plock,1,1,100.0,18.6,81.42,5.19,157.65,40.71,0.0,0.0,0.0,100.0
+match_202611020101081_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101081,2025-10-23,Orlen Wisla Plock,1,1,100.0,18.6,81.42,5.19,157.65,40.71,0.0,0.0,0.0,100.0
+match_202611020101081_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101081,2025-10-23,Orlen Wisla Plock,37,13,35.1,34.2,0.93,-14.04,15.9,0.47,48.6,40.5,5.4,5.4
+match_202611020101081_Nielsen_easy,match,CL,easy,Nielsen,202611020101081,2025-10-23,Orlen Wisla Plock,15,8,53.3,45.3,8.02,-17.17,33.22,4.01,0.0,100.0,0.0,0.0
+match_202611020101081_Nielsen_hard,match,CL,hard,Nielsen,202611020101081,2025-10-23,Orlen Wisla Plock,14,3,21.4,24.1,-2.71,-25.09,19.67,-1.36,78.6,0.0,7.1,14.3
+match_202611020101081_Nielsen_medium,match,CL,medium,Nielsen,202611020101081,2025-10-23,Orlen Wisla Plock,8,2,25.0,31.0,-5.99,-38.03,26.05,-3.0,87.5,0.0,12.5,0.0
+match_202611020101085_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101085,2025-11-13,Orlen Wisla Plock,4,2,50.0,19.0,31.02,-7.41,69.45,15.51,0.0,0.0,0.0,100.0
+match_202611020101085_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101085,2025-11-13,Orlen Wisla Plock,4,2,50.0,19.0,31.02,-7.41,69.45,15.51,0.0,0.0,0.0,100.0
+match_202611020101085_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101085,2025-11-13,Orlen Wisla Plock,38,16,42.1,36.0,6.1,-8.92,21.12,3.05,50.0,42.1,5.3,2.6
+match_202611020101085_Nielsen_easy,match,CL,easy,Nielsen,202611020101085,2025-11-13,Orlen Wisla Plock,16,9,56.2,45.5,10.78,-13.62,35.18,5.39,0.0,100.0,0.0,0.0
+match_202611020101085_Nielsen_hard,match,CL,hard,Nielsen,202611020101085,2025-11-13,Orlen Wisla Plock,7,3,42.9,24.6,18.22,-13.64,50.08,9.11,57.1,0.0,28.6,14.3
+match_202611020101085_Nielsen_medium,match,CL,medium,Nielsen,202611020101085,2025-11-13,Orlen Wisla Plock,15,4,26.7,31.2,-4.55,-28.0,18.89,-2.28,100.0,0.0,0.0,0.0
+match_202611020101090_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101090,2025-11-19,Paris Saint-Germain,3,0,0.0,32.2,-32.16,-83.64,19.31,-16.08,33.3,33.3,0.0,33.3
+match_202611020101090_Hallgrímsson_easy,match,CL,easy,Hallgrímsson,202611020101090,2025-11-19,Paris Saint-Germain,1,0,0.0,46.1,-46.05,-143.75,51.64,-23.03,0.0,100.0,0.0,0.0
+match_202611020101090_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101090,2025-11-19,Paris Saint-Germain,1,0,0.0,20.3,-20.27,-99.07,58.52,-10.14,0.0,0.0,0.0,100.0
+match_202611020101090_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020101090,2025-11-19,Paris Saint-Germain,1,0,0.0,30.2,-30.17,-120.13,59.79,-15.08,100.0,0.0,0.0,0.0
+match_202611020101090_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101090,2025-11-19,Paris Saint-Germain,42,18,42.9,25.4,17.44,4.48,30.41,8.72,78.6,9.5,0.0,11.9
+match_202611020101090_Nielsen_easy,match,CL,easy,Nielsen,202611020101090,2025-11-19,Paris Saint-Germain,4,1,25.0,46.1,-21.05,-69.9,27.79,-10.53,0.0,100.0,0.0,0.0
+match_202611020101090_Nielsen_hard,match,CL,hard,Nielsen,202611020101090,2025-11-19,Paris Saint-Germain,31,14,45.2,21.4,23.74,9.3,38.18,11.87,83.9,0.0,0.0,16.1
+match_202611020101090_Nielsen_medium,match,CL,medium,Nielsen,202611020101090,2025-11-19,Paris Saint-Germain,7,3,42.9,31.3,11.55,-22.8,45.91,5.78,100.0,0.0,0.0,0.0
+match_202611020101094_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101094,2025-09-11,GOG,26,8,30.8,32.3,-1.48,-19.15,16.18,-0.74,57.7,26.9,7.7,7.7
+match_202611020101094_Hallgrímsson_easy,match,CL,easy,Hallgrímsson,202611020101094,2025-09-11,GOG,7,4,57.1,45.3,11.87,-25.01,48.74,5.93,0.0,100.0,0.0,0.0
+match_202611020101094_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101094,2025-09-11,GOG,14,3,21.4,26.0,-4.58,-27.5,18.33,-2.29,71.4,0.0,14.3,14.3
+match_202611020101094_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020101094,2025-09-11,GOG,5,1,20.0,31.5,-11.49,-52.21,29.22,-5.75,100.0,0.0,0.0,0.0
+match_202611020101094_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101094,2025-09-11,GOG,23,9,39.1,31.3,7.85,-10.81,26.51,3.92,65.2,21.7,4.3,8.7
+match_202611020101094_Nielsen_easy,match,CL,easy,Nielsen,202611020101094,2025-09-11,GOG,5,2,40.0,45.4,-5.38,-49.02,38.26,-2.69,0.0,100.0,0.0,0.0
+match_202611020101094_Nielsen_hard,match,CL,hard,Nielsen,202611020101094,2025-09-11,GOG,15,5,33.3,26.5,6.79,-15.49,29.07,3.4,80.0,0.0,6.7,13.3
+match_202611020101094_Nielsen_medium,match,CL,medium,Nielsen,202611020101094,2025-09-11,GOG,3,2,66.7,31.5,35.17,-17.39,87.74,17.59,100.0,0.0,0.0,0.0
+match_202611020101099_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101099,2026-02-18,OTP Bank - PICK Szeged,1,0,0.0,20.3,-20.26,-99.03,58.52,-10.13,0.0,0.0,0.0,100.0
+match_202611020101099_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101099,2026-02-18,OTP Bank - PICK Szeged,1,0,0.0,20.3,-20.26,-99.03,58.52,-10.13,0.0,0.0,0.0,100.0
+match_202611020101099_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101099,2026-02-18,OTP Bank - PICK Szeged,37,11,29.7,34.6,-4.84,-19.9,10.22,-2.42,59.5,35.1,5.4,0.0
+match_202611020101099_Nielsen_easy,match,CL,easy,Nielsen,202611020101099,2026-02-18,OTP Bank - PICK Szeged,13,6,46.2,45.9,0.22,-26.87,27.3,0.11,0.0,100.0,0.0,0.0
+match_202611020101099_Nielsen_hard,match,CL,hard,Nielsen,202611020101099,2026-02-18,OTP Bank - PICK Szeged,12,3,25.0,25.3,-0.29,-24.87,24.29,-0.15,83.3,0.0,16.7,0.0
+match_202611020101099_Nielsen_medium,match,CL,medium,Nielsen,202611020101099,2026-02-18,OTP Bank - PICK Szeged,12,2,16.7,31.5,-14.87,-41.15,11.42,-7.43,100.0,0.0,0.0,0.0
+match_202611020101103_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101103,2026-02-26,HC Zagreb,43,17,39.5,33.6,5.95,-7.87,19.77,2.98,39.5,37.2,11.6,11.6
+match_202611020101103_Hallgrímsson_easy,match,CL,easy,Hallgrímsson,202611020101103,2026-02-26,HC Zagreb,16,9,56.2,45.3,10.91,-13.48,35.3,5.45,0.0,100.0,0.0,0.0
+match_202611020101103_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101103,2026-02-26,HC Zagreb,17,5,29.4,24.3,5.11,-15.23,25.44,2.55,41.2,0.0,29.4,29.4
+match_202611020101103_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020101103,2026-02-26,HC Zagreb,10,3,30.0,30.5,-0.55,-29.09,28.0,-0.27,100.0,0.0,0.0,0.0
+match_202611020101107_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101107,2026-03-05,SC Magdeburg,11,2,18.2,28.0,-9.8,-36.24,16.63,-4.9,63.6,0.0,27.3,9.1
+match_202611020101107_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101107,2026-03-05,SC Magdeburg,8,2,25.0,26.2,-1.21,-31.61,29.2,-0.6,50.0,0.0,37.5,12.5
+match_202611020101107_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020101107,2026-03-05,SC Magdeburg,3,0,0.0,32.7,-32.72,-85.82,20.37,-16.36,100.0,0.0,0.0,0.0
+match_202611020101107_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101107,2026-03-05,SC Magdeburg,24,4,16.7,25.9,-9.24,-26.61,8.13,-4.62,58.3,4.2,4.2,29.2
+match_202611020101107_Nielsen_easy,match,CL,easy,Nielsen,202611020101107,2026-03-05,SC Magdeburg,1,0,0.0,45.8,-45.75,-143.4,51.89,-22.88,0.0,100.0,0.0,0.0
+match_202611020101107_Nielsen_hard,match,CL,hard,Nielsen,202611020101107,2026-03-05,SC Magdeburg,21,4,19.0,24.3,-5.27,-23.55,13.01,-2.63,57.1,0.0,4.8,33.3
+match_202611020101107_Nielsen_medium,match,CL,medium,Nielsen,202611020101107,2026-03-05,SC Magdeburg,2,0,0.0,32.7,-32.72,-97.75,32.3,-16.36,100.0,0.0,0.0,0.0
+match_202611020101112_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020101112,2026-03-11,HC Eurofarm Pelister,24,12,50.0,33.3,16.71,-1.92,35.33,8.35,70.8,29.2,0.0,0.0
+match_202611020101112_Hallgrímsson_easy,match,CL,easy,Hallgrímsson,202611020101112,2026-03-11,HC Eurofarm Pelister,7,6,85.7,44.2,41.49,4.69,78.28,20.74,0.0,100.0,0.0,0.0
+match_202611020101112_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020101112,2026-03-11,HC Eurofarm Pelister,5,0,0.0,25.1,-25.06,-63.04,12.93,-12.53,100.0,0.0,0.0,0.0
+match_202611020101112_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020101112,2026-03-11,HC Eurofarm Pelister,12,6,50.0,30.3,19.65,-6.36,45.67,9.83,100.0,0.0,0.0,0.0
+match_202611020101112_Nielsen_ALL,match,CL,ALL,Nielsen,202611020101112,2026-03-11,HC Eurofarm Pelister,21,6,28.6,34.1,-5.53,-25.45,14.39,-2.77,52.4,38.1,4.8,4.8
+match_202611020101112_Nielsen_easy,match,CL,easy,Nielsen,202611020101112,2026-03-11,HC Eurofarm Pelister,8,4,50.0,44.8,5.16,-29.29,39.6,2.58,0.0,100.0,0.0,0.0
+match_202611020101112_Nielsen_hard,match,CL,hard,Nielsen,202611020101112,2026-03-11,HC Eurofarm Pelister,7,1,14.3,24.9,-10.58,-42.55,21.4,-5.29,71.4,0.0,14.3,14.3
+match_202611020101112_Nielsen_medium,match,CL,medium,Nielsen,202611020101112,2026-03-11,HC Eurofarm Pelister,6,1,16.7,30.6,-13.9,-50.76,22.96,-6.95,100.0,0.0,0.0,0.0
+match_202611020105003_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020105003,2026-04-30,HBC Nantes,22,6,27.3,33.5,-6.19,-25.61,13.22,-3.1,68.2,27.3,0.0,4.5
+match_202611020105003_Hallgrímsson_easy,match,CL,easy,Hallgrímsson,202611020105003,2026-04-30,HBC Nantes,6,2,33.3,46.0,-12.66,-52.54,27.22,-6.33,0.0,100.0,0.0,0.0
+match_202611020105003_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020105003,2026-04-30,HBC Nantes,5,0,0.0,24.1,-24.06,-61.47,13.36,-12.03,80.0,0.0,0.0,20.0
+match_202611020105003_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020105003,2026-04-30,HBC Nantes,11,4,36.4,30.9,5.45,-21.85,32.76,2.73,100.0,0.0,0.0,0.0
+match_202611020105003_Nielsen_ALL,match,CL,ALL,Nielsen,202611020105003,2026-04-30,HBC Nantes,18,4,22.2,28.7,-6.44,-26.98,14.1,-3.22,72.2,16.7,0.0,11.1
+match_202611020105003_Nielsen_easy,match,CL,easy,Nielsen,202611020105003,2026-04-30,HBC Nantes,3,1,33.3,46.0,-12.66,-69.06,43.74,-6.33,0.0,100.0,0.0,0.0
+match_202611020105003_Nielsen_hard,match,CL,hard,Nielsen,202611020105003,2026-04-30,HBC Nantes,13,3,23.1,24.3,-1.23,-24.53,22.06,-0.62,84.6,0.0,0.0,15.4
+match_202611020105003_Nielsen_medium,match,CL,medium,Nielsen,202611020105003,2026-04-30,HBC Nantes,2,0,0.0,30.9,-30.93,-94.98,33.13,-15.46,100.0,0.0,0.0,0.0
+match_202611020105004_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020105004,2026-05-06,HBC Nantes,2,1,50.0,24.9,25.05,-34.63,84.73,12.53,50.0,0.0,0.0,50.0
+match_202611020105004_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020105004,2026-05-06,HBC Nantes,2,1,50.0,24.9,25.05,-34.63,84.73,12.53,50.0,0.0,0.0,50.0
+match_202611020105004_Nielsen_ALL,match,CL,ALL,Nielsen,202611020105004,2026-05-06,HBC Nantes,36,16,44.4,35.8,8.62,-6.76,24.01,4.31,41.7,44.4,8.3,5.6
+match_202611020105004_Nielsen_easy,match,CL,easy,Nielsen,202611020105004,2026-05-06,HBC Nantes,16,9,56.2,45.2,11.01,-13.38,35.4,5.5,0.0,100.0,0.0,0.0
+match_202611020105004_Nielsen_hard,match,CL,hard,Nielsen,202611020105004,2026-05-06,HBC Nantes,12,6,50.0,25.3,24.67,0.13,49.21,12.34,58.3,0.0,25.0,16.7
+match_202611020105004_Nielsen_medium,match,CL,medium,Nielsen,202611020105004,2026-05-06,HBC Nantes,8,1,12.5,32.7,-20.21,-52.72,12.3,-10.11,100.0,0.0,0.0,0.0
+match_202611020107001_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020107001,2026-06-13,Aalborg Håndbold,5,2,40.0,34.0,5.98,-34.7,46.66,2.99,20.0,40.0,20.0,20.0
+match_202611020107001_Hallgrímsson_easy,match,CL,easy,Hallgrímsson,202611020107001,2026-06-13,Aalborg Håndbold,2,2,100.0,44.9,55.12,-13.81,124.05,27.56,0.0,100.0,0.0,0.0
+match_202611020107001_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020107001,2026-06-13,Aalborg Håndbold,2,0,0.0,24.3,-24.29,-83.54,34.96,-12.14,0.0,0.0,50.0,50.0
+match_202611020107001_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020107001,2026-06-13,Aalborg Håndbold,1,0,0.0,31.7,-31.74,-122.98,59.49,-15.87,100.0,0.0,0.0,0.0
+match_202611020107001_Nielsen_ALL,match,CL,ALL,Nielsen,202611020107001,2026-06-13,Aalborg Håndbold,45,16,35.6,34.8,0.75,-12.89,14.4,0.38,35.6,40.0,15.6,6.7
+match_202611020107001_Nielsen_easy,match,CL,easy,Nielsen,202611020107001,2026-06-13,Aalborg Håndbold,18,8,44.4,45.9,-1.43,-24.44,21.58,-0.71,0.0,100.0,0.0,0.0
+match_202611020107001_Nielsen_hard,match,CL,hard,Nielsen,202611020107001,2026-06-13,Aalborg Håndbold,23,7,30.4,26.7,3.71,-14.34,21.76,1.85,60.9,0.0,21.7,13.0
+match_202611020107001_Nielsen_medium,match,CL,medium,Nielsen,202611020107001,2026-06-13,Aalborg Håndbold,4,1,25.0,31.5,-6.46,-51.96,39.05,-3.23,50.0,0.0,50.0,0.0
+match_202611020107004_Hallgrímsson_ALL,match,CL,ALL,Hallgrímsson,202611020107004,2026-06-14,Füchse Berlin,8,1,12.5,30.4,-17.9,-49.42,13.61,-8.95,75.0,12.5,0.0,12.5
+match_202611020107004_Hallgrímsson_easy,match,CL,easy,Hallgrímsson,202611020107004,2026-06-14,Füchse Berlin,1,0,0.0,45.4,-45.36,-142.94,52.22,-22.68,0.0,100.0,0.0,0.0
+match_202611020107004_Hallgrímsson_hard,match,CL,hard,Hallgrímsson,202611020107004,2026-06-14,Füchse Berlin,4,1,25.0,25.1,-0.09,-42.49,42.3,-0.05,75.0,0.0,0.0,25.0
+match_202611020107004_Hallgrímsson_medium,match,CL,medium,Hallgrímsson,202611020107004,2026-06-14,Füchse Berlin,3,0,0.0,32.5,-32.5,-85.5,20.5,-16.25,100.0,0.0,0.0,0.0
+match_202611020107004_Nielsen_ALL,match,CL,ALL,Nielsen,202611020107004,2026-06-14,Füchse Berlin,41,14,34.1,29.1,5.05,-8.71,18.81,2.52,48.8,9.8,31.7,9.8
+match_202611020107004_Nielsen_easy,match,CL,easy,Nielsen,202611020107004,2026-06-14,Füchse Berlin,4,3,75.0,46.1,28.93,-19.91,77.77,14.47,0.0,100.0,0.0,0.0
+match_202611020107004_Nielsen_hard,match,CL,hard,Nielsen,202611020107004,2026-06-14,Füchse Berlin,30,9,30.0,26.0,3.96,-11.72,19.64,1.98,43.3,0.0,43.3,13.3
+match_202611020107004_Nielsen_medium,match,CL,medium,Nielsen,202611020107004,2026-06-14,Füchse Berlin,7,2,28.6,32.5,-3.93,-38.63,30.77,-1.96,100.0,0.0,0.0,0.0
+match_35405369_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405369,2025-09-13,HORNEO BM. Alicante,19,9,47.4,39.1,8.3,-13.33,29.92,4.15,10.5,42.1,31.6,15.8
+match_35405369_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405369,2025-09-13,HORNEO BM. Alicante,7,3,42.9,47.1,-4.25,-41.2,32.69,-2.13,0.0,57.1,42.9,0.0
+match_35405369_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405369,2025-09-13,HORNEO BM. Alicante,3,1,33.3,23.8,9.52,-38.67,57.72,4.76,0.0,0.0,0.0,100.0
+match_35405369_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405369,2025-09-13,HORNEO BM. Alicante,9,5,55.6,37.9,17.65,-13.99,49.28,8.82,22.2,44.4,33.3,0.0
+match_35405369_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405369,2025-09-13,HORNEO BM. Alicante,20,6,30.0,34.3,-4.32,-24.86,16.21,-2.16,70.0,15.0,10.0,5.0
+match_35405369_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405369,2025-09-13,HORNEO BM. Alicante,5,1,20.0,46.8,-26.78,-70.49,16.93,-13.39,0.0,60.0,40.0,0.0
+match_35405369_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405369,2025-09-13,HORNEO BM. Alicante,6,1,16.7,26.7,-10.0,-45.37,25.37,-5.0,83.3,0.0,0.0,16.7
+match_35405369_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405369,2025-09-13,HORNEO BM. Alicante,9,4,44.4,32.5,11.93,-18.67,42.53,5.97,100.0,0.0,0.0,0.0
+match_35405377_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405377,2025-09-20,Recoletas Salud At. Valladolid,35,10,28.6,35.2,-6.64,-22.25,8.97,-3.32,57.1,25.7,8.6,8.6
+match_35405377_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405377,2025-09-20,Recoletas Salud At. Valladolid,7,3,42.9,47.6,-4.76,-41.73,32.22,-2.38,0.0,71.4,28.6,0.0
+match_35405377_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405377,2025-09-20,Recoletas Salud At. Valladolid,10,3,30.0,26.1,3.94,-23.25,31.13,1.97,70.0,0.0,0.0,30.0
+match_35405377_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405377,2025-09-20,Recoletas Salud At. Valladolid,18,4,22.2,35.5,-13.25,-35.3,8.8,-6.62,72.2,22.2,5.6,0.0
+match_35405384_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405384,2025-12-10,Tubos Aranda Villa de Aranda,30,7,23.3,37.2,-13.91,-30.98,3.17,-6.95,56.7,30.0,13.3,0.0
+match_35405384_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405384,2025-12-10,Tubos Aranda Villa de Aranda,8,1,12.5,48.7,-36.18,-70.8,-1.57,-18.09,0.0,87.5,12.5,0.0
+match_35405384_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405384,2025-12-10,Tubos Aranda Villa de Aranda,6,1,16.7,27.3,-10.64,-46.29,25.01,-5.32,100.0,0.0,0.0,0.0
+match_35405384_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405384,2025-12-10,Tubos Aranda Villa de Aranda,16,5,31.2,35.2,-3.99,-27.38,19.39,-2.0,68.8,12.5,18.8,0.0
+match_35405384_Saric_ALL,match,ASOBAL,ALL,Saric,35405384,2025-12-10,Tubos Aranda Villa de Aranda,11,6,54.5,38.9,15.67,-12.92,44.25,7.83,45.5,36.4,18.2,0.0
+match_35405384_Saric_easy,match,ASOBAL,easy,Saric,35405384,2025-12-10,Tubos Aranda Villa de Aranda,3,2,66.7,47.6,19.04,-37.4,75.47,9.52,0.0,66.7,33.3,0.0
+match_35405384_Saric_medium,match,ASOBAL,medium,Saric,35405384,2025-12-10,Tubos Aranda Villa de Aranda,8,4,50.0,35.6,14.4,-18.72,47.52,7.2,62.5,25.0,12.5,0.0
+match_35405392_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405392,2025-10-04,Frigoríficos del Morrazo,47,16,34.0,37.2,-3.17,-16.79,10.46,-1.58,42.6,29.8,19.1,8.5
+match_35405392_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405392,2025-10-04,Frigoríficos del Morrazo,20,9,45.0,45.6,-0.63,-22.41,21.16,-0.31,0.0,70.0,30.0,0.0
+match_35405392_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405392,2025-10-04,Frigoríficos del Morrazo,11,1,9.1,26.4,-17.3,-43.33,8.74,-8.65,63.6,0.0,0.0,36.4
+match_35405392_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405392,2025-10-04,Frigoríficos del Morrazo,16,6,37.5,34.1,3.38,-19.85,26.6,1.69,81.2,0.0,18.8,0.0
+match_35405399_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405399,2025-10-12,Fraikin BM. Granollers,40,12,30.0,36.2,-6.25,-20.92,8.42,-3.12,52.5,35.0,7.5,5.0
+match_35405399_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405399,2025-10-12,Fraikin BM. Granollers,16,7,43.8,45.6,-1.8,-26.15,22.54,-0.9,0.0,87.5,12.5,0.0
+match_35405399_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405399,2025-10-12,Fraikin BM. Granollers,13,1,7.7,27.1,-19.45,-43.61,4.72,-9.72,84.6,0.0,0.0,15.4
+match_35405399_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405399,2025-10-12,Fraikin BM. Granollers,11,4,36.4,33.5,2.88,-24.99,30.76,1.44,90.9,0.0,9.1,0.0
+match_35405407_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405407,2025-10-17,IRUDEK Bidasoa Irun,4,0,0.0,41.7,-41.68,-88.88,5.52,-20.84,0.0,50.0,25.0,25.0
+match_35405407_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405407,2025-10-17,IRUDEK Bidasoa Irun,3,0,0.0,47.6,-47.64,-104.09,8.81,-23.82,0.0,66.7,33.3,0.0
+match_35405407_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405407,2025-10-17,IRUDEK Bidasoa Irun,1,0,0.0,23.8,-23.81,-107.29,59.67,-11.9,0.0,0.0,0.0,100.0
+match_35405407_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405407,2025-10-17,IRUDEK Bidasoa Irun,35,8,22.9,37.0,-14.15,-29.91,1.61,-7.07,51.4,28.6,11.4,8.6
+match_35405407_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405407,2025-10-17,IRUDEK Bidasoa Irun,10,4,40.0,48.2,-8.2,-39.14,22.75,-4.1,0.0,80.0,20.0,0.0
+match_35405407_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405407,2025-10-17,IRUDEK Bidasoa Irun,7,1,14.3,25.9,-11.59,-44.01,20.83,-5.79,57.1,0.0,0.0,42.9
+match_35405407_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405407,2025-10-17,IRUDEK Bidasoa Irun,18,3,16.7,35.1,-18.45,-40.47,3.57,-9.22,77.8,11.1,11.1,0.0
+match_35405414_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405414,2025-10-26,BM Caserío Ciudad Real,12,2,16.7,38.6,-21.98,-49.15,5.19,-10.99,50.0,25.0,25.0,0.0
+match_35405414_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405414,2025-10-26,BM Caserío Ciudad Real,6,2,33.3,46.2,-12.9,-52.74,26.94,-6.45,0.0,50.0,50.0,0.0
+match_35405414_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405414,2025-10-26,BM Caserío Ciudad Real,2,0,0.0,27.0,-27.0,-88.52,34.53,-13.5,100.0,0.0,0.0,0.0
+match_35405414_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405414,2025-10-26,BM Caserío Ciudad Real,4,0,0.0,33.1,-33.09,-79.2,13.02,-16.54,100.0,0.0,0.0,0.0
+match_35405414_Saric_ALL,match,ASOBAL,ALL,Saric,35405414,2025-10-26,BM Caserío Ciudad Real,27,10,37.0,32.3,4.77,-12.59,22.13,2.39,40.7,22.2,11.1,25.9
+match_35405414_Saric_easy,match,ASOBAL,easy,Saric,35405414,2025-10-26,BM Caserío Ciudad Real,7,2,28.6,44.1,-15.51,-52.22,21.21,-7.75,0.0,85.7,14.3,0.0
+match_35405414_Saric_hard,match,ASOBAL,hard,Saric,35405414,2025-10-26,BM Caserío Ciudad Real,14,5,35.7,25.3,10.44,-12.31,33.19,5.22,50.0,0.0,0.0,50.0
+match_35405414_Saric_medium,match,ASOBAL,medium,Saric,35405414,2025-10-26,BM Caserío Ciudad Real,6,3,50.0,34.8,15.2,-22.88,53.28,7.6,66.7,0.0,33.3,0.0
+match_35405422_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405422,2025-11-08,Cajasol Ángel Ximénez P. Genil,24,8,33.3,38.2,-4.91,-24.06,14.24,-2.45,45.8,45.8,8.3,0.0
+match_35405422_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405422,2025-11-08,Cajasol Ángel Ximénez P. Genil,8,4,50.0,48.2,1.79,-32.82,36.4,0.9,0.0,87.5,12.5,0.0
+match_35405422_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405422,2025-11-08,Cajasol Ángel Ximénez P. Genil,7,1,14.3,27.7,-13.45,-46.62,19.71,-6.73,100.0,0.0,0.0,0.0
+match_35405422_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405422,2025-11-08,Cajasol Ángel Ximénez P. Genil,9,3,33.3,37.5,-4.21,-35.76,27.34,-2.11,44.4,44.4,11.1,0.0
+match_35405422_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405422,2025-11-08,Cajasol Ángel Ximénez P. Genil,17,4,23.5,36.8,-13.29,-35.79,9.21,-6.64,52.9,29.4,11.8,5.9
+match_35405422_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405422,2025-11-08,Cajasol Ángel Ximénez P. Genil,7,3,42.9,47.5,-4.67,-41.64,32.3,-2.34,0.0,71.4,28.6,0.0
+match_35405422_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405422,2025-11-08,Cajasol Ángel Ximénez P. Genil,6,0,0.0,27.1,-27.12,-62.68,8.43,-13.56,83.3,0.0,0.0,16.7
+match_35405422_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405422,2025-11-08,Cajasol Ángel Ximénez P. Genil,4,1,25.0,32.6,-7.62,-53.56,38.32,-3.81,100.0,0.0,0.0,0.0
+match_35405429_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405429,2025-11-16,ABANCA Ademar León,18,2,11.1,40.9,-29.77,-52.04,-7.49,-14.88,33.3,50.0,11.1,5.6
+match_35405429_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405429,2025-11-16,ABANCA Ademar León,9,1,11.1,49.9,-38.75,-71.41,-6.08,-19.37,0.0,100.0,0.0,0.0
+match_35405429_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405429,2025-11-16,ABANCA Ademar León,3,0,0.0,26.1,-26.14,-75.83,23.55,-13.07,66.7,0.0,0.0,33.3
+match_35405429_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405429,2025-11-16,ABANCA Ademar León,6,1,16.7,34.8,-18.11,-56.16,19.94,-9.05,66.7,0.0,33.3,0.0
+match_35405429_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405429,2025-11-16,ABANCA Ademar León,20,9,45.0,38.1,6.9,-13.94,27.73,3.45,25.0,50.0,10.0,15.0
+match_35405429_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405429,2025-11-16,ABANCA Ademar León,8,5,62.5,48.0,14.52,-20.04,49.09,7.26,0.0,75.0,25.0,0.0
+match_35405429_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405429,2025-11-16,ABANCA Ademar León,7,2,28.6,25.8,2.76,-29.63,35.15,1.38,57.1,0.0,0.0,42.9
+match_35405429_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405429,2025-11-16,ABANCA Ademar León,5,2,40.0,39.5,0.49,-42.29,43.27,0.24,20.0,80.0,0.0,0.0
+match_35405437_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405437,2025-11-21,Viveros Herol BM. Nava,31,16,51.6,37.5,14.07,-2.73,30.86,7.03,45.2,41.9,6.5,6.5
+match_35405437_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405437,2025-11-21,Viveros Herol BM. Nava,10,8,80.0,47.5,32.46,1.52,63.4,16.23,0.0,90.0,10.0,0.0
+match_35405437_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405437,2025-11-21,Viveros Herol BM. Nava,6,2,33.3,25.9,7.43,-27.6,42.46,3.72,66.7,0.0,0.0,33.3
+match_35405437_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405437,2025-11-21,Viveros Herol BM. Nava,15,6,40.0,35.5,4.46,-19.68,28.6,2.23,66.7,26.7,6.7,0.0
+match_35405437_Saric_ALL,match,ASOBAL,ALL,Saric,35405437,2025-11-21,Viveros Herol BM. Nava,15,6,40.0,39.7,0.34,-24.06,24.74,0.17,26.7,53.3,13.3,6.7
+match_35405437_Saric_easy,match,ASOBAL,easy,Saric,35405437,2025-11-21,Viveros Herol BM. Nava,7,4,57.1,46.9,10.24,-26.71,47.19,5.12,0.0,85.7,14.3,0.0
+match_35405437_Saric_hard,match,ASOBAL,hard,Saric,35405437,2025-11-21,Viveros Herol BM. Nava,3,1,33.3,25.9,7.43,-42.11,56.97,3.72,66.7,0.0,0.0,33.3
+match_35405437_Saric_medium,match,ASOBAL,medium,Saric,35405437,2025-11-21,Viveros Herol BM. Nava,5,1,20.0,37.8,-17.77,-60.17,24.62,-8.89,40.0,40.0,20.0,0.0
+match_35405444_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405444,2025-11-30,Bada Huesca,51,22,43.1,37.5,5.62,-7.48,18.71,2.81,45.1,41.2,7.8,3.9
+match_35405444_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405444,2025-11-30,Bada Huesca,16,7,43.8,48.0,-4.22,-28.69,20.25,-2.11,0.0,81.2,18.8,0.0
+match_35405444_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405444,2025-11-30,Bada Huesca,10,3,30.0,26.4,3.57,-23.75,30.88,1.78,80.0,0.0,0.0,20.0
+match_35405444_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405444,2025-11-30,Bada Huesca,25,12,48.0,35.3,12.74,-5.95,31.42,6.37,60.0,32.0,4.0,0.0
+match_35405452_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405452,2025-12-06,REBI Balonmano Cuenca,17,3,17.6,35.1,-17.46,-39.85,4.93,-8.73,47.1,17.6,23.5,11.8
+match_35405452_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405452,2025-12-06,REBI Balonmano Cuenca,4,2,50.0,46.8,3.24,-45.62,52.1,1.62,0.0,75.0,25.0,0.0
+match_35405452_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405452,2025-12-06,REBI Balonmano Cuenca,5,0,0.0,26.2,-26.24,-64.78,12.3,-13.12,60.0,0.0,0.0,40.0
+match_35405452_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405452,2025-12-06,REBI Balonmano Cuenca,8,1,12.5,34.8,-22.32,-55.28,10.64,-11.16,62.5,0.0,37.5,0.0
+match_35405452_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405452,2025-12-06,REBI Balonmano Cuenca,16,8,50.0,41.6,8.45,-15.42,32.32,4.22,12.5,56.2,25.0,6.2
+match_35405452_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405452,2025-12-06,REBI Balonmano Cuenca,8,4,50.0,47.2,2.82,-31.72,37.36,1.41,0.0,62.5,37.5,0.0
+match_35405452_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405452,2025-12-06,REBI Balonmano Cuenca,2,0,0.0,25.9,-25.94,-86.65,34.77,-12.97,50.0,0.0,0.0,50.0
+match_35405452_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405452,2025-12-06,REBI Balonmano Cuenca,6,4,66.7,39.2,27.42,-11.59,66.43,13.71,16.7,66.7,16.7,0.0
+match_35405460_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405460,2025-12-13,SANICENTRO BM. Guadalajara,29,16,55.2,36.1,19.02,1.84,36.21,9.51,51.7,37.9,6.9,3.4
+match_35405460_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405460,2025-12-13,SANICENTRO BM. Guadalajara,9,8,88.9,47.8,41.12,8.49,73.76,20.56,0.0,100.0,0.0,0.0
+match_35405460_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405460,2025-12-13,SANICENTRO BM. Guadalajara,10,4,40.0,26.3,13.71,-13.57,40.99,6.85,90.0,0.0,0.0,10.0
+match_35405460_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405460,2025-12-13,SANICENTRO BM. Guadalajara,10,4,40.0,35.6,4.45,-25.16,34.05,2.22,60.0,20.0,20.0,0.0
+match_35405460_Saric_ALL,match,ASOBAL,ALL,Saric,35405460,2025-12-13,SANICENTRO BM. Guadalajara,13,6,46.2,39.4,6.73,-19.61,33.07,3.36,38.5,38.5,23.1,0.0
+match_35405460_Saric_easy,match,ASOBAL,easy,Saric,35405460,2025-12-13,SANICENTRO BM. Guadalajara,5,3,60.0,45.6,14.38,-29.25,58.01,7.19,0.0,40.0,60.0,0.0
+match_35405460_Saric_hard,match,ASOBAL,hard,Saric,35405460,2025-12-13,SANICENTRO BM. Guadalajara,1,1,100.0,26.5,73.46,-13.09,160.0,36.73,100.0,0.0,0.0,0.0
+match_35405460_Saric_medium,match,ASOBAL,medium,Saric,35405460,2025-12-13,SANICENTRO BM. Guadalajara,7,2,28.6,36.8,-8.27,-43.9,27.36,-4.14,57.1,42.9,0.0,0.0
+match_35405469_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405469,2025-12-16,Bathco BM. Torrelavega,42,15,35.7,40.5,-4.75,-19.36,9.87,-2.37,31.0,50.0,14.3,4.8
+match_35405469_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405469,2025-12-16,Bathco BM. Torrelavega,25,10,40.0,47.0,-6.99,-26.53,12.55,-3.49,0.0,84.0,16.0,0.0
+match_35405469_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405469,2025-12-16,Bathco BM. Torrelavega,7,1,14.3,26.4,-12.1,-44.73,20.54,-6.05,71.4,0.0,0.0,28.6
+match_35405469_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405469,2025-12-16,Bathco BM. Torrelavega,10,4,40.0,34.0,6.0,-23.33,35.33,3.0,80.0,0.0,20.0,0.0
+match_35405477_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405477,2025-12-20,Dicorpebal Logroño La Rioja,23,7,30.4,40.6,-10.16,-30.02,9.7,-5.08,26.1,56.5,13.0,4.3
+match_35405477_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405477,2025-12-20,Dicorpebal Logroño La Rioja,9,4,44.4,47.5,-3.09,-35.7,29.52,-1.54,0.0,66.7,33.3,0.0
+match_35405477_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405477,2025-12-20,Dicorpebal Logroño La Rioja,2,0,0.0,25.6,-25.61,-86.06,34.85,-12.8,50.0,0.0,0.0,50.0
+match_35405477_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405477,2025-12-20,Dicorpebal Logroño La Rioja,12,3,25.0,37.9,-12.9,-40.27,14.47,-6.45,41.7,58.3,0.0,0.0
+match_35405477_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405477,2025-12-20,Dicorpebal Logroño La Rioja,19,6,31.6,38.7,-7.07,-28.7,14.55,-3.54,42.1,36.8,21.1,0.0
+match_35405477_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405477,2025-12-20,Dicorpebal Logroño La Rioja,6,2,33.3,48.1,-14.73,-54.7,25.24,-7.37,0.0,83.3,16.7,0.0
+match_35405477_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405477,2025-12-20,Dicorpebal Logroño La Rioja,3,1,33.3,27.2,6.17,-44.17,56.5,3.08,100.0,0.0,0.0,0.0
+match_35405477_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405477,2025-12-20,Dicorpebal Logroño La Rioja,10,3,30.0,36.5,-6.45,-36.21,23.31,-3.23,50.0,20.0,30.0,0.0
+match_35405489_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405489,2026-02-10,HORNEO BM. Alicante,23,9,39.1,36.8,2.36,-17.01,21.72,1.18,56.5,30.4,8.7,4.3
+match_35405489_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405489,2026-02-10,HORNEO BM. Alicante,9,5,55.6,47.3,8.24,-24.35,40.84,4.12,0.0,77.8,22.2,0.0
+match_35405489_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405489,2026-02-10,HORNEO BM. Alicante,7,2,28.6,26.7,1.87,-30.89,34.64,0.94,85.7,0.0,0.0,14.3
+match_35405489_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405489,2026-02-10,HORNEO BM. Alicante,7,2,28.6,33.3,-4.73,-39.64,30.18,-2.36,100.0,0.0,0.0,0.0
+match_35405489_Saric_ALL,match,ASOBAL,ALL,Saric,35405489,2026-02-10,HORNEO BM. Alicante,28,10,35.7,39.6,-3.87,-21.8,14.05,-1.94,25.0,35.7,35.7,0.0
+match_35405489_Saric_easy,match,ASOBAL,easy,Saric,35405489,2026-02-10,HORNEO BM. Alicante,15,8,53.3,44.8,8.52,-16.6,33.65,4.26,0.0,66.7,26.7,0.0
+match_35405489_Saric_hard,match,ASOBAL,hard,Saric,35405489,2026-02-10,HORNEO BM. Alicante,5,1,20.0,27.1,-7.14,-46.12,31.84,-3.57,100.0,0.0,0.0,0.0
+match_35405489_Saric_medium,match,ASOBAL,medium,Saric,35405489,2026-02-10,HORNEO BM. Alicante,8,1,12.5,37.6,-25.07,-58.59,8.45,-12.53,25.0,0.0,75.0,0.0
+match_35405497_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405497,2026-02-14,Recoletas Salud At. Valladolid,22,5,22.7,34.2,-11.5,-30.93,7.93,-5.75,50.0,18.2,18.2,13.6
+match_35405497_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405497,2026-02-14,Recoletas Salud At. Valladolid,7,0,0.0,47.0,-46.98,-83.9,-10.05,-23.49,0.0,57.1,42.9,0.0
+match_35405497_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405497,2026-02-14,Recoletas Salud At. Valladolid,11,3,27.3,26.1,1.14,-24.8,27.08,0.57,72.7,0.0,0.0,27.3
+match_35405497_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405497,2026-02-14,Recoletas Salud At. Valladolid,4,2,50.0,34.2,15.84,-30.59,62.28,7.92,75.0,0.0,25.0,0.0
+match_35405497_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405497,2026-02-14,Recoletas Salud At. Valladolid,19,8,42.1,39.5,2.65,-19.03,24.33,1.32,26.3,42.1,26.3,5.3
+match_35405497_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405497,2026-02-14,Recoletas Salud At. Valladolid,7,4,57.1,47.9,9.27,-27.69,46.24,4.64,0.0,71.4,28.6,0.0
+match_35405497_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405497,2026-02-14,Recoletas Salud At. Valladolid,3,1,33.3,25.9,7.46,-42.04,56.96,3.73,66.7,0.0,0.0,33.3
+match_35405497_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405497,2026-02-14,Recoletas Salud At. Valladolid,9,3,33.3,37.4,-4.11,-35.67,27.45,-2.05,33.3,33.3,33.3,0.0
+match_35405504_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405504,2026-02-20,Tubos Aranda Villa de Aranda,23,11,47.8,35.9,11.97,-7.29,31.23,5.99,65.2,26.1,4.3,0.0
+match_35405504_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405504,2026-02-20,Tubos Aranda Villa de Aranda,7,5,71.4,48.6,22.82,-14.21,59.84,11.41,0.0,85.7,0.0,0.0
+match_35405504_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405504,2026-02-20,Tubos Aranda Villa de Aranda,8,1,12.5,27.4,-14.86,-45.75,16.04,-7.43,100.0,0.0,0.0,0.0
+match_35405504_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405504,2026-02-20,Tubos Aranda Villa de Aranda,8,5,62.5,33.2,29.31,-3.3,61.91,14.65,87.5,0.0,12.5,0.0
+match_35405504_Saric_ALL,match,ASOBAL,ALL,Saric,35405504,2026-02-20,Tubos Aranda Villa de Aranda,25,10,40.0,37.9,2.08,-16.6,20.77,1.04,28.0,52.0,12.0,8.0
+match_35405504_Saric_easy,match,ASOBAL,easy,Saric,35405504,2026-02-20,Tubos Aranda Villa de Aranda,8,2,25.0,48.3,-23.3,-57.91,11.31,-11.65,0.0,87.5,12.5,0.0
+match_35405504_Saric_hard,match,ASOBAL,hard,Saric,35405504,2026-02-20,Tubos Aranda Villa de Aranda,8,3,37.5,26.4,11.13,-19.38,41.64,5.57,75.0,0.0,0.0,25.0
+match_35405504_Saric_medium,match,ASOBAL,medium,Saric,35405504,2026-02-20,Tubos Aranda Villa de Aranda,9,5,55.6,39.0,16.6,-15.22,48.42,8.3,11.1,66.7,22.2,0.0
+match_35405512_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405512,2026-03-01,Frigoríficos del Morrazo,19,11,57.9,39.3,18.64,-3.07,40.34,9.32,36.8,47.4,15.8,0.0
+match_35405512_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405512,2026-03-01,Frigoríficos del Morrazo,7,4,57.1,47.3,9.8,-27.16,46.76,4.9,0.0,71.4,28.6,0.0
+match_35405512_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405512,2026-03-01,Frigoríficos del Morrazo,2,1,50.0,26.8,23.21,-38.16,84.59,11.61,100.0,0.0,0.0,0.0
+match_35405512_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405512,2026-03-01,Frigoríficos del Morrazo,10,6,60.0,36.1,23.9,-5.78,53.59,11.95,50.0,40.0,10.0,0.0
+match_35405512_Saric_ALL,match,ASOBAL,ALL,Saric,35405512,2026-03-01,Frigoríficos del Morrazo,24,10,41.7,33.4,8.28,-10.38,26.94,4.14,62.5,16.7,8.3,12.5
+match_35405512_Saric_easy,match,ASOBAL,easy,Saric,35405512,2026-03-01,Frigoríficos del Morrazo,3,1,33.3,47.2,-13.87,-70.31,42.56,-6.94,0.0,66.7,33.3,0.0
+match_35405512_Saric_hard,match,ASOBAL,hard,Saric,35405512,2026-03-01,Frigoríficos del Morrazo,7,3,42.9,25.4,17.43,-14.8,49.67,8.72,57.1,0.0,0.0,42.9
+match_35405512_Saric_medium,match,ASOBAL,medium,Saric,35405512,2026-03-01,Frigoríficos del Morrazo,14,6,42.9,34.4,8.45,-16.4,33.3,4.23,78.6,14.3,7.1,0.0
+match_35405519_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405519,2026-03-08,Fraikin BM. Granollers,19,4,21.1,37.7,-16.65,-38.09,4.78,-8.33,47.4,42.1,10.5,0.0
+match_35405519_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405519,2026-03-08,Fraikin BM. Granollers,6,0,0.0,48.3,-48.31,-88.25,-8.37,-24.16,0.0,83.3,16.7,0.0
+match_35405519_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405519,2026-03-08,Fraikin BM. Granollers,5,3,60.0,26.6,33.44,-5.27,72.15,16.72,100.0,0.0,0.0,0.0
+match_35405519_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405519,2026-03-08,Fraikin BM. Granollers,8,1,12.5,36.7,-24.22,-57.54,9.09,-12.11,50.0,37.5,12.5,0.0
+match_35405519_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405519,2026-03-08,Fraikin BM. Granollers,32,16,50.0,35.9,14.09,-2.23,30.41,7.05,43.8,37.5,9.4,9.4
+match_35405519_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405519,2026-03-08,Fraikin BM. Granollers,9,7,77.8,47.2,30.54,-2.02,63.09,15.27,0.0,66.7,33.3,0.0
+match_35405519_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405519,2026-03-08,Fraikin BM. Granollers,12,4,33.3,25.8,7.51,-17.24,32.26,3.76,75.0,0.0,0.0,25.0
+match_35405519_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405519,2026-03-08,Fraikin BM. Granollers,11,5,45.5,37.6,7.81,-20.74,36.36,3.9,45.5,54.5,0.0,0.0
+match_35405527_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405527,2026-03-14,IRUDEK Bidasoa Irun,21,7,33.3,39.0,-5.64,-26.08,14.8,-2.82,14.3,52.4,19.0,14.3
+match_35405527_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405527,2026-03-14,IRUDEK Bidasoa Irun,9,2,22.2,47.4,-25.18,-57.76,7.39,-12.59,0.0,66.7,33.3,0.0
+match_35405527_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405527,2026-03-14,IRUDEK Bidasoa Irun,6,3,50.0,24.7,25.33,-9.12,59.78,12.67,50.0,0.0,0.0,50.0
+match_35405527_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405527,2026-03-14,IRUDEK Bidasoa Irun,6,2,33.3,40.6,-7.3,-46.59,31.99,-3.65,0.0,83.3,16.7,0.0
+match_35405527_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405527,2026-03-14,IRUDEK Bidasoa Irun,21,8,38.1,34.0,4.07,-15.86,23.99,2.03,61.9,19.0,4.8,14.3
+match_35405527_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405527,2026-03-14,IRUDEK Bidasoa Irun,5,4,80.0,47.6,32.36,-11.38,76.11,16.18,0.0,80.0,20.0,0.0
+match_35405527_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405527,2026-03-14,IRUDEK Bidasoa Irun,7,3,42.9,25.0,17.88,-14.15,49.91,8.94,57.1,0.0,0.0,42.9
+match_35405527_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405527,2026-03-14,IRUDEK Bidasoa Irun,9,1,11.1,33.5,-22.4,-53.24,8.44,-11.2,100.0,0.0,0.0,0.0
+match_35405534_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405534,2026-03-28,BM Caserío Ciudad Real,22,12,54.5,31.0,23.5,4.39,42.61,11.75,68.2,9.1,4.5,18.2
+match_35405534_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405534,2026-03-28,BM Caserío Ciudad Real,3,2,66.7,46.7,19.95,-36.44,76.35,9.98,0.0,66.7,33.3,0.0
+match_35405534_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405534,2026-03-28,BM Caserío Ciudad Real,9,3,33.3,25.4,7.89,-20.54,36.33,3.95,55.6,0.0,0.0,44.4
+match_35405534_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405534,2026-03-28,BM Caserío Ciudad Real,10,7,70.0,31.4,38.61,9.87,67.36,19.31,100.0,0.0,0.0,0.0
+match_35405534_Saric_ALL,match,ASOBAL,ALL,Saric,35405534,2026-03-28,BM Caserío Ciudad Real,23,7,30.4,34.1,-3.7,-22.74,15.35,-1.85,52.2,30.4,4.3,13.0
+match_35405534_Saric_easy,match,ASOBAL,easy,Saric,35405534,2026-03-28,BM Caserío Ciudad Real,4,2,50.0,49.1,0.89,-48.1,49.89,0.45,0.0,100.0,0.0,0.0
+match_35405534_Saric_hard,match,ASOBAL,hard,Saric,35405534,2026-03-28,BM Caserío Ciudad Real,10,3,30.0,25.9,4.07,-23.08,31.22,2.04,70.0,0.0,0.0,30.0
+match_35405534_Saric_medium,match,ASOBAL,medium,Saric,35405534,2026-03-28,BM Caserío Ciudad Real,9,2,22.2,36.6,-14.37,-45.76,17.01,-7.19,55.6,33.3,11.1,0.0
+match_35405542_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405542,2026-04-04,Cajasol Ángel Ximénez P. Genil,15,6,40.0,35.9,4.07,-19.72,27.85,2.03,26.7,40.0,13.3,20.0
+match_35405542_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405542,2026-04-04,Cajasol Ángel Ximénez P. Genil,4,3,75.0,48.7,26.34,-22.64,75.32,13.17,0.0,100.0,0.0,0.0
+match_35405542_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405542,2026-04-04,Cajasol Ángel Ximénez P. Genil,6,2,33.3,25.5,7.88,-26.95,42.7,3.94,50.0,0.0,0.0,50.0
+match_35405542_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405542,2026-04-04,Cajasol Ángel Ximénez P. Genil,5,1,20.0,38.3,-18.33,-60.86,24.21,-9.16,20.0,40.0,40.0,0.0
+match_35405542_Saric_ALL,match,ASOBAL,ALL,Saric,35405542,2026-04-04,Cajasol Ángel Ximénez P. Genil,23,9,39.1,40.1,-0.93,-20.75,18.89,-0.46,26.1,56.5,17.4,0.0
+match_35405542_Saric_easy,match,ASOBAL,easy,Saric,35405542,2026-04-04,Cajasol Ángel Ximénez P. Genil,7,3,42.9,48.0,-5.17,-42.17,31.82,-2.59,0.0,85.7,14.3,0.0
+match_35405542_Saric_hard,match,ASOBAL,hard,Saric,35405542,2026-04-04,Cajasol Ángel Ximénez P. Genil,3,0,0.0,27.3,-27.31,-77.72,23.11,-13.65,100.0,0.0,0.0,0.0
+match_35405542_Saric_medium,match,ASOBAL,medium,Saric,35405542,2026-04-04,Cajasol Ángel Ximénez P. Genil,13,6,46.2,38.7,7.44,-18.97,33.86,3.72,23.1,53.8,23.1,0.0
+match_35405549_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405549,2026-04-10,ABANCA Ademar León,23,7,30.4,37.9,-7.51,-27.04,12.01,-3.76,30.4,39.1,21.7,8.7
+match_35405549_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405549,2026-04-10,ABANCA Ademar León,12,5,41.7,45.1,-3.39,-31.49,24.7,-1.7,0.0,75.0,25.0,0.0
+match_35405549_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405549,2026-04-10,ABANCA Ademar León,6,1,16.7,25.9,-9.22,-44.25,25.81,-4.61,66.7,0.0,0.0,33.3
+match_35405549_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405549,2026-04-10,ABANCA Ademar León,5,1,20.0,35.3,-15.35,-57.21,26.52,-7.67,60.0,0.0,40.0,0.0
+match_35405549_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405549,2026-04-10,ABANCA Ademar León,25,10,40.0,35.3,4.75,-13.7,23.19,2.37,60.0,20.0,12.0,8.0
+match_35405549_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405549,2026-04-10,ABANCA Ademar León,7,2,28.6,47.4,-18.8,-55.74,18.13,-9.4,0.0,71.4,28.6,0.0
+match_35405549_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405549,2026-04-10,ABANCA Ademar León,6,3,50.0,25.9,24.11,-10.92,59.14,12.06,66.7,0.0,0.0,33.3
+match_35405549_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405549,2026-04-10,ABANCA Ademar León,12,5,41.7,32.9,8.8,-17.76,35.36,4.4,91.7,0.0,8.3,0.0
+match_35405557_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405557,2026-04-17,Viveros Herol BM. Nava,23,12,52.2,37.6,14.52,-4.97,34.02,7.26,30.4,34.8,30.4,4.3
+match_35405557_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405557,2026-04-17,Viveros Herol BM. Nava,12,7,58.3,44.7,13.66,-14.42,41.75,6.83,0.0,66.7,33.3,0.0
+match_35405557_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405557,2026-04-17,Viveros Herol BM. Nava,7,3,42.9,26.1,16.74,-15.8,49.27,8.37,85.7,0.0,0.0,14.3
+match_35405557_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405557,2026-04-17,Viveros Herol BM. Nava,4,2,50.0,36.8,13.23,-33.98,60.45,6.62,25.0,0.0,75.0,0.0
+match_35405557_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405557,2026-04-17,Viveros Herol BM. Nava,23,10,43.5,36.7,6.82,-12.56,26.2,3.41,43.5,39.1,8.7,8.7
+match_35405557_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405557,2026-04-17,Viveros Herol BM. Nava,11,5,45.5,44.8,0.61,-28.72,29.94,0.31,0.0,81.8,18.2,0.0
+match_35405557_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405557,2026-04-17,Viveros Herol BM. Nava,6,3,50.0,25.6,24.44,-10.45,59.32,12.22,66.7,0.0,0.0,33.3
+match_35405557_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405557,2026-04-17,Viveros Herol BM. Nava,6,2,33.3,32.8,0.57,-36.99,38.12,0.28,100.0,0.0,0.0,0.0
+match_35405564_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405564,2026-04-25,Bada Huesca,22,8,36.4,37.7,-1.35,-21.32,18.63,-0.67,40.9,45.5,9.1,4.5
+match_35405564_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405564,2026-04-25,Bada Huesca,6,3,50.0,47.8,2.2,-37.73,42.13,1.1,0.0,83.3,16.7,0.0
+match_35405564_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405564,2026-04-25,Bada Huesca,5,0,0.0,27.0,-27.0,-65.9,11.9,-13.5,80.0,0.0,0.0,20.0
+match_35405564_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405564,2026-04-25,Bada Huesca,11,5,45.5,37.1,8.38,-20.07,36.84,4.19,45.5,45.5,9.1,0.0
+match_35405564_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405564,2026-04-25,Bada Huesca,19,8,42.1,37.4,4.72,-16.71,26.15,2.36,36.8,31.6,21.1,10.5
+match_35405564_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405564,2026-04-25,Bada Huesca,8,5,62.5,45.6,16.91,-17.56,51.38,8.45,0.0,50.0,50.0,0.0
+match_35405564_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405564,2026-04-25,Bada Huesca,5,0,0.0,26.4,-26.36,-64.96,12.23,-13.18,60.0,0.0,0.0,40.0
+match_35405564_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405564,2026-04-25,Bada Huesca,6,3,50.0,35.6,14.37,-23.82,52.57,7.19,66.7,33.3,0.0,0.0
+match_35405572_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405572,2026-04-15,REBI Balonmano Cuenca,26,14,53.8,42.2,11.61,-7.12,30.34,5.81,26.9,57.7,15.4,0.0
+match_35405572_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405572,2026-04-15,REBI Balonmano Cuenca,19,12,63.2,46.9,16.29,-6.12,38.71,8.15,0.0,78.9,21.1,0.0
+match_35405572_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405572,2026-04-15,REBI Balonmano Cuenca,4,2,50.0,26.9,23.14,-20.29,66.58,11.57,100.0,0.0,0.0,0.0
+match_35405572_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405572,2026-04-15,REBI Balonmano Cuenca,3,0,0.0,33.4,-33.4,-86.76,19.97,-16.7,100.0,0.0,0.0,0.0
+match_35405572_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405572,2026-04-15,REBI Balonmano Cuenca,21,10,47.6,42.5,5.15,-15.65,25.96,2.58,19.0,71.4,4.8,4.8
+match_35405572_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405572,2026-04-15,REBI Balonmano Cuenca,14,9,64.3,48.1,16.15,-10.02,42.32,8.08,0.0,100.0,0.0,0.0
+match_35405572_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405572,2026-04-15,REBI Balonmano Cuenca,4,1,25.0,26.2,-1.15,-44.2,41.9,-0.58,75.0,0.0,0.0,25.0
+match_35405572_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405572,2026-04-15,REBI Balonmano Cuenca,3,0,0.0,37.8,-37.76,-92.51,16.99,-18.88,33.3,33.3,33.3,0.0
+match_35405580_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405580,2026-05-09,SANICENTRO BM. Guadalajara,43,19,44.2,37.2,7.0,-7.21,21.21,3.5,41.9,30.2,25.6,2.3
+match_35405580_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405580,2026-05-09,SANICENTRO BM. Guadalajara,16,10,62.5,47.2,15.27,-9.17,39.71,7.64,0.0,75.0,25.0,0.0
+match_35405580_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405580,2026-05-09,SANICENTRO BM. Guadalajara,15,3,20.0,27.1,-7.13,-29.63,15.36,-3.57,93.3,0.0,0.0,6.7
+match_35405580_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405580,2026-05-09,SANICENTRO BM. Guadalajara,12,6,50.0,36.4,13.64,-13.55,40.82,6.82,33.3,8.3,58.3,0.0
+match_35405589_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405589,2026-05-22,Bathco BM. Torrelavega,13,5,38.5,37.5,0.91,-24.91,26.74,0.46,38.5,53.8,7.7,0.0
+match_35405589_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405589,2026-05-22,Bathco BM. Torrelavega,7,4,57.1,45.5,11.61,-25.21,48.42,5.8,0.0,100.0,0.0,0.0
+match_35405589_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405589,2026-05-22,Bathco BM. Torrelavega,5,1,20.0,26.4,-6.36,-44.98,32.26,-3.18,100.0,0.0,0.0,0.0
+match_35405589_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405589,2026-05-22,Bathco BM. Torrelavega,1,0,0.0,37.6,-37.59,-132.53,57.34,-18.8,0.0,0.0,100.0,0.0
+match_35405589_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405589,2026-05-22,Bathco BM. Torrelavega,35,19,54.3,36.1,18.19,2.57,33.81,9.1,48.6,40.0,5.7,5.7
+match_35405589_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405589,2026-05-22,Bathco BM. Torrelavega,15,7,46.7,45.8,0.83,-24.34,26.0,0.42,0.0,93.3,6.7,0.0
+match_35405589_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405589,2026-05-22,Bathco BM. Torrelavega,12,7,58.3,25.9,32.46,7.69,57.23,16.23,83.3,0.0,0.0,16.7
+match_35405589_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405589,2026-05-22,Bathco BM. Torrelavega,8,5,62.5,33.2,29.34,-3.26,61.94,14.67,87.5,0.0,12.5,0.0
+match_35405597_Hallgrímsson_ALL,match,ASOBAL,ALL,Hallgrímsson,35405597,2026-05-31,Dicorpebal Logroño La Rioja,26,7,26.9,32.8,-5.83,-23.72,12.05,-2.92,80.8,7.7,7.7,3.8
+match_35405597_Hallgrímsson_easy,match,ASOBAL,easy,Hallgrímsson,35405597,2026-05-31,Dicorpebal Logroño La Rioja,3,2,66.7,47.1,19.61,-36.8,76.02,9.81,0.0,66.7,33.3,0.0
+match_35405597_Hallgrímsson_hard,match,ASOBAL,hard,Hallgrímsson,35405597,2026-05-31,Dicorpebal Logroño La Rioja,9,1,11.1,27.2,-16.11,-45.17,12.96,-8.05,88.9,0.0,0.0,11.1
+match_35405597_Hallgrímsson_medium,match,ASOBAL,medium,Hallgrímsson,35405597,2026-05-31,Dicorpebal Logroño La Rioja,14,4,28.6,33.3,-4.68,-29.35,19.99,-2.34,92.9,0.0,7.1,0.0
+match_35405597_Nielsen_ALL,match,ASOBAL,ALL,Nielsen,35405597,2026-05-31,Dicorpebal Logroño La Rioja,17,8,47.1,31.9,15.12,-6.85,37.09,7.56,76.5,17.6,0.0,5.9
+match_35405597_Nielsen_easy,match,ASOBAL,easy,Nielsen,35405597,2026-05-31,Dicorpebal Logroño La Rioja,1,1,100.0,48.8,51.17,-46.8,149.14,25.59,0.0,100.0,0.0,0.0
+match_35405597_Nielsen_hard,match,ASOBAL,hard,Nielsen,35405597,2026-05-31,Dicorpebal Logroño La Rioja,8,2,25.0,27.2,-2.16,-32.97,28.65,-1.08,87.5,0.0,0.0,12.5
+match_35405597_Nielsen_medium,match,ASOBAL,medium,Nielsen,35405597,2026-05-31,Dicorpebal Logroño La Rioja,8,5,62.5,34.6,27.89,-4.98,60.76,13.94,75.0,25.0,0.0,0.0

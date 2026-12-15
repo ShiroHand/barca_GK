@@ -763,7 +763,7 @@ gkUI.dcomp = 'ALL'; gkUI.dband = 'ALL';
 document.querySelectorAll('[data-dband]').forEach((b) => b.addEventListener('click', () => {
   gkUI.dband = b.dataset.dband;
   document.querySelectorAll('[data-dband]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.dband === gkUI.dband)));
-  dash.draw('diff-table');
+  dash.draw('diff-table'); dash.draw('diff-chart');
 }));
 document.querySelectorAll('[data-dcomp]').forEach((b) => b.addEventListener('click', () => {
   gkUI.dcomp = b.dataset.dcomp;
@@ -800,7 +800,7 @@ dash.draw('diff-chart', (el) => {
   const d = dash.data('difficulty'), T = gkDT(), L = gkL();
   el.replaceChildren();
   if (d.status !== 'ok') { el.textContent = '—'; return; }
-  const rows = d.data.filter((r) => r.level === 'match' && (gkUI.dcomp === 'ALL' || r.comp === gkUI.dcomp) && +r.shots >= 5);
+  const rows = d.data.filter((r) => r.level === 'match' && (gkUI.dcomp === 'ALL' || r.comp === gkUI.dcomp) && (r.dband || 'ALL') === gkUI.dband && +r.shots >= (gkUI.dband === 'ALL' ? 5 : 3));
   if (!rows.length) { el.textContent = T.none; return; }
   const W = el.clientWidth || 700, H = 360, m = {l: 52, r: 16, t: 12, b: 44};
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', T.y);

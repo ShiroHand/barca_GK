@@ -346,8 +346,8 @@ def difficulty_table(S):
             for gk, g in [("ALL", C_)] + list(C_.groupby("gk")):
                 if len(g):
                     rows.append(row(g, key=f"season_{comp}_{dband}_{gk}", level="season", comp=comp, dband=dband, gk=gk, match_id="", date="", opponent=""))
-    for (mid, gk), g in OT.groupby(["match_id", "gk"]):
-        rows.append(row(g, key=f"match_{mid}_{gk}", level="match", comp=g.comp.iloc[0], dband="ALL", gk=gk, match_id=mid,
+    for (mid, gk, dband), g in pd.concat([OT.assign(_b="ALL"), OT.assign(_b=OT.shot_diff)]).groupby(["match_id", "gk", "_b"]):
+        rows.append(row(g, key=f"match_{mid}_{gk}_{dband}", level="match", comp=g.comp.iloc[0], dband=dband, gk=gk, match_id=mid,
                         date=g.date.iloc[0], opponent=g.opponent.iloc[0]))
     return pd.DataFrame(rows)
 
