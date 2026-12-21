@@ -1,15 +1,15 @@
 {
   "matches": {
-    "ASOBAL": 13,
+    "ASOBAL": 14,
     "CL": 10
   },
-  "last_match": "2026-12-12",
+  "last_match": "2026-12-19",
   "left_out": [],
   "live_matches": [],
-  "on_target_shots": 955,
+  "on_target_shots": 999,
   "model": {
-    "n_shots": 896,
-    "n_matches": 23
+    "n_shots": 936,
+    "n_matches": 24
   },
   "expected": "position + finishing (99% of shooters matched)",
   "validation_mismatches": [
